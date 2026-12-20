@@ -128,7 +128,6 @@ await sharp(markPng).webp({ quality: 92, effort: 6 }).toFile(markWebp);
 log(markWebp);
 
 /* ── 2. icons ─────────────────────────────────────────────────────────── */
-const mark512 = markPng;
 const iconFile = async (name, size, tileRatio, radiusRatio) => {
   const buf = await brandTile(size, tileRatio, radiusRatio);
   await sharp(buf).png({ compressionLevel: 9, palette: true, quality: 92, colours: 256, dither: 1 })

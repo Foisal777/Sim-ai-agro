@@ -547,11 +547,13 @@ export function CheckoutFlow({
 
       // COD needs no payment step; every other method redirects straight to
       // our SSLCommerz / bKash-style payment gateway page.
-      if (payment === "cod" || selectedMethod?.kind === "cod") {
-        window.location.href = `/order-success?order=${order_no}`;
-      } else {
-        window.location.href = `/payment/${encodeURIComponent(payment)}?order=${order_no}`;
-      }
+      /* A full navigation (not router.push) on purpose: it drops every
+         in-memory checkout state so a Back press cannot resubmit the order. */
+      const next =
+        payment === "cod" || selectedMethod?.kind === "cod"
+          ? `/order-success?order=${encodeURIComponent(order_no)}`
+          : `/payment/${encodeURIComponent(payment)}?order=${encodeURIComponent(order_no)}`;
+      window.location.assign(next);
     } catch (err) {
       toast.error(t("অর্ডার ব্যর্থ হয়েছে", "Order failed"), (err as Error).message);
       setSubmitting(false);

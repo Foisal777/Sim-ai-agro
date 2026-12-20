@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Clock, Heart, Leaf } from "lucide-react";
 import { useLocale } from "@/lib/locale";
@@ -117,6 +118,7 @@ export function WishlistButton({
   initial?: boolean;
   compact?: boolean;
 }) {
+  const router = useRouter();
   const { t } = useLocale();
   const [saved, setSaved] = useState(initial);
   const [busy, setBusy] = useState(false);
@@ -139,7 +141,7 @@ export function WishlistButton({
 
       if (res.status === 401) {
         setSaved(!optimistic);
-        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+        router.push(`/login?next=${encodeURIComponent(window.location.pathname)}`);
         return;
       }
 

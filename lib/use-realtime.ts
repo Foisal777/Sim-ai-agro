@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient as createBrowserClient } from "./supabase/client";
 
@@ -56,7 +56,9 @@ export function useRealtimeTable({
   filter?: string;
 }) {
   const handlerRef = useRef(onChange);
-  handlerRef.current = onChange;
+  useLayoutEffect(() => {
+    handlerRef.current = onChange;
+  });
 
   useEffect(() => {
     if (!enabled) return;
@@ -138,7 +140,6 @@ export function useRealtimeTable({
       unsubscribe?.();
       if (timer) clearInterval(timer);
     };
-    // `onChange` is deliberately excluded — it lives in a ref.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    /* `onChange` is deliberately not a dependency — it lives in a ref. */
   }, [table, enabled, pollMs, filter]);
 }

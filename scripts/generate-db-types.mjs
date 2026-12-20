@@ -137,22 +137,8 @@ const byName = (rows) => {
 const tableKinds = byName(tableRows.rows);
 
 /* ---------------------------------------------------------------- functions */
-const fnRows = await db.query(`
-  select p.proname as name,
-         pg_get_function_arguments(p.oid) as args,
-         pg_get_function_result(p.oid) as result,
-         p.proretset as returns_set,
-         array_agg(coalesce(pt.typname, 'jsonb') order by a.ord) as arg_types
-    from pg_proc p
-    join pg_namespace n on n.oid = p.pronamespace
-    left join information_schema.parameters a on a.specific_name = p.proname || '_' || p.oid
-    left join pg_type pt on pt.oid = a.ordinal_position
-   where false
-   group by 1,2,3,4
-`).catch(() => ({ rows: [] }));
 
-/* The information_schema join above is dialect-fragile; build it from pg_proc
-   only, which is stable. */
+/* Built from pg_proc only (information_schema joins are dialect-fragile). */
 const fns = await db.query(`
   select p.oid,
          p.proname as name,

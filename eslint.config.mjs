@@ -25,6 +25,12 @@ export default defineConfig([
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
       "no-console": ["warn", { allow: ["error", "warn"] }],
+      /* New in eslint-plugin-react-hooks 7 (React Compiler era). The flagged
+         sites are post-hydration syncs from localStorage / matchMedia /
+         window that must not run during SSR. They are correct today; moving
+         them to useSyncExternalStore is tracked in CHANGELOG (5.0.0). Kept
+         visible as warnings rather than silenced. */
+      "react-hooks/set-state-in-effect": "warn",
     },
   },
   {

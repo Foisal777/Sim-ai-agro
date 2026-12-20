@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AlertTriangle, Lock, Radio } from "lucide-react";
 import type Hls from "hls.js";
 import type { StreamMode } from "@/lib/stream-mode";
@@ -56,7 +56,12 @@ export function LiveStream({
 
   const [status, setStatus] = useState<"loading" | "playing" | "locked" | "offline" | "error">("loading");
   const statusRef = useRef(status);
-  statusRef.current = status;
+  useLayoutEffect(() => {
+    statusRef.current = status;
+  }, [status]);
+  /* `attach` re-arms itself on a timer; the timer calls the latest version
+     through this ref instead of reading `attach` before it is declared. */
+  const attachRef = useRef<(isRefresh?: boolean) => Promise<void>>(async () => {});
   const [message, setMessage] = useState<string>("লাইভ স্ট্রিম লোড হচ্ছে…");
 
   const teardown = useCallback(() => {
@@ -92,7 +97,7 @@ export function LiveStream({
 
         if (refreshRef.current) clearTimeout(refreshRef.current);
         refreshRef.current = setTimeout(
-          () => attach(true),
+          () => void attachRef.current(true),
           Math.max(60_000, data.expiresIn * 0.8 * 1000)
         );
 
@@ -127,7 +132,7 @@ export function LiveStream({
                 setStatus("offline");
                 setMessage("ক্যামেরার সাথে সংযোগ বিচ্ছিন্ন — আবার চেষ্টা করছি…");
                 // hls.js retries network errors internally; re-mint the token too.
-                setTimeout(() => attach(true), 4000);
+                setTimeout(() => void attachRef.current(true), 4000);
               } else {
                 setStatus("error");
                 setMessage("স্ট্রিম চালু করা যাচ্ছে না");
@@ -160,6 +165,9 @@ export function LiveStream({
     },
     [cameraId, autoPlay, onMode]
   );
+  useLayoutEffect(() => {
+    attachRef.current = attach;
+  }, [attach]);
 
   useEffect(() => {
     destroyedRef.current = false;

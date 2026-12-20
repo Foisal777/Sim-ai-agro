@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   CalendarDays,
@@ -35,6 +36,7 @@ export function ProductDetail({
   initialSaved?: boolean;
 }) {
   const { t, isBn } = useLocale();
+  const router = useRouter();
   const cart = useCart();
   const toast = useToast();
 
@@ -69,7 +71,7 @@ export function ProductDetail({
 
   function buyNow() {
     cart.add(line, qty);
-    window.location.href = "/checkout";
+    router.push("/checkout");
   }
 
   return (

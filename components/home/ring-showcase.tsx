@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Leaf } from "lucide-react";
 import { CategoryIcon } from "@/components/icons/category-icon";
 import { useCart } from "@/lib/cart";
@@ -223,9 +223,13 @@ export function RingShowcase({
   const inViewRef = useRef(false);
 
   const boxRef = useRef(box);
-  boxRef.current = box;
   const itemsRef = useRef(items);
-  itemsRef.current = items;
+  /* Declared before every other effect, so the paint pass always reads the
+     current box and items. */
+  useLayoutEffect(() => {
+    boxRef.current = box;
+    itemsRef.current = items;
+  });
 
   /* One write pass over the cards. Called on mount, on resize, while the
      easing loop runs, and on every React render (a remount would otherwise

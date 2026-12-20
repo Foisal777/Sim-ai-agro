@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AlertTriangle, Lock, Radio } from "lucide-react";
 import type { StreamMode } from "@/lib/stream-mode";
 
@@ -54,7 +54,12 @@ export function CloudPlayer({
    */
   const retries = useRef(0);
   const statusRef = useRef(status);
-  statusRef.current = status;
+  useLayoutEffect(() => {
+    statusRef.current = status;
+  }, [status]);
+  /* `attach` re-arms itself on a timer; the timer calls the latest version
+     through this ref instead of reading `attach` before it is declared. */
+  const attachRef = useRef<(isRefresh?: boolean) => Promise<void>>(async () => {});
   const [message, setMessage] = useState("লাইভ লোড হচ্ছে…");
 
   const teardown = useCallback(() => {
@@ -91,7 +96,7 @@ export function CloudPlayer({
         onMode?.(data.mode);
 
         if (timerRef.current) clearTimeout(timerRef.current);
-        timerRef.current = setTimeout(() => attach(true), Math.max(120_000, data.expiresIn * 800));
+        timerRef.current = setTimeout(() => void attachRef.current(true), Math.max(120_000, data.expiresIn * 800));
 
         const video = videoRef.current;
         if (!video) return;
@@ -140,7 +145,7 @@ export function CloudPlayer({
               }
               setStatus("offline");
               setMessage("সংযোগ বিচ্ছিন্ন — আবার চেষ্টা করছি…");
-              setTimeout(() => attach(true), 5000);
+              setTimeout(() => void attachRef.current(true), 5000);
             } else {
               setStatus("error");
               setMessage("স্ট্রিম চালু করা যাচ্ছে না");
@@ -159,6 +164,9 @@ export function CloudPlayer({
     },
     [cameraId, autoPlay, onMode, teardown]
   );
+  useLayoutEffect(() => {
+    attachRef.current = attach;
+  }, [attach]);
 
   useEffect(() => {
     gone.current = false;

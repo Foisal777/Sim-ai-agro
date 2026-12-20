@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useCart } from "@/lib/cart";
 import { toBn } from "@/lib/format";
 import { useLocale } from "@/lib/locale";
@@ -30,9 +30,12 @@ export function HomeCartDelegator() {
   const cartRef = useRef(cart);
   const tRef = useRef(t);
   const toastRef = useRef(toast);
-  cartRef.current = cart;
-  tRef.current = t;
-  toastRef.current = toast;
+  /* Latest-value refs for the one long-lived listener below. */
+  useLayoutEffect(() => {
+    cartRef.current = cart;
+    tRef.current = t;
+    toastRef.current = toast;
+  });
 
   useEffect(() => {
     const onClick = (ev: MouseEvent) => {

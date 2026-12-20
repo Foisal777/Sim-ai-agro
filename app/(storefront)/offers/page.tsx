@@ -56,6 +56,7 @@ export default async function OffersPage() {
   /* An expired, globally exhausted, or already-used (by this account) code
      must not look available. The real gate remains coupon_allows_user() at
      checkout. */
+  // eslint-disable-next-line react-hooks/purity -- async Server Component: "now" is per request by design
   const now = Date.now();
   const [user, rawCoupons] = await Promise.all([
     currentUser().catch(() => null),

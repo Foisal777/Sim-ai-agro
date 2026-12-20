@@ -234,7 +234,6 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
                           srcSet={sets.tablet}
                         />
                         <source type="image/webp" srcSet={sets.desktop} />
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={sets.fallback}
                           alt={item.alt_bn ?? item.title_bn}

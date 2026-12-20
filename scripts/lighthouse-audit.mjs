@@ -16,7 +16,6 @@
  * (kept out of package.json so a Vercel install stays small)
  */
 
-import { spawn } from "node:child_process";
 import path from "node:path";
 
 const BASE = process.argv[2] ?? "http://localhost:3000";
