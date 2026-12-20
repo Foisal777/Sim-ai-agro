@@ -130,7 +130,8 @@ export function cachedRead<T>(keyParts: (string | number | boolean)[], fn: () =>
  */
 export function invalidateCatalogue(): void {
   try {
-    revalidateTag(CATALOGUE_TAG);
+    /* Next 16: `{ expire: 0 }` = gone now (route handlers cannot use updateTag). */
+    revalidateTag(CATALOGUE_TAG, { expire: 0 });
   } catch (error) {
     /* Outside a request scope, or the write ran before the cache existed. The
        60-second TTL clears it either way — but say so, because "the owner

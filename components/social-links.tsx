@@ -1,18 +1,12 @@
+import type { ComponentType } from "react";
+import { Globe, Mail, MapPin, MessageCircle, Music2, Phone, Send } from "lucide-react";
 import {
-  Facebook,
-  Globe,
-  Instagram,
-  Linkedin,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Music2,
-  Phone,
-  Send,
-  Twitter,
-  Youtube,
-  type LucideIcon,
-} from "lucide-react";
+  FacebookIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  XIcon,
+  YoutubeIcon,
+} from "@/components/icons/brand-icons";
 import { getSocialLinks, isSocialIcon, safeHref, type SocialPlacement } from "@/lib/content";
 
 /* ==========================================================================
@@ -26,15 +20,17 @@ import { getSocialLinks, isSocialIcon, safeHref, type SocialPlacement } from "@/
    but a compromised one should not get stored XSS on every page.
    ========================================================================== */
 
-const ICONS: Record<string, LucideIcon> = {
-  Facebook,
-  Youtube,
-  Instagram,
+/* The stored icon keys ("Facebook", "Twitter", ...) are kept as-is so existing
+   rows in social_links keep resolving after the lucide 1.x brand-icon removal. */
+const ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  Facebook: FacebookIcon,
+  Youtube: YoutubeIcon,
+  Instagram: InstagramIcon,
   Music2,
   MessageCircle,
   Send,
-  Twitter,
-  Linkedin,
+  Twitter: XIcon,
+  Linkedin: LinkedinIcon,
   Globe,
   Phone,
   Mail,

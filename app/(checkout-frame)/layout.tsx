@@ -33,7 +33,7 @@ export default async function CheckoutFrameLayout({ children }: { children: Reac
       <AuthProvider initialUser={user}>
         <CartSync />
         {/* Fonts load remotely from Google Fonts (app/fonts.css) — no local font files,
-            which also keeps the strict CSP in middleware.ts happy. */}
+            which also keeps the strict CSP in proxy.ts happy. */}
         <main id="main" className="min-h-dvh">
           {children}
         </main>

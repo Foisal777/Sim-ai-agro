@@ -1,6 +1,6 @@
 # AGRO — Security Audit (rev 16)
 
-Scope: full read of `app/api/**`, `middleware.ts`, `lib/**`, `supabase/sql/01…28`,
+Scope: full read of `app/api/**`, `proxy.ts`, `lib/**`, `supabase/sql/01…28`,
 storage policies, `next.config`, deploy config. Every finding below was confirmed
 in source; findings that turned out to be already-fixed are listed at the bottom
 so they are not re-litigated.
@@ -78,7 +78,7 @@ MIME + size limits as second line, `review-photos`/`avatars` intentionally publi
 | # | Sev | Finding | Evidence | Fix |
 |---|-----|---------|----------|-----|
 | A1 | **M** | `payments/submit` accepted a `TrxID` for a **guest** order by matching only the phone number — an attacker who knows an order number and phone can pre-claim a payment reference. | `submit:96-104` | Keep (it is the documented guest flow) but now the claim is idempotent + unique, so it cannot be used twice, and a claim is only accepted while unpaid |
-| A2 | **M** | `next.config` `images.remotePatterns` / CSP allow `*.supabase.co` — fine, but **no** `connect-src` for the stream host; verified CSP is set per request in middleware. | `middleware.ts` CSP block | N/A — CSP already generated per request with a nonce; verified no `unsafe-eval` in production |
+| A2 | **M** | `next.config` `images.remotePatterns` / CSP allow `*.supabase.co` — fine, but **no** `connect-src` for the stream host; verified CSP is set per request in middleware. | `proxy.ts` CSP block | N/A — CSP already generated per request with a nonce; verified no `unsafe-eval` in production |
 | A3 | **L** | `login_attempts` has RLS enabled but no explicit policy → only the service role may write, which is what the code does. Confirmed no client read. | `08:52` list, no policy | N/A |
 | A4 | **L** | `audit_log` was append-only but `authenticated` still held INSERT before 28; 28 revoked. | `28:301` | N/A (already fixed) |
 

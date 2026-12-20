@@ -65,7 +65,7 @@ type NavItem = {
 };
 
 /**
- * Can this role actually open `href`? Mirrors middleware.ts + the layout, using
+ * Can this role actually open `href`? Mirrors proxy.ts + the layout, using
  * the same table (PANEL_PAGE_PERMISSIONS) rather than a second copy of the rule.
  * Before this, a staff/manager sidebar showed only live chat even though the
  * role could already edit products, media, reviews and content through the API.

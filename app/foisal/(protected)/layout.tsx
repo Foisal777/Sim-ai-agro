@@ -11,7 +11,7 @@ import { isDevAuthEnabled } from "@/lib/dev-auth";
    Admin panel shell — /foisal
    --------------------------------------------------------------------------
    The real gate is here, on the server: role is read from `profiles.role` for
-   the CURRENT Supabase session. middleware.ts applies the same rule before this
+   the CURRENT Supabase session. proxy.ts applies the same rule before this
    layout runs, so a customer never even reaches the render.
 
    Two tiers, by permission:

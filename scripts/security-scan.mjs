@@ -79,12 +79,12 @@ for (const file of source) {
 }
 
 /* 4 ── CSP must not allow inline scripts outside dev --------------------------- */
-const middleware = readFileSync("middleware.ts", "utf8");
+const middleware = readFileSync("proxy.ts", "utf8");
 if (/script-src[^;]*'unsafe-inline'/.test(middleware) && !/isDev \?/.test(middleware)) {
-  add("error", "middleware.ts", "script-src allows 'unsafe-inline'");
+  add("error", "proxy.ts", "script-src allows 'unsafe-inline'");
 }
 if (!/nonce-\$\{nonce\}/.test(middleware)) {
-  add("warn", "middleware.ts", "CSP no longer uses a per-request nonce");
+  add("warn", "proxy.ts", "CSP no longer uses a per-request nonce");
 }
 
 /* 5 ── raw HTML injection ------------------------------------------------------ */
@@ -176,7 +176,7 @@ for (const file of source.filter((f) => f.startsWith("./.env"))) {
 /* The old `lib/auth.ts` (own signed cookie) is gone: sessions live in the
    Supabase auth cookies, which @supabase/ssr writes httpOnly + SameSite=Lax.
    What must never come back is a bespoke cookie carrying a user id or role. */
-for (const file of ["lib/supabase/server.ts", "lib/supabase/client.ts", "middleware.ts"]) {
+for (const file of ["lib/supabase/server.ts", "lib/supabase/client.ts", "proxy.ts"]) {
   if (!source.includes(`./${file}`)) continue;
   const body = readFileSync(file, "utf8");
   if (/cookies\(\)\.set\(["'](?:uid|user|role|session_id)["']/.test(body)) {
@@ -206,7 +206,7 @@ for (const file of source.filter((f) => f.endsWith(".ts") && f.startsWith("app/a
 /* Every link, redirect and guard must import from lib/paths.ts. A hard-coded
    "/foisal" or "/admin" literal anywhere else means changing ADMIN_PATH would
    half-work — the worst possible outcome for a hidden panel. */
-const pathAllow = new Set(["lib/paths.ts", "app/robots.ts", "middleware.ts"]);
+const pathAllow = new Set(["lib/paths.ts", "app/robots.ts", "proxy.ts"]);
 for (const file of source.filter((f) => /^(app|components|lib)\//.test(f) && /\.(ts|tsx)$/.test(f))) {
   if (pathAllow.has(file)) continue;
   const body = readFileSync(file, "utf8");

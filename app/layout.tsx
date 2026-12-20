@@ -124,10 +124,10 @@ const HERO_CDN_ORIGIN = "https://images.unsplash.com";
 
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  /* Per-request CSP nonce minted in middleware.ts. Passing it here makes Next
+  /* Per-request CSP nonce minted in proxy.ts. Passing it here makes Next
      stamp every bootstrap/flight script it emits, which is what lets the policy
      run without 'unsafe-inline' for scripts. */
-  /* middleware.ts stamps `x-nonce`; reading it keeps the layout request-scoped
+  /* proxy.ts stamps `x-nonce`; reading it keeps the layout request-scoped
      so Next stamps every bootstrap script with the CSP nonce. Run header read
      and both cached settings reads concurrently to shave cold-start TTFB. */
   const [hdrs, delivery, store, socials] = await Promise.all([

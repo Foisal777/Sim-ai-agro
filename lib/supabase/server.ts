@@ -55,7 +55,7 @@ export async function createServerSupabaseClient(): Promise<SupabaseClient<Datab
         } catch {
           /* Called from a Server Component render: the response headers are
              already flushed, so the rotated cookie cannot be written here.
-             middleware.ts refreshes the session on the next request, so this
+             proxy.ts refreshes the session on the next request, so this
              is safe to ignore. */
         }
       },

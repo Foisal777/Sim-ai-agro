@@ -16,7 +16,7 @@ import { IS_PREVIEW } from "./lib/site-url";
    ========================================================================== */
 
 /* Content-Security-Policy ------------------------------------------------
-   CSP is set per-request in middleware.ts, with a fresh nonce. It cannot live
+   CSP is set per-request in proxy.ts, with a fresh nonce. It cannot live
    here: headers() is fixed for the whole build, while a nonce changes on every
    response. Two policies would also both arrive at the browser, and the
    stricter intersection of the two would apply.

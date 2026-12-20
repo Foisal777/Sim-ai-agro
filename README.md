@@ -62,7 +62,7 @@ Supabase (Postgres + Auth + Storage).
 | `/admin` কেন ৪০৪? | ইচ্ছাকৃত। পুরোনো ঠিকানা কখনো redirect হয় না, নাহলে প্যানেলের অস্তিত্ব ফাঁস হয়ে যায় |
 | ডিফল্ট পাসওয়ার্ড? | **নেই।** অ্যাডমিন = Supabase Auth user + `profiles.role = 'admin'` |
 | প্যানেল কে খুলতে পারে? | `admin` সব; `manager`/`staff` শুধু নিজের permission-এর পাতা (`lib/paths.ts`) |
-| লগইন কোথায় চেক হয়? | ৩ স্তরে — middleware (`middleware.ts`), panel layout (`app/foisal/(protected)/layout.tsx`), প্রতিটি API (`requirePermission`) |
+| লগইন কোথায় চেক হয়? | ৩ স্তরে — middleware (`proxy.ts`), panel layout (`app/foisal/(protected)/layout.tsx`), প্রতিটি API (`requirePermission`) |
 
 ### ০.২ — লক্ষণ দেখে কারণ ধরুন
 
@@ -203,7 +203,7 @@ SUPABASE_DEV_USER_NAME=ডেভ অ্যাডমিন
 
 | সমস্যা | কারণ | ঠিক করা হয়েছে |
 |---|---|---|
-| লগইন সফল, তবু বারবার লগইন পেজে ফেরা / সেশন হারানো | `middleware.ts`-এর প্রতিটি redirect `NextResponse.redirect()` দিয়ে নতুন response বানাত, ফলে `@supabase/ssr`-এর **refresh করা নতুন কুকি** হারিয়ে যেত → পুরোনো (একবার-ব্যবহারযোগ্য) refresh token দিয়ে পরের request → Supabase reject | নতুন `redirectKeepingSession()` — ৯টি গার্ড redirect-ই এখন rotated cookie + session header বহন করে |
+| লগইন সফল, তবু বারবার লগইন পেজে ফেরা / সেশন হারানো | `proxy.ts`-এর প্রতিটি redirect `NextResponse.redirect()` দিয়ে নতুন response বানাত, ফলে `@supabase/ssr`-এর **refresh করা নতুন কুকি** হারিয়ে যেত → পুরোনো (একবার-ব্যবহারযোগ্য) refresh token দিয়ে পরের request → Supabase reject | নতুন `redirectKeepingSession()` — ৯টি গার্ড redirect-ই এখন rotated cookie + session header বহন করে |
 | লোকাল ডেভে প্যানেল কখনো খোলেনি | `SUPABASE_DEV_USER_ID` override `profiles` row খুঁজত, না পেলে role হতো `customer` → `not_admin` | `lib/dev-auth.ts` একটি জায়গায় identity+role দেয়; middleware ও `getSessionUser()` দুটোই সেটা মানে; role ডিফল্ট `admin`; প্রোডাকশনে হার্ড-অফ |
 | DEV সেশন আসল লগইনের মতো দেখাত | কোনো ব্যাজ ছিল না | প্যানেল হেডারে **DEV মোড** ব্যাজ + লগইন পেজে ডেভ-নোট |
 | পাবলিক `/login` বান্ডলে অ্যাডমিন URL | `LoginForm` নিজেই `ADMIN_BASE` import করত | বেসটা এখন প্রপ হিসেবে আসে (`adminBase`), পাবলিক বান্ডলে প্যানেলের পথ যায় না — `npm run security` আবার ০ error |
@@ -365,7 +365,7 @@ scripts/            Type generator, SQL/column/permission checkers, security
                     scan, bundle budget, payment/order/tracking tests
 docs/               Live-camera guides, security/audit/deploy notes
 public/             brand/logo.svg, favicon.svg, category images
-middleware.ts       CSP, admin-path guard, Supabase session refresh
+proxy.ts       CSP, admin-path guard, Supabase session refresh
 next.config.ts      Image remote patterns, security headers
 vercel.json         Vercel framework/region/headers
 railway.json        Railway builder (Nixpacks)

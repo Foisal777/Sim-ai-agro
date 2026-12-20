@@ -45,7 +45,7 @@ export const VERCEL_ENV = process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "dev
 
 /**
  * Preview deployments get noindex. Production and local development do not.
- * Exported because next.config.ts, middleware.ts and layout.tsx all ask.
+ * Exported because next.config.ts, proxy.ts and layout.tsx all ask.
  */
 export const IS_PREVIEW = VERCEL_ENV === "preview";
 

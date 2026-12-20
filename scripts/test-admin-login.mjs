@@ -10,7 +10,7 @@
  *      just rotated. The browser kept the old (single-use) refresh token, the
  *      next request presented it, Supabase rejected it, and the user was
  *      bounced back to the login form forever. Every redirect after
- *      updateSession() must carry those cookies (middleware.ts →
+ *      updateSession() must carry those cookies (proxy.ts →
  *      redirectKeepingSession).
  *
  *   2. The local dev session override resolved to role "customer" in two
@@ -42,7 +42,7 @@ const code = (src) =>
   src
     .replace(/\/\*[\s\S]*?\*\//g, " ")
     .replace(/(^|[^:])\/\/[^\n]*/g, "$1");
-const middleware = read("middleware.ts");
+const middleware = read("proxy.ts");
 const serverClient = read("lib/supabase/server.ts");
 const mwHelper = read("lib/supabase/middleware.ts");
 const devAuth = read("lib/dev-auth.ts");

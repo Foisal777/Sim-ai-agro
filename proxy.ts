@@ -6,7 +6,7 @@ import { safeNextPath } from "@/lib/session";
 import { updateSession } from "@/lib/supabase/middleware";
 
 /* ==========================================================================
-   middleware.ts — session refresh + route guards
+   proxy.ts — session refresh + route guards
    --------------------------------------------------------------------------
    1. Refreshes the Supabase session on every document request (see
       lib/supabase/middleware.ts). This is what keeps a signed-in user signed in
@@ -37,10 +37,7 @@ function isPrivatePath(pathname: string): boolean {
 }
 
 function isStaticAsset(pathname: string): boolean {
-  return (
-    pathname.startsWith("/_next/") ||
-    /\.(?:png|jpe?g|svg|webp|avif|ico|gif|woff2?|ttf|txt|xml|webmanifest|json|js|css|map)$/i.test(pathname)
-  );
+  return (pathname.startsWith("/_next/") || /\.(?:png|jpe?g|svg|webp|avif|ico|gif|woff2?|ttf|txt|xml|webmanifest|json|js|css|map)$/i.test(pathname));
 }
 
 /**
@@ -208,7 +205,7 @@ function withRequestHeader(req: NextRequest, response: NextResponse, name: strin
   return next;
 }
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const isDev = process.env.NODE_ENV === "development";
 
@@ -378,9 +375,8 @@ export async function middleware(req: NextRequest) {
   return response;
 }
 
-/* Middleware runs on the Edge runtime in Next 15 (no `runtime` export).
-   @supabase/ssr is fetch/WebCrypto based, so the session work above is fine
-   there — nothing touches the Node filesystem or a database driver. */
+/* Next 16: proxy.ts always runs on the Node.js runtime. @supabase/ssr is
+   fetch/WebCrypto based, so the session work above needs nothing Node-specific. */
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|icons/|brand/|fonts/|images/|splash/).*)"],
 };
