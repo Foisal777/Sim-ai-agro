@@ -1,0 +1,159 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, BadgeCheck, CheckCircle2 } from "lucide-react";
+import { getOrderByNo } from "@/lib/data";
+import { canViewOrder } from "@/lib/order-access";
+import { getMethodByCode } from "@/lib/payment-methods";
+import { getStoreSettings, defaultStoreSettings, getPaymentSettings, defaultPaymentSettings } from "@/lib/site-settings";
+import { money } from "@/lib/format";
+import { PaymentGateway } from "@/components/payment/payment-gateway";
+import { db } from "@/lib/db";
+
+/* Private surface — keep it out of the index and out of snippets. */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false, nocache: true },
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function PaymentPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ method: string }>;
+  searchParams: Promise<{ order?: string; sub?: string }>;
+}) {
+  const { method: methodCode } = await params;
+  const { order: orderNo, sub: subNo } = await searchParams;
+
+  if (!orderNo && !subNo) {
+    return (
+      <div className="container-x py-20 text-center">
+        <h1 className="text-2xl font-bold">অর্ডার নম্বর পাওয়া যায়নি</h1>
+        <Link href="/products" className="btn-primary mt-5">
+          পণ্য দেখুন
+        </Link>
+      </div>
+    );
+  }
+
+  const [method, store, paySettings] = await Promise.all([
+    getMethodByCode(methodCode).catch(() => null),
+    getStoreSettings().catch(() => defaultStoreSettings),
+    getPaymentSettings().catch(() => defaultPaymentSettings),
+  ]);
+  if (!method) notFound();
+
+  // Amount is always resolved server-side — never read from the URL.
+  const order = orderNo ? await getOrderByNo(orderNo).catch(() => null) : null;
+  const sub = subNo ? await getSubscription(subNo).catch(() => null) : null;
+
+  const ownOrder = order ? await canViewOrder(order) : false;
+  const isCod = method.kind === "cod";
+
+  const amount = order ? Number(order.total) : sub ? Number(sub.amount) : null;
+  const paidByWallet = order
+    ? Number((order as { wallet_used?: number }).wallet_used ?? 0)
+    : 0;
+  const due =
+    amount == null
+      ? null
+      : Math.max(0, Math.round((amount - paidByWallet) * 100) / 100);
+
+  const paymentStatus = order?.payment_status ?? (sub?.status === "active" ? "paid" : sub?.status === "cancelled" ? "failed" : "pending");
+  const paymentRef = ownOrder
+    ? ((order as { payment_ref?: string | null } | null)?.payment_ref ?? null)
+    : sub?.payment_ref ?? null;
+  const rejectCount = ownOrder
+    ? Math.max(0, Number((order as { payment_reject_count?: number } | null)?.payment_reject_count ?? 0))
+    : 0;
+  const rejectReason = ownOrder
+    ? ((order as { payment_reject_reason?: string | null } | null)?.payment_reject_reason ?? null)
+    : null;
+
+  const refLabel = order ? `#${order.order_no}` : sub ? sub.sub_no : "";
+  const trackHref = order ? `/track?order=${order.order_no}` : "/account";
+
+  return (
+    <div className="min-h-[75vh] bg-[#eef2f5]/70 px-3 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-[460px]">
+        <div className="mb-4 flex items-center justify-between text-[12px]">
+          <Link
+            href={trackHref}
+            className="inline-flex items-center gap-1 font-medium text-neutral-600 transition hover:text-forest-900"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> ফিরে যান
+          </Link>
+          <span className="font-mono text-[11px] font-semibold text-neutral-500">
+            পেমেন্ট · {refLabel}
+          </span>
+        </div>
+
+        {isCod ? (
+          <div className="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5">
+            <div className="bg-gradient-to-br from-forest-700 to-forest-900 px-6 py-8 text-center text-white">
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white/20">
+                <CheckCircle2 className="h-8 w-8 text-white" />
+              </span>
+              <h1 className="mt-4 text-xl font-bold">
+                ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন
+              </h1>
+              <p className="mt-1.5 text-[13px] text-white/85">
+                পণ্য ডেলিভারির সময় ডেলিভারি ম্যানকে ঠিক পরিমাণ টাকা দিন।
+              </p>
+            </div>
+            <div className="p-5">
+              {amount != null ? (
+                <div className="flex items-center justify-between border-b border-neutral-100 py-2 text-[13px]">
+                  <span className="text-neutral-500">পরিশোধযোগ্য পরিমাণ</span>
+                  <span className="font-extrabold text-forest-900">
+                    {money(due ?? amount, true)}
+                  </span>
+                </div>
+              ) : null}
+              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+                <Link href={trackHref} className="btn-primary flex-1 justify-center">
+                  <BadgeCheck className="h-4 w-4" /> অর্ডার ট্র্যাক করুন
+                </Link>
+                <Link href="/products" className="btn-ghost flex-1 justify-center">
+                  আরও পণ্য দেখুন
+                </Link>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <PaymentGateway
+            method={method}
+            orderNo={order?.order_no ?? orderNo ?? undefined}
+            subNo={sub?.sub_no ?? subNo ?? undefined}
+            amount={due}
+            paidByWallet={paidByWallet}
+            initialPhone={ownOrder ? order?.phone ?? "" : ""}
+            initialPaymentStatus={paymentStatus}
+            initialPaymentRef={paymentRef}
+            canPoll={Boolean(ownOrder || sub)}
+            trackHref={trackHref}
+            helpline={store.phone || null}
+            whatsapp={store.whatsapp || null}
+            initialRejectCount={rejectCount}
+            initialMaxAttempts={paySettings.max_reject_attempts}
+            initialRejectReason={rejectReason}
+            helpNoteBn={paySettings.help_note_bn}
+            helpNoteEn={paySettings.help_note_en}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+async function getSubscription(subNo: string) {
+  const { data, error } = await db()
+    .from("user_subscriptions")
+    .select("sub_no, amount, status, plan_name_bn, user_id, payment_method, payment_ref")
+    .eq("sub_no", subNo.toUpperCase())
+    .maybeSingle();
+  if (error) return null;
+  return data;
+}

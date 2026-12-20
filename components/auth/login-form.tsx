@@ -1,0 +1,405 @@
+"use client";
+
+/**
+ * Sign-in form — one file, two doors.
+ *
+ *   variant="site"  → /login   (customer door: Google allowed, links to
+ *                              signup + password reset)
+ *   variant="panel" → /foisal/login (admin door: password only, and the
+ *                              session is refused unless the profile really
+ *                              carries a panel role)
+ *
+ * Everything is client-side Supabase (`@supabase/ssr` browser client), so the
+ * session cookies are written by the same helper the server guards read.
+ * Failures are translated into Bengali with the reason kept visible — an
+ * operator debugging "login ঠিক কিন্তু প্যানেল খুলছে না" needs the actual
+ * state, not a shrug.
+ */
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { ArrowRight, AtSign, KeyRound } from "lucide-react";
+
+import {
+  Alert,
+  FacebookButton,
+  FormDivider,
+  GoogleButton,
+  PasswordField,
+  SubmitButton,
+  TextField,
+} from "@/components/auth/auth-ui";
+import { createClient, setRememberSession, supabaseConfigured } from "@/lib/supabase/client";
+import { safeNextPath } from "@/lib/session";
+import { identifierToEmail, isBdMobile } from "@/lib/phone-account";
+
+const PANEL_ROLES = ["admin", "manager", "staff"] as const;
+
+/** Supabase speaks English; the customer reads Bengali. */
+function explain(message: string): string {
+  const m = message.toLowerCase();
+  if (m.includes("invalid login credentials")) return "ইমেইল বা পাসওয়ার্ড ঠিক নয়। আবার চেষ্টা করুন।";
+  if (m.includes("email not confirmed")) return "ইমেইল এখনো নিশ্চিত হয়নি — ইনবক্সে পাঠানো লিংকে ক্লিক করুন।";
+  if (m.includes("too many requests") || m.includes("rate limit"))
+    return "অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট পর আবার চেষ্টা করুন।";
+  if (m.includes("failed to fetch") || m.includes("network"))
+    return "সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+  if (m.includes("invalid email")) return "ইমেইল ঠিকানাটা সঠিক নয়।";
+  return message;
+}
+
+export function LoginForm({
+  admin = false,
+  adminBase = "/",
+}: {
+  /* The panel base is pushed in by the admin page on purpose: this bundle is
+     also served on the public /login, so it must not contain the admin URL. */
+  admin?: boolean;
+  adminBase?: string;
+}) {
+  const isPanel = admin;
+  const params = useSearchParams();
+
+  const nextParam = params.get("next");
+  const callbackError = params.get("error");
+  const callbackReason = params.get("reason");
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(true);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+
+  /* A guard bounced us back with ?error=callback_failed&reason=… — the email
+     link or Google round-trip failed. Say so once, then let the user retry. */
+  const bounced = callbackError === "session_expired" || callbackError === "session_check_failed";
+  const [canRetryPanel, setCanRetryPanel] = useState(false);
+
+  useEffect(() => {
+    if (!callbackError) return;
+
+    if (!bounced) {
+      setError(
+        callbackError === "callback_failed"
+          ? `লিংকটা আর কাজ করছে না (${callbackReason || "অজানা কারণ"})। আবার লগইন করুন অথবা নতুন লিংক নিন।`
+          : `লগইন সম্পন্ন হয়নি (${callbackReason || callbackError})। আবার চেষ্টা করুন।`
+      );
+      return;
+    }
+
+    /* The panel guard could not verify the session cookie it received. That is
+       almost always the cookie not having been committed to the request, not a
+       wrong password — so look at the browser's own session first. If one
+       exists, the fix is one click (a full page load), not retyping the
+       password. */
+    let cancelled = false;
+    void (async () => {
+      /* Ask the server itself what it saw (api/auth/admin-check answers for the
+         caller's own session only): cookie received? session rejected? role
+         read? Then say the one thing that is actually wrong instead of a
+         generic "আবার চেষ্টা করুন". */
+      let verdict: string | null = null;
+      let serverRole: string | null = null;
+      try {
+        const res = await fetch("/api/auth/admin-check", { cache: "no-store" });
+        const json = (await res.json()) as {
+          data?: { verdict?: string; effectiveRole?: string | null; authError?: string | null };
+        };
+        verdict = json.data?.verdict ?? null;
+        serverRole = json.data?.effectiveRole ?? null;
+      } catch {
+        /* offline — fall through to the generic message */
+      }
+      if (cancelled) return;
+
+      const hasClientSession = await createClient()
+        .auth.getSession()
+        .then(({ data }) => Boolean(data.session))
+        .catch(() => false);
+      if (cancelled) return;
+
+      if (verdict === "ok") {
+        setCanRetryPanel(true);
+        setError("অ্যাকাউন্ট ঠিক আছে — শুধু সেশনের কুকি সার্ভারে পৌঁছায়নি। নিচের বাটনে চাপুন।");
+        return;
+      }
+      if (verdict === "profile_missing") {
+        setError("লগইন হয়েছে, কিন্তু এই অ্যাকাউন্টের কোনো profile নেই — অ্যাডমিনকে MAKE_ADMINS.sql চালাতে বলুন।");
+        return;
+      }
+      if (verdict === "not_admin") {
+        setError(
+          `এই অ্যাকাউন্টের রোল “${serverRole ?? "অজানা"}” — প্যানেলে ঢুকতে admin/manager/staff দরকার।`
+        );
+        return;
+      }
+      if (verdict === "inactive") {
+        setError("অ্যাকাউন্টটি বন্ধ করা আছে — অ্যাডমিনের সাথে যোগাযোগ করুন।");
+        return;
+      }
+      if (hasClientSession) {
+        setCanRetryPanel(true);
+        setError("সেশন তৈরি হয়েছে, কিন্তু সার্ভার সেটা যাচাই করতে পারেনি। নিচের বাটনে চাপুন।");
+        return;
+      }
+      setError("সেশনের মেয়াদ শেষ — আবার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।");
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [callbackError, callbackReason, bounced]);
+
+  const destination = safeNextPath(nextParam, isPanel ? adminBase : "/");
+
+  /**
+   * The panel guard is a server check. Right after signInWithPassword the
+   * cookie is in document.cookie, but a request can still race it (and a soft
+   * navigation can be answered from the Router Cache with no cookie at all).
+   * Ask the server itself — api/auth/admin-check reports the caller's own
+   * session — until it agrees, then navigate for real.
+   */
+  async function serverSeesSession(): Promise<{ verdict: string | null; role: string | null }> {
+    for (const wait of [0, 250, 500, 900]) {
+      if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+      try {
+        const res = await fetch("/api/auth/admin-check", { cache: "no-store" });
+        const json = (await res.json()) as {
+          data?: { verdict?: string; effectiveRole?: string | null };
+        };
+        const verdict = json.data?.verdict ?? null;
+        if (verdict === "ok") return { verdict, role: json.data?.effectiveRole ?? null };
+        if (verdict === "profile_missing" || verdict === "not_admin" || verdict === "inactive")
+          return { verdict, role: json.data?.effectiveRole ?? null };
+      } catch {
+        /* network hiccup — try the next attempt */
+      }
+    }
+    return { verdict: null, role: null };
+  }
+
+  async function goToPanelIfAllowed(userId: string): Promise<string | null> {
+    const supabase = createClient();
+    const { data, error: profileError } = await supabase
+      .from("profiles")
+      .select("role, is_active")
+      .eq("id", userId)
+      .maybeSingle();
+
+    if (profileError) return `অ্যাকাউন্টের রোল পড়া যায়নি: ${profileError.message}`;
+
+    const row = data as { role?: string | null; is_active?: boolean | null } | null;
+    if (!row) return "এই অ্যাকাউন্টের কোনো প্রোফাইল নেই — অ্যাডমিনকে profiles টেবিলে রোল যোগ করতে বলুন।";
+    if (row.is_active === false) return "অ্যাকাউন্টটি বন্ধ করা আছে — অ্যাডমিনের সাথে যোগাযোগ করুন।";
+    if (!row.role || !(PANEL_ROLES as readonly string[]).includes(row.role))
+      return `এই অ্যাকাউন্টের রোল “${row.role ?? "নেই"}” — প্যানেলে ঢুকতে admin/manager/staff দরকার।`;
+
+    return null;
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setEmailError(null);
+
+    const typed = email.trim();
+    /* The same field takes an e-mail or a mobile number: a number account is
+       stored as 017XXXXXXXX@phone.bishwasagro.local (lib/phone-account.ts). */
+    if (!typed.includes("@") && !isBdMobile(typed)) {
+      setEmailError("সঠিক ইমেইল বা মোবাইল নম্বর লিখুন।");
+      return;
+    }
+    const cleanEmail = identifierToEmail(typed);
+    if (!password) {
+      setError("পাসওয়ার্ড লিখুন।");
+      return;
+    }
+    if (!supabaseConfigured) {
+      setError("Supabase কনফিগার করা নেই — NEXT_PUBLIC_SUPABASE_URL ও publishable key সেট করুন।");
+      return;
+    }
+
+    setPending(true);
+    try {
+      setRememberSession(remember);
+      const supabase = createClient();
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password,
+      });
+
+      if (signInError || !data.user) {
+        setError(explain(signInError?.message ?? "লগইন সম্পন্ন হয়নি।"));
+        return;
+      }
+
+      if (isPanel) {
+        const refusal = await goToPanelIfAllowed(data.user.id);
+        if (refusal) {
+          /* Not a panel user: do not leave a half-open session behind. */
+          await supabase.auth.signOut().catch(() => undefined);
+          setError(refusal);
+          return;
+        }
+
+        /* Wait for the server to actually see the new session before leaving
+           the page — otherwise the guard answers first and bounces us back. */
+        const seen = await serverSeesSession();
+        if (seen.verdict === "profile_missing" || seen.verdict === "not_admin" || seen.verdict === "inactive") {
+          setError(`সার্ভার বলছে: ${
+            seen.verdict === "profile_missing"
+              ? "এই অ্যাকাউন্টের profile নেই — MAKE_ADMINS.sql চালাতে হবে"
+              : seen.verdict === "inactive"
+                ? "অ্যাকাউন্ট বন্ধ আছে"
+                : `রোল “${seen.role ?? "অজানা"}”, প্যানেলের জন্য admin/manager/staff দরকার`
+          }।`);
+          setPending(false);
+          return;
+        }
+        if (!seen.verdict) {
+          /* Server still cannot see it after ~1.6s: keep the session (it is
+             valid), explain, and let the retry button do a hard load. */
+          setCanRetryPanel(true);
+          setError("লগইন হয়েছে, কিন্তু সার্ভার এখনো সেশন দেখতে পাচ্ছে না — নিচের বাটনে চাপুন।");
+          setPending(false);
+          return;
+        }
+      }
+
+      /* Full page load, not a client-side transition: the session cookies are
+         written with document.cookie by the browser client, and a soft
+         navigation can be served from the Router Cache without them — which
+         lands on the panel guard with no session and bounces straight back
+         here as "session_expired". A real navigation always carries them. */
+      window.location.assign(destination);
+    } catch (cause) {
+      setError(explain(cause instanceof Error ? cause.message : "অপ্রত্যাশিত সমস্যা হয়েছে।"));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function onOAuth(provider: "google" | "facebook") {
+    if (!supabaseConfigured) {
+      setError("Supabase কনফিগার করা নেই।");
+      return;
+    }
+    setError(null);
+    setPending(true);
+    try {
+      setRememberSession(remember);
+      const supabase = createClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destination)}`,
+        },
+      });
+      if (oauthError) {
+        /* provider not switched on in Supabase yet — say which one, plainly */
+        setError(
+          oauthError.message.toLowerCase().includes("provider is not enabled")
+            ? `${provider === "facebook" ? "ফেসবুক" : "গুগল"} লগইন এখনো চালু করা হয়নি — Supabase → Authentication → Providers থেকে চালু করুন।`
+            : explain(oauthError.message)
+        );
+      }
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-3.5" noValidate>
+      {error ? <Alert tone="error">{error}</Alert> : null}
+
+      {canRetryPanel ? (
+        <button
+          type="button"
+          onClick={() => {
+            setPending(true);
+            window.location.assign(destination);
+          }}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1f7a4d]/30 bg-[#1f7a4d]/8 px-4 py-2.5 text-[13.5px] font-semibold text-[#1f7a4d] transition hover:bg-[#1f7a4d]/14"
+        >
+          <ArrowRight className="h-4 w-4" /> প্যানেলে ঢুকুন
+        </button>
+      ) : null}
+
+      <TextField
+        label="ইমেইল বা মোবাইল নম্বর"
+        name="email"
+        type="text"
+        inputMode="text"
+        autoComplete="username"
+        placeholder="you@example.com অথবা 01712345678"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        icon={<AtSign className="h-4 w-4" />}
+        error={emailError}
+        disabled={pending}
+        required
+      />
+
+      <PasswordField
+        label="পাসওয়ার্ড"
+        name="password"
+        autoComplete="current-password"
+        placeholder="••••••••"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        icon={<KeyRound className="h-4 w-4" />}
+        disabled={pending}
+        required
+        hint={
+          !isPanel ? (
+            <Link href="/forgot-password" className="font-semibold text-[#1f7a4d] hover:underline">
+              পাসওয়ার্ড ভুলে গেছেন?
+            </Link>
+          ) : undefined
+        }
+      />
+
+      <div className="flex items-center justify-between pt-0.5">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] text-[#5d6b58]">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+            className="h-4 w-4 rounded border-[#c9cfc2] text-[#1f7a4d] focus:ring-[#1f7a4d]"
+          />
+          আমাকে মনে রাখুন
+        </label>
+        {isPanel ? (
+          <span className="text-[11px] text-[#8b9587]">শুধু অনুমোদিত অ্যাকাউন্ট</span>
+        ) : (
+          <span className="text-[11px] text-[#8b9587]">নিরাপদ সংযোগ</span>
+        )}
+      </div>
+
+      <SubmitButton pending={pending}>{isPanel ? "প্যানেলে ঢুকুন" : "লগইন করুন"}</SubmitButton>
+
+      {!isPanel ? (
+        <>
+          <FormDivider>অথবা</FormDivider>
+          <div className="grid grid-cols-2 gap-2.5">
+            <GoogleButton onClick={() => onOAuth("google")} disabled={pending} />
+            <FacebookButton onClick={() => onOAuth("facebook")} disabled={pending} />
+          </div>
+          <p className="pt-1 text-center text-[12.5px] text-[#6b7866]">
+            অ্যাকাউন্ট নেই?{" "}
+            <Link href="/signup" className="font-semibold text-[#1f7a4d] hover:underline">
+              সাইন আপ করুন <ArrowRight className="inline h-3 w-3" />
+            </Link>
+          </p>
+        </>
+      ) : (
+        <p className="pt-1 text-center text-[11.5px] leading-relaxed text-[#8b9587]">
+          অ্যাডমিন অ্যাক্সেস দরকার? সাইটের মালিককে বলুন{" "}
+          <code className="rounded bg-[#f3efe2] px-1 py-0.5 text-[10.5px]">MAKE_ADMINS.sql</code> চালাতে।
+        </p>
+      )}
+    </form>
+  );
+}
