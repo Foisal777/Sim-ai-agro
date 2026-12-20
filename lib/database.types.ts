@@ -218,6 +218,9 @@ export type Database = {
         is_active: boolean
         created_at: string
         updated_at: string
+        excerpt_en: string | null
+        content_en: string | null
+        tag_en: string | null
       }
       Insert: {
         id?: string
@@ -234,6 +237,9 @@ export type Database = {
         is_active?: boolean
         created_at?: string
         updated_at?: string
+        excerpt_en?: string | null
+        content_en?: string | null
+        tag_en?: string | null
       }
       Update: {
         id?: string
@@ -250,6 +256,9 @@ export type Database = {
         is_active?: boolean
         created_at?: string
         updated_at?: string
+        excerpt_en?: string | null
+        content_en?: string | null
+        tag_en?: string | null
       }
       Relationships: []
     }
@@ -839,6 +848,39 @@ export type Database = {
         price_cached?: number
         repeat_interval?: string
         is_active?: boolean
+        created_at?: string
+        updated_at?: string
+      }
+      Relationships: []
+    }
+      custom_roles: {
+      Row: {
+        slug: string
+        label_bn: string
+        label_en: string | null
+        description_bn: string | null
+        sort_order: number
+        created_by: string | null
+        created_at: string
+        updated_at: string
+      }
+      Insert: {
+        slug: string
+        label_bn: string
+        label_en?: string | null
+        description_bn?: string | null
+        sort_order?: number
+        created_by?: string | null
+        created_at?: string
+        updated_at?: string
+      }
+      Update: {
+        slug?: string
+        label_bn?: string
+        label_en?: string | null
+        description_bn?: string | null
+        sort_order?: number
+        created_by?: string | null
         created_at?: string
         updated_at?: string
       }
@@ -1903,6 +1945,7 @@ export type Database = {
         wallet_balance: number
         wallet_earned: number
         wallet_spent: number
+        custom_role: string | null
       }
       Insert: {
         id: string
@@ -1930,6 +1973,7 @@ export type Database = {
         wallet_balance?: number
         wallet_earned?: number
         wallet_spent?: number
+        custom_role?: string | null
       }
       Update: {
         id?: string
@@ -1957,6 +2001,7 @@ export type Database = {
         wallet_balance?: number
         wallet_earned?: number
         wallet_spent?: number
+        custom_role?: string | null
       }
       Relationships: []
     }
@@ -3244,6 +3289,14 @@ export type Database = {
       Args: { p_order: string }
       Returns: undefined
     }
+      custom_roles_cleanup_permissions: {
+      Args: {  }
+      Returns: Json
+    }
+      custom_roles_touch_updated_at: {
+      Args: {  }
+      Returns: Json
+    }
       gen_order_no: {
       Args: {  }
       Returns: string
@@ -3266,6 +3319,10 @@ export type Database = {
     }
       is_admin: {
       Args: {  }
+      Returns: boolean
+    }
+      is_configurable_role: {
+      Args: { p_role: string }
       Returns: boolean
     }
       is_my_seller: {
@@ -3347,6 +3404,10 @@ export type Database = {
       referrer_for_token: {
       Args: { p_code: string; p_user: string }
       Returns: string
+    }
+      refuse_unapproved_order_item: {
+      Args: {  }
+      Returns: Json
     }
       resolve_ref: {
       Args: { p_code: string; p_user: string }
