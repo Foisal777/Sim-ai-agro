@@ -201,7 +201,7 @@ export function CloudPlayer({
       />
 
       {status === "playing" && (
-        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 backdrop-blur">
+        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 backdrop-blur-sm">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
@@ -211,7 +211,7 @@ export function CloudPlayer({
       )}
 
       {status !== "playing" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-black/70 via-black/80 to-black/90 px-6 text-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b from-black/70 via-black/80 to-black/90 px-6 text-center">
           {status === "locked" ? (
             <div className="space-y-3">
               <Lock className="mx-auto h-6 w-6 text-white/90" strokeWidth={1.75} aria-hidden />
@@ -266,7 +266,7 @@ export function CloudPlayer({
       )}
 
       {status === "playing" && !compact && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2.5 pt-8 opacity-0 transition group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-3 pb-2.5 pt-8 opacity-0 transition group-hover:opacity-100">
           <p className="truncate text-[11px] font-medium text-white/85">{cameraName}</p>
         </div>
       )}

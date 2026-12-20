@@ -152,7 +152,7 @@ export function WalletSettingsForm({
         </h2>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <label className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 sm:col-span-2">
+          <label className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/2 p-3 sm:col-span-2">
             <span>
               <span className="block text-[12.5px] font-semibold">রেফারেল চালু</span>
               <span className="mt-0.5 block text-[10.5px] leading-relaxed text-sand-100/60">
@@ -260,7 +260,7 @@ export function WalletSettingsForm({
         </div>
       </section>
 
-      <p className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[11px] leading-relaxed text-sand-100/60">
+      <p className="rounded-2xl border border-white/6 bg-white/2 px-4 py-3 text-[11px] leading-relaxed text-sand-100/60">
         এই পাতার প্রতিটি পরিবর্তন <b>সাথে সাথে</b> কার্যকর হয় — চেকআউটের ওয়ালেট সীমা পরের পেজ
         লোডেই নতুন সংখ্যা দেখাবে, আর পরের ডেলিভারিতে কমিশন নতুন হিসাবে জমবে। প্রতিটি সেভ{" "}
         <b>অডিট লগে</b> ওঠে।

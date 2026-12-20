@@ -106,12 +106,12 @@ export function WalletManager({ initial }: { initial: Row[] }) {
         </p>
       </div>
 
-      <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3">
+      <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/3 px-3">
         <Search className="h-4 w-4 shrink-0 text-sand-100/60" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full bg-transparent py-2.5 text-[12.5px] outline-none"
+          className="w-full bg-transparent py-2.5 text-[12.5px] outline-hidden"
           placeholder="নাম, ফোন, ইমেইল বা রেফারেল কোড"
         />
       </div>
@@ -129,7 +129,7 @@ export function WalletManager({ initial }: { initial: Row[] }) {
           </thead>
           <tbody>
             {filtered.map((r) => (
-              <tr key={r.id} className="border-b border-white/[0.06] last:border-0">
+              <tr key={r.id} className="border-b border-white/6 last:border-0">
                 <td className="px-3 py-2">
                   <p className="font-medium text-sand-100/90">{r.full_name || "নাম নেই"}</p>
                   <p className="text-[10.5px] text-sand-100/60">{r.phone || r.email || "—"}</p>
@@ -147,14 +147,14 @@ export function WalletManager({ initial }: { initial: Row[] }) {
                 <td className="whitespace-nowrap px-3 py-2 text-right">
                   <button
                     onClick={() => open(r, 1)}
-                    className="rounded p-1.5 text-leaf-300 hover:bg-leaf-500/10"
+                    className="rounded-sm p-1.5 text-leaf-300 hover:bg-leaf-500/10"
                     aria-label="ক্রেডিট"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => open(r, -1)}
-                    className="rounded p-1.5 text-red-300 hover:bg-red-500/10"
+                    className="rounded-sm p-1.5 text-red-300 hover:bg-red-500/10"
                     aria-label="ডেবিট"
                   >
                     <Minus className="h-3.5 w-3.5" />
@@ -170,7 +170,7 @@ export function WalletManager({ initial }: { initial: Row[] }) {
       </div>
 
       {target ? (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6">
           <form onSubmit={save} className="card my-10 w-full max-w-md p-5">
             <h2 className="text-[15px] font-bold">
               {sign === 1 ? "ব্যালেন্স বাড়ান" : "ব্যালেন্স কমান"} — {target.full_name || target.phone}

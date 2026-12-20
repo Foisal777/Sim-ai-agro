@@ -146,7 +146,7 @@ export function SocialManager({ initial }: { initial: SocialLink[] }) {
       <ul className="space-y-2">
         {sorted.map((row, index) => (
           <li key={row.id} className={`card flex flex-wrap items-center gap-3 p-2.5 ${row.is_active ? "" : "opacity-50"}`}>
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-[11px] font-bold uppercase text-leaf-200">
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/6 text-[11px] font-bold uppercase text-leaf-200">
               {row.platform.slice(0, 2)}
             </div>
 
@@ -183,10 +183,10 @@ export function SocialManager({ initial }: { initial: SocialLink[] }) {
       </ul>
 
       {draft ? (
-        <div className="fixed inset-0 z-[96]">
-          <button className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" onClick={() => setDraft(null)} aria-label="বন্ধ" />
+        <div className="fixed inset-0 z-96">
+          <button className="absolute inset-0 bg-ink-950/70 backdrop-blur-xs" onClick={() => setDraft(null)} aria-label="বন্ধ" />
           <form onSubmit={save} className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-white/85 bg-neu-surface shadow-neu-lg">
-            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/6 px-4 py-3">
               <h2 className="text-[13.5px] font-bold">{draft.id ? "লিংক সম্পাদনা" : "নতুন সোশ্যাল লিংক"}</h2>
               <button type="button" onClick={() => setDraft(null)} className="rounded-lg p-1.5 text-sand-100/70 hover:bg-white/10">
                 <X className="h-4 w-4" />
@@ -242,7 +242,7 @@ export function SocialManager({ initial }: { initial: SocialLink[] }) {
                 </select>
               </label>
 
-              <div className="space-y-1.5 rounded-xl bg-white/[0.03] p-2.5">
+              <div className="space-y-1.5 rounded-xl bg-white/3 p-2.5">
                 <p className="text-[10px] font-semibold uppercase tracking-wide text-sand-100/60">কোথায় দেখাবে</p>
                 <Check label="হেডারে" checked={Boolean(draft.show_header)} onChange={(v) => set("show_header", v)} />
                 <Check label="ফুটারে" checked={Boolean(draft.show_footer)} onChange={(v) => set("show_footer", v)} />
@@ -256,7 +256,7 @@ export function SocialManager({ initial }: { initial: SocialLink[] }) {
               </label>
             </div>
 
-            <div className="flex gap-2 border-t border-white/[0.06] px-4 py-3">
+            <div className="flex gap-2 border-t border-white/6 px-4 py-3">
               <button type="button" onClick={() => setDraft(null)} className="btn-ghost flex-1 rounded-xl text-[12.5px]">
                 বাতিল
               </button>

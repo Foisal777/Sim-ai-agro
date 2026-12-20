@@ -88,7 +88,7 @@ export default async function SellerCamerasPage() {
       </header>
 
       {mine && (
-        <div className="mb-5 rounded-xl border border-white/8 bg-white/[0.02] p-4">
+        <div className="mb-5 rounded-xl border border-white/8 bg-white/2 p-4">
           <p className="text-[11px] uppercase tracking-wide text-sand-100/60">যুক্ত খামার</p>
           <p className="mt-0.5 text-[14px] font-semibold text-neu-ink">{mine.name_bn}</p>
           <p className="text-[11.5px] text-sand-100/60">
@@ -125,7 +125,7 @@ export default async function SellerCamerasPage() {
                       {r.note_bn ? ` · ${r.note_bn}` : ""}
                     </p>
                     {r.admin_note && (
-                      <p className="mt-1 rounded bg-white/[0.03] px-2 py-1 text-[11px] text-sand-100/70">
+                      <p className="mt-1 rounded-sm bg-white/3 px-2 py-1 text-[11px] text-sand-100/70">
                         অ্যাডমিন: {r.admin_note}
                       </p>
                     )}

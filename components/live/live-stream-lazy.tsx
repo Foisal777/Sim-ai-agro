@@ -80,13 +80,13 @@ export function LiveStreamLazy({ poster, cameraName, eager = false, ...rest }: L
       )}
 
       <span className="absolute inset-0 grid place-items-center">
-        <span className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2.5 text-[12.5px] font-semibold text-white ring-1 ring-white/20 backdrop-blur transition group-hover:bg-leaf-600/80">
+        <span className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2.5 text-[12.5px] font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm transition group-hover:bg-leaf-600/80">
           <Play className="h-4 w-4 fill-white" aria-hidden />
           লাইভ দেখুন
         </span>
       </span>
 
-      <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 backdrop-blur">
+      <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 backdrop-blur-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
         <span className="text-[10px] font-semibold tracking-wide text-white">লাইভ</span>
       </span>

@@ -120,7 +120,7 @@ export default async function AdminAuditPage({
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-[12px]">
-            <thead className="border-b border-white/[0.06] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="border-b border-white/6 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-4 py-2.5">সময়</th>
                 <th className="px-4 py-2.5">ব্যক্তি</th>
@@ -129,7 +129,7 @@ export default async function AdminAuditPage({
                 <th className="px-4 py-2.5">IP</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-white/5">
               {rows.map((row) => {
                 return (
                   <tr key={row.id} className="align-top">
@@ -143,7 +143,7 @@ export default async function AdminAuditPage({
                       </p>
                     </td>
                     <td className="px-4 py-2.5">
-                      <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px]">
+                      <span className="rounded-full bg-white/6 px-2 py-0.5 text-[11px]">
                         {ACTION_BN[row.action] ?? row.action}
                       </span>
                       <span className="ml-1.5 text-sand-100/60">

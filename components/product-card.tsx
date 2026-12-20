@@ -50,7 +50,7 @@ export function ProductCard({ product, priority = false }: { product: CardProduc
   return (
     <TiltCard className="h-full" maxTilt={6}>
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-t-3xl bg-neu-sunken">
+      <div className="relative aspect-4/3 overflow-hidden rounded-t-3xl bg-neu-sunken">
         <Link
           href={`/products/${product.slug}`}
           className="relative block h-full w-full"
@@ -139,7 +139,7 @@ export function ProductCard({ product, priority = false }: { product: CardProduc
 
           <div className="mt-2.5">
             {qty > 0 ? (
-              <div className="flex min-h-[42px] w-full items-center justify-between rounded-xl bg-gradient-to-r from-forest-900 via-forest-800 to-forest-900 p-1 text-white shadow-[0_8px_18px_-8px_rgba(14,79,40,0.65)] ring-1 ring-forest-950/15">
+              <div className="flex min-h-[42px] w-full items-center justify-between rounded-xl bg-linear-to-r from-forest-900 via-forest-800 to-forest-900 p-1 text-white shadow-[0_8px_18px_-8px_rgba(14,79,40,0.65)] ring-1 ring-forest-950/15">
                 <button
                   type="button"
                   onClick={() => cart.setQty(product.id, qty - 1)}
@@ -167,7 +167,7 @@ export function ProductCard({ product, priority = false }: { product: CardProduc
                 onClick={addToCart}
                 disabled={soldOut}
                 aria-disabled={soldOut || adding}
-                className="btn-primary btn-sm flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl !px-3 !py-2 text-[12px] font-semibold whitespace-nowrap aria-disabled:opacity-75 sm:text-[12.5px]"
+                className="btn-primary btn-sm flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl px-3! py-2! text-[12px] font-semibold whitespace-nowrap aria-disabled:opacity-75 sm:text-[12.5px]"
               >
                 {adding ? (
                   <Check className="h-4 w-4 shrink-0" aria-hidden />

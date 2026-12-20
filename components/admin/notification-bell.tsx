@@ -168,7 +168,7 @@ export function AdminNotificationBell({
       >
         <Bell className="h-[18px] w-[18px]" />
         {unread > 0 ? (
-          <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white shadow-sm">
+          <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white shadow-xs">
             {badgeText}
           </span>
         ) : null}
@@ -176,7 +176,7 @@ export function AdminNotificationBell({
 
       {open ? (
         <div
-          className="fixed right-3 top-[68px] z-[90] w-[min(360px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-neu-line/80 bg-[#faf6ec] shadow-xl sm:absolute sm:right-0 sm:top-full sm:mt-2"
+          className="fixed right-3 top-[68px] z-90 w-[min(360px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-neu-line/80 bg-[#faf6ec] shadow-xl sm:absolute sm:right-0 sm:top-full sm:mt-2"
           role="dialog"
           aria-label={en ? "Admin notifications" : "অ্যাডমিন নোটিফিকেশন"}
         >
@@ -216,11 +216,11 @@ export function AdminNotificationBell({
                   key={item.id}
                   type="button"
                   onClick={() => void markOne(item)}
-                  className={`flex w-full items-start gap-2.5 px-3.5 py-3 text-left transition hover:bg-black/[0.03] ${
-                    item.is_read ? "opacity-70" : "bg-leaf-600/[0.06]"
+                  className={`flex w-full items-start gap-2.5 px-3.5 py-3 text-left transition hover:bg-black/3 ${
+                    item.is_read ? "opacity-70" : "bg-leaf-600/6"
                   }`}
                 >
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
+                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white shadow-xs">
                     <KindIcon kind={item.kind} />
                   </span>
                   <span className="min-w-0 flex-1">

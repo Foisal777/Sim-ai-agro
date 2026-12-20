@@ -279,7 +279,7 @@ async function loadHomeSections() {
     try {
       ringPool = await getProducts({ sort: "newest", inStockOnly: true, limit: 60 });
     } catch (err) {
-      failed.push("ring");
+      failed.push("ring-3");
       console.error(`[home] read failed key=ring err=${redact(err)}`);
     }
   }

@@ -96,7 +96,7 @@ export function TrackForm({ initialOrder }: { initialOrder: string }) {
 
       {order ? (
         <div className="card p-5 animate-fade-up">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.06] pb-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/6 pb-4">
             <div>
               <p className="text-[10.5px] uppercase tracking-wider text-sand-100/60">অর্ডার নম্বর</p>
               <p className="font-mono text-base font-bold text-leaf-200">{order.order_no}</p>
@@ -154,7 +154,7 @@ export function TrackForm({ initialOrder }: { initialOrder: string }) {
             </ol>
           )}
 
-          <div className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] p-3 text-[12px] text-sand-100/60">
+          <div className="mt-4 space-y-1.5 rounded-xl bg-white/3 p-3 text-[12px] text-sand-100/60">
             <p className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-leaf-400" />
               {order.customer_name} · {order.phone}

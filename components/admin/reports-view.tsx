@@ -111,9 +111,9 @@ export function ReportsView({ orders, dbReady }: { orders: Row[]; dbReady: boole
             {buckets.map(([key, v]) => (
               <li key={key} className="flex items-center gap-3">
                 <span className="w-28 shrink-0 truncate text-[10.5px] text-sand-100/70">{key}</span>
-                <div className="h-5 flex-1 overflow-hidden rounded-full bg-white/[0.04]">
+                <div className="h-5 flex-1 overflow-hidden rounded-full bg-white/4">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-leaf-700 to-leaf-400"
+                    className="h-full rounded-full bg-linear-to-r from-leaf-700 to-leaf-400"
                     style={{ width: `${Math.max(3, (v.revenue / maxRevenue) * 100)}%` }}
                   />
                 </div>

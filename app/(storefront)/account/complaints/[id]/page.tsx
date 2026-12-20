@@ -133,7 +133,7 @@ export default async function ComplaintDetailPage({ params }: Ctx) {
         ) : null}
 
         <dl className="grid gap-1.5 pt-2 text-[11.5px] sm:grid-cols-2">
-          <div className="flex justify-between gap-2 rounded-lg bg-white/[0.04] px-2.5 py-1.5">
+          <div className="flex justify-between gap-2 rounded-lg bg-white/4 px-2.5 py-1.5">
             <dt className="text-sand-100/60">কাঙ্ক্ষিত সমাধান</dt>
             <dd className="font-semibold text-sand-100/80">
               {resolutionLabelBn(complaint.preferred_resolution)}

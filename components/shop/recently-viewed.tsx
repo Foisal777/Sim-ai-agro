@@ -159,7 +159,7 @@ export function WishlistButton({
         onClick={toggle}
         aria-label={t("পছন্দের তালিকায় যোগ", "Toggle wishlist")}
         aria-pressed={saved}
-        className="absolute right-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-black/45 text-white backdrop-blur transition hover:bg-black/65"
+        className="absolute right-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65"
       >
         <Heart className={`h-3.5 w-3.5 ${saved ? "fill-red-400 text-red-400" : ""}`} />
       </button>

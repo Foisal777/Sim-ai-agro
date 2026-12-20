@@ -76,7 +76,7 @@ export function PaymentSubmitForm({
   if (done) {
     return (
       <div className="card overflow-hidden">
-        <div className="bg-gradient-to-br from-leaf-600/25 to-leaf-700/10 px-6 py-7 text-center">
+        <div className="bg-linear-to-br from-leaf-600/25 to-leaf-700/10 px-6 py-7 text-center">
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf-500/20">
             <CheckCircle2 className="h-7 w-7 text-leaf-300" />
           </span>
@@ -103,7 +103,7 @@ export function PaymentSubmitForm({
 
   return (
     <div className="card overflow-hidden">
-      <div className="border-b border-white/[0.06] bg-white/[0.02] px-5 py-3.5">
+      <div className="border-b border-white/6 bg-white/2 px-5 py-3.5">
         <h2 className="flex items-center gap-2 text-[15px] font-bold">
           <Send className="h-4 w-4 text-leaf-300" />
           {requiresTrx ? "পেমেন্ট জমা দিন" : "পেমেন্ট সম্পন্ন করুন"}

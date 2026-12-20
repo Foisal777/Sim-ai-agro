@@ -76,7 +76,7 @@ export function ProductDetail({
     <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
       {/* gallery */}
       <div>
-        <div className="card relative aspect-square overflow-hidden rounded-[1.75rem] sm:aspect-[4/3]">
+        <div className="card relative aspect-square overflow-hidden rounded-[1.75rem] sm:aspect-4/3">
           {images[active] ? (
             <Image
               src={images[active]}
@@ -106,7 +106,7 @@ export function ProductDetail({
             path={`/products/${product.slug}`}
             title={product.name_bn}
             variant="icon"
-            className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ink-950/70 text-white/80 backdrop-blur transition hover:bg-ink-950 hover:text-white"
+            className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ink-950/70 text-white/80 backdrop-blur-sm transition hover:bg-ink-950 hover:text-white"
           />
         </div>
 
@@ -248,7 +248,7 @@ export function ProductDetail({
             { Icon: Undo2, t: t("২৪ ঘণ্টায় রিটার্ন", "24h easy returns") },
             { Icon: ShieldCheck, t: t("কেমিক্যাল মুক্ত", "Chemical-free") },
           ].map(({ Icon, t: label }) => (
-            <li key={label} className="flex items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
+            <li key={label} className="flex items-center gap-2 rounded-xl border border-white/6 bg-white/2 px-3 py-2.5">
               <Icon className="h-4 w-4 shrink-0 text-leaf-400" />
               <span className="text-[11.5px] text-sand-100/65">{label}</span>
             </li>

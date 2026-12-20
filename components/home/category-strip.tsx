@@ -157,7 +157,7 @@ export function CategoryStrip({ categories }: { categories: StripCategory[] }) {
             type="button"
             onClick={() => nudge(-1)}
             aria-label={t("বামে সরান", "Scroll left")}
-            className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-sand-100/80 transition hover:bg-white/10"
+            className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/6 text-sand-100/80 transition hover:bg-white/10"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -165,7 +165,7 @@ export function CategoryStrip({ categories }: { categories: StripCategory[] }) {
             type="button"
             onClick={() => nudge(1)}
             aria-label={t("ডানে সরান", "Scroll right")}
-            className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-sand-100/80 transition hover:bg-white/10"
+            className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/6 text-sand-100/80 transition hover:bg-white/10"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -174,13 +174,13 @@ export function CategoryStrip({ categories }: { categories: StripCategory[] }) {
 
       <div
         ref={rail}
-        className="mt-2.5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-2.5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden"
       >
         {categories.map((c) => (
           <Link
             key={c.slug}
             href={`/categories/${c.slug}`}
-            className="group flex w-[92px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl border border-white/[0.07] bg-white/[0.04] px-2 py-2.5 text-center transition hover:border-leaf-500/40 hover:bg-white/[0.07]"
+            className="group flex w-[92px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl border border-white/[0.07] bg-white/4 px-2 py-2.5 text-center transition hover:border-leaf-500/40 hover:bg-white/[0.07]"
           >
             <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-ink-800 text-lg ring-1 ring-white/10">
               {c.image ? (

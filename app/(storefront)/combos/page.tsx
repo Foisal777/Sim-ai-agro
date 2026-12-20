@@ -80,7 +80,7 @@ export default async function CombosPage() {
                 return (
                   <article key={combo.id} className="card card-hover overflow-hidden">
                     <div className="grid sm:grid-cols-[180px_1fr]">
-                      <div className="relative aspect-[16/10] sm:aspect-auto">
+                      <div className="relative aspect-16/10 sm:aspect-auto">
                         {combo.image ? (
                           <Image
                             src={combo.image}
@@ -145,7 +145,7 @@ export default async function CombosPage() {
         ) : null
       )}
 
-      <div className="card mt-12 flex flex-col items-start justify-between gap-4 border-neu-accent/25 bg-gradient-to-r from-neu-accent-soft to-neu-raised p-6 sm:flex-row sm:items-center">
+      <div className="card mt-12 flex flex-col items-start justify-between gap-4 border-neu-accent/25 bg-linear-to-r from-neu-accent-soft to-neu-raised p-6 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-lg font-bold">প্রতি সপ্তাহে অটোমেটিক বক্স চান?</h2>
           <p className="mt-1 text-[13px] text-sand-100/60">

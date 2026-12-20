@@ -65,14 +65,14 @@ export default async function AccountDashboard() {
         </div>
 
         {orders.length ? (
-          <ul className="mt-3 divide-y divide-white/[0.06]">
+          <ul className="mt-3 divide-y divide-white/6">
             {orders.slice(0, 5).map((o) => (
               <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <div className="min-w-0">
                   <p className="font-mono text-[12.5px] font-semibold text-leaf-200">{o.order_no}</p>
                   <p className="text-[11px] text-sand-100/60">{formatDateBn(o.created_at)}</p>
                 </div>
-                <span className="badge bg-white/[0.06] text-sand-100/70">
+                <span className="badge bg-white/6 text-sand-100/70">
                   {o.status === "received" ? "গৃহীত" : o.status === "packing" ? "প্যাকিং" : o.status === "shipped" ? "পথে" : o.status === "delivered" ? "সম্পন্ন" : "বাতিল"}
                 </span>
                 <p className="text-[13px] font-bold">{money(Number(o.total), true)}</p>
@@ -101,7 +101,7 @@ export default async function AccountDashboard() {
           </div>
           <ul className="mt-3 space-y-2">
             {subs.slice(0, 3).map((s) => (
-              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/[0.03] px-3 py-2.5">
+              <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/3 px-3 py-2.5">
                 <div>
                   <p className="text-[12.5px] font-semibold">{s.package_name}</p>
                   <p className="font-mono text-[10.5px] text-sand-100/60">{s.sub_no}</p>

@@ -57,7 +57,7 @@ export function CombosStrip({ combos }: { combos: Combo[] }) {
 
             return (
               <article key={combo.id} className="card card-hover flex flex-col overflow-hidden sm:flex-row">
-                <div className="relative aspect-[16/10] shrink-0 sm:aspect-auto sm:w-40">
+                <div className="relative aspect-16/10 shrink-0 sm:aspect-auto sm:w-40">
                   {combo.image ? (
                     <Image
                       src={combo.image}
@@ -67,7 +67,7 @@ export function CombosStrip({ combos }: { combos: Combo[] }) {
                       className="object-cover"
                     />
                   ) : null}
-                  <span className="absolute left-2.5 top-2.5 badge bg-ink-950/90 text-[#dcefd2]">
+                  <span className="absolute left-2.5 top-2.5 badge bg-ink-950/90 text-forest-100">
                     {combo.kind === "daily" ? t("ডেইলি", "Daily") : t("উইকলি", "Weekly")}
                   </span>
                   {saving > 0 ? (
@@ -116,7 +116,7 @@ export function CombosStrip({ combos }: { combos: Combo[] }) {
           })}
         </div>
 
-        <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-ink-850/60 px-5 py-4 sm:flex-row">
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/6 bg-ink-850/60 px-5 py-4 sm:flex-row">
           <p className="flex items-center gap-2 text-[12.5px] text-sand-100/60">
             <CalendarDays className="h-4 w-4 text-leaf-300" />
             {t(

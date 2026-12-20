@@ -130,7 +130,7 @@ export function SupplierCard({ supplier }: { supplier: SupplierInfo }) {
 
         {/* supplier quality — v_supplier_quality (migration 0005) */}
         {supplier.quality && supplier.quality.review_count > 0 ? (
-          <div className="mt-3 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5">
+          <div className="mt-3 rounded-xl border border-white/[0.07] bg-white/2 p-2.5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[10px] uppercase tracking-wide text-sand-100/60">
                 {t("সেলার কোয়ালিটি", "Seller quality")}
@@ -170,7 +170,7 @@ export function SupplierCard({ supplier }: { supplier: SupplierInfo }) {
 
         {/* harvest + source */}
         <dl className="mt-3 grid grid-cols-2 gap-2">
-          <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-2.5 py-2">
+          <div className="rounded-xl border border-white/[0.07] bg-white/2 px-2.5 py-2">
             <dt className="text-[10px] uppercase tracking-wide text-sand-100/60">
               {t("তোলার তারিখ", "Harvest date")}
             </dt>
@@ -178,7 +178,7 @@ export function SupplierCard({ supplier }: { supplier: SupplierInfo }) {
               {supplier.harvestDate ? formatDateBn(supplier.harvestDate) : t("প্রতিদিন তাজা", "Fresh daily")}
             </dd>
           </div>
-          <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-2.5 py-2">
+          <div className="rounded-xl border border-white/[0.07] bg-white/2 px-2.5 py-2">
             <dt className="text-[10px] uppercase tracking-wide text-sand-100/60">
               {t("পণ্যের উৎস", "Product source")}
             </dt>
@@ -240,7 +240,7 @@ export function SupplierCard({ supplier }: { supplier: SupplierInfo }) {
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href={supplier.storeHref}
-            className="btn-ghost flex-1 !px-3 !py-2 !text-[12px]"
+            className="btn-ghost flex-1 px-3! py-2! text-[12px]!"
           >
             {t("এই সেলারের সব পণ্য দেখুন", "See all products from this seller")}
             <ChevronRight className="ml-1 inline h-3.5 w-3.5" />
@@ -248,7 +248,7 @@ export function SupplierCard({ supplier }: { supplier: SupplierInfo }) {
           {supplier.farmSlug ? (
             <Link
               href={`/live/farms/${supplier.farmSlug}`}
-              className="btn-ghost !px-3 !py-2 !text-[12px]"
+              className="btn-ghost px-3! py-2! text-[12px]!"
             >
               {t("খামার দেখুন", "Visit farm")}
             </Link>

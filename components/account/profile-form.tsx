@@ -241,7 +241,7 @@ export function ProfileForm({
     <div className="space-y-5">
       {/* ── welcome nudge (first visit after signup) */}
       {welcome ? (
-        <div className="relative overflow-hidden rounded-2xl border border-leaf-500/30 bg-gradient-to-br from-leaf-700/25 via-ink-850 to-ink-900 p-4">
+        <div className="relative overflow-hidden rounded-2xl border border-leaf-500/30 bg-linear-to-br from-leaf-700/25 via-ink-850 to-ink-900 p-4">
           <button
             onClick={() => setWelcome(false)}
             className="absolute right-3 top-3 text-sand-100/60 hover:text-sand-100"
@@ -274,7 +274,7 @@ export function ProfileForm({
 
       {/* ── identity card */}
       <div className="card overflow-hidden">
-        <div className="h-20 bg-gradient-to-r from-leaf-800 via-leaf-700 to-leaf-800" />
+        <div className="h-20 bg-linear-to-r from-leaf-800 via-leaf-700 to-leaf-800" />
         <div className="px-4 pb-4 sm:px-5">
           <div className="-mt-9 flex items-end justify-between gap-3">
             <div className="relative">
@@ -336,7 +336,7 @@ export function ProfileForm({
               <Badge tone="neutral">সেলার</Badge>
             ) : null}
             {premium?.active ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/20 to-yellow-400/20 px-2 py-0.5 text-[10.5px] font-bold text-amber-200 ring-1 ring-amber-400/30">
+              <span className="inline-flex items-center gap-1 rounded-full bg-linear-to-r from-amber-500/20 to-yellow-400/20 px-2 py-0.5 text-[10.5px] font-bold text-amber-200 ring-1 ring-amber-400/30">
                 <BadgeCheck className="h-3 w-3" />
                 প্রিমিয়াম
               </span>
@@ -367,7 +367,7 @@ export function ProfileForm({
               </Link>
             </div>
           ) : (
-            <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
+            <div className="mt-3 rounded-xl border border-white/10 bg-white/3 px-3 py-2">
               <p className="text-[12px] text-sand-100/70">
                 {premium?.trialActive
                   ? `ফ্রি ট্রায়াল চলছে — আর ${premium.trialMinutes} মিনিট`
@@ -412,7 +412,7 @@ export function ProfileForm({
               <input
                 value={form.full_name}
                 onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))}
-                className="input !pl-10"
+                className="input pl-10!"
                 placeholder={t("রফিকুল ইসলাম", "Rafiqul Islam")}
                 autoComplete="name"
               />
@@ -427,7 +427,7 @@ export function ProfileForm({
               <input
                 value={form.phone}
                 onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                className="input !pl-10"
+                className="input pl-10!"
                 placeholder="01712345678"
                 inputMode="tel"
                 autoComplete="tel"
@@ -449,12 +449,12 @@ export function ProfileForm({
             />
           </label>
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
+          <div className="rounded-xl border border-white/10 bg-white/2 p-3">
             <p className="text-[12px] font-semibold">সংরক্ষিত ঠিকানা</p>
             <p className="mt-0.5 text-[11px] text-sand-100/60">
               বিভাগ → জেলা → উপজেলা অনুযায়ী ঠিকানা যোগ করুন
             </p>
-            <Link href="/account/addresses" className="btn-ghost mt-2 !px-3 !py-1.5 !text-[11.5px]">
+            <Link href="/account/addresses" className="btn-ghost mt-2 px-3! py-1.5! text-[11.5px]!">
               ঠিকানা ম্যানেজ করুন →
             </Link>
           </div>

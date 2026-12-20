@@ -210,7 +210,7 @@ export function SiteHeader({
                     href={item.href}
                     className={`rounded-full px-3.5 py-2 text-[13.5px] font-medium transition ${
                       active
-                        ? "bg-forest-900 text-white shadow-sm"
+                        ? "bg-forest-900 text-white shadow-xs"
                         : "text-neu-muted hover:bg-white/70 hover:text-forest-900"
                     }`}
                   >
@@ -343,7 +343,7 @@ export function SiteHeader({
               }
             }}
             aria-label={t(`কার্ট ড্রয়ার খুলুন — ${cart.count}টি পণ্য`, `Open cart drawer — ${cart.count} items`)}
-            className={`pointer-events-auto group relative flex h-[46px] touch-pan-y items-center rounded-l-[16px] border border-r-0 border-limeleaf/35 bg-gradient-to-br from-[#1d7a47] via-[#0f522f] to-[#082f1b] text-white shadow-[0_10px_26px_-8px_rgba(8,47,27,0.7),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-300 ease-out will-change-transform hover:translate-x-0 hover:border-limeleaf/60 focus-visible:translate-x-0 active:scale-[0.98] ${
+            className={`pointer-events-auto group relative flex h-[46px] touch-pan-y items-center rounded-l-[16px] border border-r-0 border-limeleaf/35 bg-linear-to-br from-[#1d7a47] via-[#0f522f] to-[#082f1b] text-white shadow-[0_10px_26px_-8px_rgba(8,47,27,0.7),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-300 ease-out will-change-transform hover:translate-x-0 hover:border-limeleaf/60 focus-visible:translate-x-0 active:scale-[0.98] ${
               cartPeek ? "translate-x-0" : "translate-x-[calc(100%-48px)]"
             } ${
               cartBurst.active
@@ -360,8 +360,8 @@ export function SiteHeader({
                 aria-hidden
                 className={`pointer-events-none absolute inset-0 z-20 rounded-l-[16px] mix-blend-screen ${
                   cartBurst.mode === "add"
-                    ? "cart-blink-glow bg-gradient-to-tr from-limeleaf/75 via-amber-300/45 to-limeleaf/55"
-                    : "cart-blink-minus bg-gradient-to-tr from-rose-400/75 via-amber-400/45 to-rose-500/55"
+                    ? "cart-blink-glow bg-linear-to-tr from-limeleaf/75 via-amber-300/45 to-limeleaf/55"
+                    : "cart-blink-minus bg-linear-to-tr from-rose-400/75 via-amber-400/45 to-rose-500/55"
                 }`}
               />
             ) : null}
@@ -382,7 +382,7 @@ export function SiteHeader({
                 {cart.count > 0 ? (
                   <span
                     key={`cnt-${cartBurst.key}`}
-                    className={`absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-limeleaf px-1 text-[9.5px] font-black leading-none text-forest-950 shadow-sm ring-[1.5px] ring-[#0c4426] ${
+                    className={`absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-limeleaf px-1 text-[9.5px] font-black leading-none text-forest-950 shadow-xs ring-[1.5px] ring-[#0c4426] ${
                       cartBurst.active ? "cart-count-pop" : ""
                     }`}
                   >

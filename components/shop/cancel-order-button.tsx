@@ -62,7 +62,7 @@ export function CancelOrderButton({ orderNo, status }: { orderNo: string; status
             type="button"
             onClick={cancel}
             disabled={pending}
-            className="btn-ghost btn-sm !border-red-500/40 !text-red-300 hover:!bg-red-500/10"
+            className="btn-ghost btn-sm border-red-500/40! text-red-300! hover:bg-red-500/10!"
           >
             {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <XCircle className="h-3.5 w-3.5" />}
             হ্যাঁ, বাতিল
@@ -80,7 +80,7 @@ export function CancelOrderButton({ orderNo, status }: { orderNo: string; status
         <button
           type="button"
           onClick={() => setAsking(true)}
-          className="btn-ghost btn-sm !border-red-500/30 !text-red-300 hover:!bg-red-500/10"
+          className="btn-ghost btn-sm border-red-500/30! text-red-300! hover:bg-red-500/10!"
         >
           <XCircle className="h-3.5 w-3.5" /> অর্ডার বাতিল করুন
         </button>

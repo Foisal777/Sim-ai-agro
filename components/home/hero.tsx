@@ -68,7 +68,7 @@ export function Hero({ categories }: { categories: { slug: string; name_bn: stri
                 { n: "৮ ঘণ্টা", l: t("ঢাকায় ডেলিভারি", "Dhaka delivery"), icon: Truck },
                 { n: "১০০%", l: t("তাজা ও নিরাপদ", "Fresh & safe"), icon: BadgeCheck },
               ].map(({ n, l, icon: Icon }) => (
-                <div key={l} className="rounded-2xl border border-neu-line/70 bg-white/70 px-3 py-3 shadow-sm">
+                <div key={l} className="rounded-2xl border border-neu-line/70 bg-white/70 px-3 py-3 shadow-xs">
                   <Icon className="h-4 w-4 text-terra" aria-hidden />
                   <dt className="mt-1.5 text-[15px] font-extrabold text-forest-900">{n}</dt>
                   <dd className="text-[11px] leading-snug text-neu-muted">{l}</dd>
@@ -88,7 +88,7 @@ export function Hero({ categories }: { categories: { slug: string; name_bn: stri
             <Link
               key={c.slug}
               href={`/categories/${c.slug}`}
-              className="chip shrink-0 !px-3.5 !py-2 text-[12px] !bg-white/80"
+              className="chip shrink-0 px-3.5! py-2! text-[12px] bg-white/80!"
             >
               <CategoryIcon icon={c.icon} slug={c.slug} className="h-5 w-5 shrink-0 text-forest-700" />
               {c.name_bn}

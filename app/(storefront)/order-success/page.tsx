@@ -43,7 +43,7 @@ export default async function OrderSuccessPage({
 
         {order ? (
           <div className="card mt-7 p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.06] pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/6 pb-4">
               <div>
                 <p className="text-[10.5px] uppercase tracking-wider text-sand-100/60">অর্ডার নম্বর</p>
                 <p className="mt-0.5 font-mono text-lg font-bold text-leaf-200">{order.order_no}</p>
@@ -93,7 +93,7 @@ export default async function OrderSuccessPage({
 
             {/* items */}
             {order.order_items?.length ? (
-              <div className="mt-5 border-t border-white/[0.06] pt-4">
+              <div className="mt-5 border-t border-white/6 pt-4">
                 <p className="mb-2.5 text-[12px] font-semibold text-sand-100/60">
                   পণ্য ({order.order_items.length})
                 </p>
@@ -108,7 +108,7 @@ export default async function OrderSuccessPage({
                   ))}
                 </ul>
 
-                <dl className="mt-3 space-y-1.5 border-t border-white/[0.06] pt-3 text-[12.5px]">
+                <dl className="mt-3 space-y-1.5 border-t border-white/6 pt-3 text-[12.5px]">
                   <div className="flex justify-between">
                     <dt className="text-sand-100/70">সাবটোটাল</dt>
                     <dd>{money(Number(order.subtotal), true)}</dd>
@@ -146,7 +146,7 @@ export default async function OrderSuccessPage({
               </div>
             ) : null}
 
-            <div className="mt-5 grid gap-2 border-t border-white/[0.06] pt-4 text-[12px] text-sand-100/60 sm:grid-cols-2">
+            <div className="mt-5 grid gap-2 border-t border-white/6 pt-4 text-[12px] text-sand-100/60 sm:grid-cols-2">
               <p className="flex items-start gap-2">
                 <Package className="mt-0.5 h-3.5 w-3.5 shrink-0 text-leaf-400" />
                 {order.customer_name} · {order.phone}

@@ -44,7 +44,7 @@ export default async function FarmPage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image src={REMOTE_IMAGES.farm} alt="" fill priority sizes="100vw" className="object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-scrim/60 via-scrim/85 to-scrim" />
+          <div className="absolute inset-0 bg-linear-to-b from-scrim/60 via-scrim/85 to-scrim" />
         </div>
 
         <div className="container-x py-14 sm:py-20">
@@ -84,7 +84,7 @@ export default async function FarmPage() {
         />
 
         <div className="relative">
-          <div className="absolute left-[19px] top-2 hidden h-[calc(100%-1rem)] w-px bg-gradient-to-b from-leaf-500/60 via-leaf-600/30 to-transparent sm:block" />
+          <div className="absolute left-[19px] top-2 hidden h-[calc(100%-1rem)] w-px bg-linear-to-b from-leaf-500/60 via-leaf-600/30 to-transparent sm:block" />
           <ol className="space-y-3">
             {journey.map((step) => {
               const Icon = step.Icon;
@@ -160,7 +160,7 @@ export default async function FarmPage() {
       </section>
 
       <section className="container-x pb-14">
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-neu-accent/25 bg-gradient-to-r from-neu-accent-soft to-neu-raised p-6 text-center sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-neu-accent/25 bg-linear-to-r from-neu-accent-soft to-neu-raised p-6 text-center sm:flex-row sm:text-left">
           <div>
             <h2 className="text-lg font-bold">খামার নিজে দেখতে চান?</h2>
             <p className="mt-1 text-[12.5px] text-sand-100/60">

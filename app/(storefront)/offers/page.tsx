@@ -140,7 +140,7 @@ export default async function OffersPage() {
           </article>
         ) : null}
 
-        <article className="card flex flex-col justify-center border-neu-accent/25 bg-gradient-to-br from-neu-accent-soft to-neu-raised p-5">
+        <article className="card flex flex-col justify-center border-neu-accent/25 bg-linear-to-br from-neu-accent-soft to-neu-raised p-5">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-leaf-500/25 text-leaf-200">
             <Truck className="h-5 w-5" />
           </span>

@@ -129,7 +129,7 @@ export function UserMenu({ premium = false }: { premium?: boolean }) {
             unoptimized
           />
         ) : (
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-leaf-400 to-leaf-600 text-[13px] font-bold text-white shadow-neu-accent-sm">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-linear-to-br from-leaf-400 to-leaf-600 text-[13px] font-bold text-white shadow-neu-accent-sm">
             {initial}
           </span>
         )}
@@ -141,7 +141,7 @@ export function UserMenu({ premium = false }: { premium?: boolean }) {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-[52px] z-[70] w-60 overflow-hidden rounded-3xl border border-white/85 bg-neu-surface p-1.5 shadow-neu-lg animate-fade-up"
+          className="absolute right-0 top-[52px] z-70 w-60 overflow-hidden rounded-3xl border border-white/85 bg-neu-surface p-1.5 shadow-neu-lg animate-fade-up"
         >
           <div className="border-b border-neu-line/50 px-3 py-3">
             <p className="truncate text-[13px] font-semibold">{user.name ?? t("গ্রাহক", "Customer")}</p>

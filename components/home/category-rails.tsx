@@ -81,7 +81,7 @@ export async function CategoryRails() {
               <h3 className="flex items-center gap-2 text-[15px] font-bold sm:text-[16.5px]">
                 <CategoryIcon icon={category.icon} slug={category.slug} className="h-5 w-5 shrink-0 text-leaf-300" />
                 {category.name_bn}
-                <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-sand-100/70">
+                <span className="rounded-full bg-white/6 px-2 py-0.5 text-[10px] font-medium text-sand-100/70">
                   {toBn(items.length)}টি পণ্য
                 </span>
               </h3>

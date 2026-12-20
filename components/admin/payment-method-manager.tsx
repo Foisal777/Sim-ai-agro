@@ -350,7 +350,7 @@ export function PaymentMethodManager({
                 key={n}
                 type="button"
                 onClick={() => setMaxAttempts(String(n))}
-                className={`chip !px-3 !py-1.5 !text-[12px] font-bold ${
+                className={`chip px-3! py-1.5! text-[12px]! font-bold ${
                   Number(maxAttempts) === n ? "chip-active" : ""
                 }`}
               >
@@ -431,7 +431,7 @@ export function PaymentMethodManager({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] text-left text-[13px]">
               <thead>
-                <tr className="border-b border-white/[0.06] text-[11px] uppercase tracking-wider text-sand-100/60">
+                <tr className="border-b border-white/6 text-[11px] uppercase tracking-wider text-sand-100/60">
                   <th className="px-4 py-3 font-semibold">{t("মাধ্যম", "Method")}</th>
                   <th className="px-4 py-3 font-semibold">{t("রিসিভিং নম্বর", "Receiving number")}</th>
                   <th className="px-4 py-3 font-semibold">{t("ধরন", "Kind")}</th>
@@ -442,7 +442,7 @@ export function PaymentMethodManager({
               </thead>
               <tbody>
                 {methods.map((m, i) => (
-                  <tr key={m.id} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02]">
+                  <tr key={m.id} className="border-b border-white/4 last:border-0 hover:bg-white/2">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
                         {/* white tile, the way the footer shows it */}
@@ -614,10 +614,10 @@ function MethodEditor({
   const isCod = draft.kind === "cod";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink-950/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink-950/70 p-0 backdrop-blur-xs sm:items-center sm:p-4">
       <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl neu-raised-lg border border-white/85 bg-neu-surface sm:rounded-3xl">
         {/* header */}
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/6 px-5 py-4">
           <h2 className="text-[16px] font-bold">
             {draft.id ? t("মেথড সম্পাদনা", "Edit method") : t("নতুন পেমেন্ট মেথড", "New payment method")}
           </h2>
@@ -685,7 +685,7 @@ function MethodEditor({
 
           {/* receiving details */}
           {!isCod ? (
-            <div className="rounded-2xl border border-white/[0.08] p-4">
+            <div className="rounded-2xl border border-white/8 p-4">
               <p className="mb-3 text-[12px] font-bold text-sand-100/70">{t("রিসিভিং তথ্য", "Receiving details")}</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label>
@@ -746,7 +746,7 @@ function MethodEditor({
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-leaf-500/20 bg-leaf-600/[0.05] p-4">
+            <div className="rounded-2xl border border-leaf-500/20 bg-leaf-600/5 p-4">
               <p className="text-[12px] text-leaf-200/80">
                 {t("ক্যাশ অন ডেলিভারি — কোনো রিসিভিং নম্বর দরকার নেই। পণ্য হাতে পেয়ে টাকা দেওয়া হবে।", "Cash on delivery — no receiving number needed. Cash is handed over at delivery.")}
               </p>
@@ -854,7 +854,7 @@ function MethodEditor({
         </div>
 
         {/* footer */}
-        <div className="flex justify-end gap-2 border-t border-white/[0.06] px-5 py-4">
+        <div className="flex justify-end gap-2 border-t border-white/6 px-5 py-4">
           <button onClick={onClose} className="btn-ghost">{t("বাদ দিন", "Cancel")}</button>
           <button onClick={onSave} disabled={saving} className="btn-primary">
             {saving ? <Spinner className="h-4 w-4" /> : <Save className="h-4 w-4" />}

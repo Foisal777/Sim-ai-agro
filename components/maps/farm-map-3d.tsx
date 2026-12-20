@@ -276,7 +276,7 @@ export default function FarmMap3D({
         </div>
       )}
 
-      <div className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] text-white/80 backdrop-blur">
+      <div className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] text-white/80 backdrop-blur-sm">
         <Mountain className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
         <span>৩ডি টেরেইন · টেনে ঘোরান</span>
       </div>

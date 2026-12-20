@@ -157,7 +157,7 @@ export function ImageUploader({
       {label ? <span className="block text-[12px] font-semibold text-sand-100/80">{label}</span> : null}
 
       {value ? (
-        <div className="relative flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-2.5">
+        <div className="relative flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 p-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
@@ -200,7 +200,7 @@ export function ImageUploader({
           className={`flex flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-5 text-center transition ${
             dragOver
               ? "border-leaf-400 bg-leaf-500/10"
-              : "border-white/15 bg-white/[0.02] hover:border-white/25"
+              : "border-white/15 bg-white/2 hover:border-white/25"
           } ${disabled ? "opacity-50 pointer-events-none" : ""}`}
         >
           {uploading ? (

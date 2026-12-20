@@ -17,7 +17,7 @@ export type ThreadMessage = {
 
 const ROLE_STYLE: Record<string, { name: string; bubble: string }> = {
   customer: { name: "আপনি", bubble: "bg-leaf-600/15 border-leaf-400/25 ml-auto" },
-  seller: { name: "সেলার", bubble: "bg-white/[0.05] border-white/10" },
+  seller: { name: "সেলার", bubble: "bg-white/5 border-white/10" },
   admin: { name: "সহায়তা দল", bubble: "bg-amber-500/10 border-amber-400/25" },
 };
 
@@ -93,7 +93,7 @@ export function ComplaintThread({
       </ol>
 
       {closed ? (
-        <p className="rounded-lg bg-white/[0.04] px-3 py-2.5 text-[11.5px] text-sand-100/60">
+        <p className="rounded-lg bg-white/4 px-3 py-2.5 text-[11.5px] text-sand-100/60">
           এই টিকিটটি বন্ধ করা হয়েছে। নতুন সমস্যা হলে অর্ডার থেকে আবার অভিযোগ করুন।
         </p>
       ) : (

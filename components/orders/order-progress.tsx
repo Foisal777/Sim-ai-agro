@@ -69,7 +69,7 @@ export function OrderProgress({
                 <span
                   aria-hidden
                   className={`absolute left-0 top-[13px] h-[2px] w-1/2 ${
-                    done || active ? "bg-leaf-500/60" : "bg-white/[0.08]"
+                    done || active ? "bg-leaf-500/60" : "bg-white/8"
                   }`}
                 />
               ) : null}
@@ -77,7 +77,7 @@ export function OrderProgress({
                 <span
                   aria-hidden
                   className={`absolute right-0 top-[13px] h-[2px] w-1/2 ${
-                    done ? "bg-leaf-500/60" : "bg-white/[0.08]"
+                    done ? "bg-leaf-500/60" : "bg-white/8"
                   }`}
                 />
               ) : null}
@@ -90,8 +90,8 @@ export function OrderProgress({
                     : active
                       ? "border-leaf-400/60 bg-leaf-500/20 text-leaf-100 shadow-[0_0_0_4px_rgba(34,197,94,0.10)]"
                       : future
-                        ? "border-white/10 bg-white/[0.03] text-sand-100/30"
-                        : "border-white/10 bg-white/[0.03] text-sand-100/60"
+                        ? "border-white/10 bg-white/3 text-sand-100/30"
+                        : "border-white/10 bg-white/3 text-sand-100/60"
                 }`}
               >
                 {done ? <Check className="h-3.5 w-3.5" /> : <step.Icon className="h-3.5 w-3.5" />}

@@ -64,7 +64,7 @@ export function PhotoGalleryField({
                 <button
                   type="button"
                   onClick={() => makeCover(index)}
-                  className="mt-1 flex w-full items-center justify-center gap-1 rounded-md bg-white/[0.04] px-1 py-1 text-[10px] text-sand-100/70 hover:bg-white/[0.08] hover:text-leaf-200"
+                  className="mt-1 flex w-full items-center justify-center gap-1 rounded-md bg-white/4 px-1 py-1 text-[10px] text-sand-100/70 hover:bg-white/8 hover:text-leaf-200"
                 >
                   <Star className="h-3 w-3" /> কভার করুন
                 </button>

@@ -3,85 +3,859 @@
    components themselves and code-splits with them (dynamic(..., ssr:false)).
    Shipping it globally made it render-blocking on every single page.
    CSS @import must precede every other rule. */
-@import "./fonts.css";
+@import './fonts.css' layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* ==========================================================================
+@theme {
+  --color-ink-600: rgb(var(--ink-600));
+  --color-ink-700: rgb(var(--ink-700));
+  --color-ink-800: rgb(var(--ink-800));
+  --color-ink-850: rgb(var(--ink-850));
+  --color-ink-900: rgb(var(--ink-900));
+  --color-ink-950: rgb(var(--ink-950));
+  --color-ink: rgb(var(--ink));
+
+  --color-sand-50: rgb(var(--sand-50));
+  --color-sand-100: rgb(var(--sand-100));
+  --color-sand-200: rgb(var(--sand-200));
+  --color-sand-300: rgb(var(--sand-300));
+  --color-sand: rgb(var(--sand));
+
+  --color-leaf-50: rgb(var(--leaf-50));
+  --color-leaf-100: rgb(var(--leaf-100));
+  --color-leaf-200: rgb(var(--leaf-200));
+  --color-leaf-300: rgb(var(--leaf-300));
+  --color-leaf-400: rgb(var(--leaf-400));
+  --color-leaf-500: rgb(var(--leaf-500));
+  --color-leaf-600: rgb(var(--leaf-600));
+  --color-leaf-700: rgb(var(--leaf-700));
+  --color-leaf-800: rgb(var(--leaf-800));
+  --color-leaf-900: rgb(var(--leaf-900));
+  --color-leaf: rgb(var(--leaf));
+
+  --color-mint-50: rgb(var(--leaf-50));
+  --color-mint-100: rgb(var(--leaf-100));
+  --color-mint-200: rgb(var(--leaf-200));
+  --color-mint-300: rgb(var(--leaf-300));
+  --color-mint-400: rgb(var(--leaf-400));
+  --color-mint: rgb(var(--leaf-300));
+
+  --color-neu-bg: #e3e8f0;
+  --color-neu-surface: #e7ecf4;
+  --color-neu-raised: #eef2f8;
+  --color-neu-sunken: #d9dfe9;
+  --color-neu-line: #c7ceda;
+  --color-neu-highlight: #ffffff;
+  --color-neu-ink: #303943;
+  --color-neu-muted: #566270;
+  --color-neu-faint: #5a6572;
+  --color-neu-accent: #2f8f66;
+  --color-neu-accent-strong: #23724f;
+  --color-neu-accent-soft: #dcefe5;
+
+  --color-red-100: rgb(var(--red-100));
+  --color-red-200: rgb(var(--red-200));
+  --color-red-300: rgb(var(--red-300));
+  --color-red-400: rgb(var(--red-400));
+
+  --color-amber-100: rgb(var(--amber-100));
+  --color-amber-200: rgb(var(--amber-200));
+  --color-amber-300: rgb(var(--amber-300));
+
+  --color-sky-300: rgb(var(--sky-300));
+
+  --color-emerald-300: rgb(var(--emerald-300));
+  --color-emerald-400: rgb(var(--emerald-400));
+
+  --color-forest-50: #f0f7e8;
+  --color-forest-100: #dcefd2;
+  --color-forest-200: #b9e0a5;
+  --color-forest-300: #8fca72;
+  --color-forest-500: #2f7a3a;
+  --color-forest-700: #166534;
+  --color-forest-900: #0f3d22;
+  --color-forest-950: #0a2a17;
+
+  --color-limeleaf: #84cc16;
+  --color-sandlt: #f6f1e7;
+  --color-sanddk: #e6dcc9;
+  --color-terra: #c4633f;
+  --color-terradk: #a64f30;
+  --color-terraxd: #8a4127;
+  --color-inkmut: #6b6253;
+
+  --color-cobalt-50: #eff4ff;
+  --color-cobalt-100: #dbe6ff;
+  --color-cobalt-500: #2563eb;
+  --color-cobalt-600: #1d4ed8;
+  --color-cobalt-700: #1e40af;
+
+  --color-paper: #f8fafc;
+  --color-scrim: #1e242c;
+  --color-slatey: #475569;
+
+  --font-sans:
+    Inter, var(--font-hind, 'Hind Siliguri'),
+    var(--font-noto-bn, 'Noto Sans Bengali'), 'Hind Siliguri',
+    'Noto Sans Bengali', system-ui, sans-serif;
+  --font-bn:
+    var(--font-hind, 'Hind Siliguri'), var(--font-noto-bn, 'Noto Sans Bengali'),
+    'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-display:
+    var(--font-hind, 'Hind Siliguri'), var(--font-noto-bn, 'Noto Sans Bengali'),
+    'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+  --radius-6xl: 3.25rem;
+
+  --shadow-neu:
+    10px 10px 24px rgba(120, 100, 60, 0.22),
+    -10px -10px 24px rgba(255, 255, 255, 0.95);
+  --shadow-neu-sm:
+    6px 6px 14px rgba(120, 100, 60, 0.2),
+    -6px -6px 14px rgba(255, 255, 255, 0.92);
+  --shadow-neu-lg:
+    18px 18px 42px rgba(120, 100, 60, 0.24),
+    -18px -18px 42px rgba(255, 255, 255, 0.98);
+  --shadow-neu-xs:
+    3px 3px 8px rgba(120, 100, 60, 0.18), -3px -3px 8px rgba(255, 255, 255, 0.9);
+  --shadow-neu-inset:
+    inset 6px 6px 12px rgba(120, 100, 60, 0.2),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.95);
+  --shadow-neu-inset-sm:
+    inset 3px 3px 7px rgba(120, 100, 60, 0.18),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.95);
+  --shadow-neu-inset-xs:
+    inset 2px 2px 5px rgba(120, 100, 60, 0.16),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+  --shadow-neu-accent:
+    8px 8px 20px rgba(35, 114, 79, 0.26),
+    -8px -8px 20px rgba(255, 255, 255, 0.9);
+  --shadow-neu-accent-sm:
+    5px 5px 14px rgba(35, 114, 79, 0.24),
+    -5px -5px 14px rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 18px 40px -20px rgba(112, 123, 137, 0.4);
+  --shadow-glow:
+    0 0 0 1px rgba(47, 143, 102, 0.14),
+    12px 12px 28px -10px rgba(35, 114, 79, 0.28);
+  --shadow-card:
+    10px 10px 24px rgba(120, 100, 60, 0.2),
+    -10px -10px 24px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-prem:
+    0 2px 4px rgba(48, 57, 67, 0.04), 0 14px 34px -14px rgba(48, 57, 67, 0.2);
+  --shadow-premsoft:
+    0 2px 4px rgba(48, 57, 67, 0.04), 0 8px 22px -12px rgba(48, 57, 67, 0.16);
+  --shadow-prembutn: 0 10px 22px -8px rgba(196, 99, 63, 0.45);
+  --shadow-cardhi:
+    0 2px 4px rgba(48, 57, 67, 0.05),
+    0 28px 50px -22px rgba(112, 123, 137, 0.35);
+  --shadow-navsh: 0 1px 0 rgba(48, 57, 67, 0.05);
+  --shadow-pill: 0 8px 20px -8px rgba(47, 143, 102, 0.4);
+  --shadow-lcard:
+    0 2px 4px rgba(48, 57, 67, 0.04),
+    0 14px 32px -16px rgba(112, 123, 137, 0.28);
+
+  --background-image-leaf-radial: radial-gradient(
+    60% 60% at 50% 0%,
+    rgba(47, 143, 102, 0.16),
+    rgba(227, 232, 240, 0) 70%
+  );
+  --background-image-mint-line: linear-gradient(
+    90deg,
+    transparent,
+    rgba(47, 143, 102, 0.35),
+    transparent
+  );
+  --background-image-dot-grain: radial-gradient(
+    circle,
+    rgba(48, 57, 67, 0.035) 1px,
+    transparent 1px
+  );
+  --background-image-neu-surface: linear-gradient(
+    145deg,
+    #eef2f8 0%,
+    #e3e8f0 100%
+  );
+  --background-image-neu-surface-sm: linear-gradient(
+    145deg,
+    #edf1f7 0%,
+    #e4e9f1 100%
+  );
+  --background-image-neu-accent: linear-gradient(
+    145deg,
+    #3aa277 0%,
+    #247a55 100%
+  );
+  --background-image-neu-page:
+    radial-gradient(
+      60% 45% at 50% -10%,
+      rgba(255, 255, 255, 0.9),
+      rgba(227, 232, 240, 0) 65%
+    ),
+    radial-gradient(
+      45% 35% at 100% 0%,
+      rgba(199, 206, 218, 0.4),
+      rgba(227, 232, 240, 0) 60%
+    );
+
+  --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease both;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s infinite;
+  --animate-pop: pop 0.2s ease-out both;
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility container-x {
+  /* ------------------------------------------------------------------ */
+  /* Layout                                                              */
+  /* ------------------------------------------------------------------ */
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility card {
+  /* ------------------------------------------------------------------ */
+  /* Surfaces                                                            */
+  /* ------------------------------------------------------------------ */
+  /* WHAT CHANGED AND WHY
+     `.card` used to be the whole neumorphic look in one class: a 24 px
+     radius, a white inner ring, a two-layer drop shadow AND a 145° gradient —
+     on 213 call sites. Every list row, every panel, every summary ended up
+     inside a rounded, elevated, gradient-filled box, which is what made the
+     site feel like a collection of frames instead of pages.
+
+     A card is now a *surface*: flat fill, one hairline, a small 12 px radius.
+     Depth is reserved for things that are actually lifted off the page
+     (dropdowns, drawers, modals, the sticky header), so the eye can still read
+     elevation as meaning something.
+
+     Everything else — spacing, colour tokens, hover transitions — is
+     unchanged, and `.card` keeps its name, so no call site had to move. */
+  border-radius: 1.25rem;
+  border: 1px solid var(--neu-line);
+  background-color: var(--neu-surface);
+  color: var(--neu-ink);
+  box-shadow: 0 1px 2px rgba(120, 100, 60, 0.06);
+}
+
+@utility card-lifted {
+  /* Opt-in depth, for the rare card that really is floating (a popover menu,
+     a dragged item). Previously every card got this for free. */
+  box-shadow: var(--neu-shadow-raised-sm);
+  border-radius: 1rem;
+}
+
+@utility card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        16px 16px 36px rgba(163, 177, 198, 0.55),
+        -16px -16px 36px rgba(255, 255, 255, 1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+  }
+}
+
+@utility neu-raised {
+  /* Generic raised surface (no colour assumptions) */
+  background-image: linear-gradient(145deg, #eef2f8 0%, #e3e8f0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    var(--neu-shadow-raised-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@utility neu-raised-xs {
+  background-image: linear-gradient(145deg, #f1f4f9 0%, #e6ebf3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    var(--neu-shadow-raised-xs),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+@utility neu-raised-lg {
+  background-image: linear-gradient(145deg, #eef2f8 0%, #e3e8f0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    var(--neu-shadow-raised),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+@utility neu-inset {
+  /* Inset well — inputs, search, progress tracks */
+  background-color: var(--neu-bg);
+  border: 1px solid rgba(199, 206, 218, 0.55);
+  box-shadow: var(--neu-inset);
+}
+
+@utility neu-inset-sm {
+  background-color: var(--neu-bg);
+  border: 1px solid rgba(199, 206, 218, 0.5);
+  box-shadow: var(--neu-inset-sm);
+}
+
+@utility neu-bar {
+  /* Floating navigation bar */
+  background-image: linear-gradient(
+    145deg,
+    rgba(238, 242, 248, 0.99) 0%,
+    rgba(227, 232, 240, 0.99) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    10px 10px 26px rgba(163, 177, 198, 0.45),
+    -10px -10px 26px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  /* No backdrop-filter here on purpose: the bar is 94% opaque so the blur is
+       invisible, but the browser still re-blurs everything behind it on every
+       frame — measurable paint cost on a phone, and it delayed the hero (LCP). */
+}
+
+@utility neu-icon-btn {
+  /* Circular raised icon button */
+  @apply relative grid place-items-center rounded-full text-neu-muted transition-all duration-200;
+  background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    var(--neu-shadow-raised-xs),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  &:hover {
+    color: var(--neu-accent-strong);
+    transform: translateY(-1px);
+    box-shadow:
+      5px 5px 12px rgba(163, 177, 198, 0.5),
+      -5px -5px 12px rgba(255, 255, 255, 0.95);
+  }
+  &:active {
+    transform: scale(0.94);
+    box-shadow: var(--neu-inset-xs);
+  }
+}
+
+@utility neu-pill {
+  /* Small raised pill used for chips / tags */
+  @apply inline-flex items-center gap-1.5 rounded-full;
+  background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    var(--neu-shadow-raised-xs),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@utility btn {
+  /* ------------------------------------------------------------------ */
+  /* Buttons                                                             */
+  /* ------------------------------------------------------------------ */
+  @apply inline-flex select-none items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
+  border: 1px solid transparent;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@utility btn-primary {
+  @apply btn px-5 py-3 text-white;
+  background-image: linear-gradient(145deg, #166534 0%, #0f3d22 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    7px 7px 16px rgba(163, 177, 198, 0.5),
+    -7px -7px 16px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        9px 9px 20px rgba(163, 177, 198, 0.55),
+        -9px -9px 20px rgba(255, 255, 255, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: var(--neu-inset-sm);
+    filter: brightness(0.98);
+  }
+}
+
+@utility btn-danger {
+  /* Destructive confirm — same neumorphic recipe as primary, red so it can
+     never be confused with the "verify payment" button next to it. */
+  @apply btn px-5 py-3 text-white;
+  background-image: linear-gradient(145deg, #dd5c5c 0%, #b93838 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    7px 7px 16px rgba(163, 177, 198, 0.5),
+    -7px -7px 16px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow:
+        9px 9px 20px rgba(163, 177, 198, 0.55),
+        -9px -9px 20px rgba(255, 255, 255, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: var(--neu-inset-sm);
+    filter: brightness(0.98);
+  }
+}
+
+@utility btn-ghost {
+  @apply btn px-5 py-3 text-neu-ink;
+  background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    var(--neu-shadow-raised-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: var(--neu-accent-strong);
+      transform: translateY(-1px);
+      box-shadow:
+        8px 8px 18px rgba(163, 177, 198, 0.5),
+        -8px -8px 18px rgba(255, 255, 255, 0.95);
+    }
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: var(--neu-inset-sm);
+  }
+}
+
+@utility btn-mint {
+  @apply btn px-5 py-3;
+  color: #1c6245;
+  background-image: linear-gradient(145deg, #e9f6ef, #dcefe5);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    var(--neu-shadow-raised-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      filter: brightness(1.02);
+      transform: translateY(-1px);
+      box-shadow:
+        8px 8px 18px rgba(163, 177, 198, 0.48),
+        -8px -8px 18px rgba(255, 255, 255, 0.95);
+    }
+  }
+}
+
+@utility btn-outline {
+  @apply btn px-5 py-3;
+  color: var(--neu-accent-strong);
+  background-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(47, 143, 102, 0.32);
+  box-shadow: var(--neu-shadow-raised-xs);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: rgba(47, 143, 102, 0.08);
+      border-color: rgba(47, 143, 102, 0.5);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+@utility btn-sm {
+  @apply px-3.5 py-2 text-[13px];
+}
+
+@utility input {
+  /* ------------------------------------------------------------------ */
+  /* Forms                                                               */
+  /* ------------------------------------------------------------------ */
+  @apply w-full rounded-2xl px-4 py-3 text-sm text-neu-ink transition placeholder:text-neu-faint;
+  background-color: var(--neu-bg);
+  border: 1px solid rgba(199, 206, 218, 0.55);
+  box-shadow: var(--neu-inset);
+
+  &:hover:not(:disabled) {
+    border-color: rgba(152, 163, 179, 0.65);
+  }
+
+  &:focus {
+    border-color: rgba(47, 143, 102, 0.55);
+    box-shadow:
+      var(--neu-inset),
+      0 0 0 3px rgba(47, 143, 102, 0.12);
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility label {
+  @apply mb-1.5 block text-[13px] font-medium text-neu-muted;
+}
+
+@utility auth-card {
+  /* ------------------------------------------------------------------ */
+  /* /login split-screen shell                                           */
+  /* ------------------------------------------------------------------ */
+  @apply relative w-full;
+}
+
+@utility auth-inner {
+  @apply relative w-full;
+}
+
+@utility auth-aurora {
+  /*
+   * Slow ambient drift behind the login card. Purely decorative, GPU-cheap
+   * (transform only) and switched off for prefers-reduced-motion.
+   */
+  animation: auth-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@utility inp {
+  /* Compact variant for dense admin forms (payment methods, slides, layout).
+     Same palette and focus ring as `.input`, just tighter. */
+  @apply w-full rounded-xl px-3 py-2 text-[12.5px] text-neu-ink placeholder:text-neu-faint transition;
+  background-color: var(--neu-bg);
+  border: 1px solid rgba(199, 206, 218, 0.55);
+  box-shadow: var(--neu-inset-sm);
+
+  &:hover:not(:disabled) {
+    border-color: rgba(152, 163, 179, 0.65);
+  }
+
+  &:focus {
+    border-color: rgba(47, 143, 102, 0.55);
+    box-shadow:
+      var(--neu-inset-sm),
+      0 0 0 3px rgba(47, 143, 102, 0.12);
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility inp-select {
+  @apply inp appearance-none pr-8;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-neu-muted transition-all duration-200;
+  background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: var(--neu-shadow-raised-xs);
+
+  &:hover {
+    color: var(--neu-accent-strong);
+    border-color: rgba(47, 143, 102, 0.28);
+  }
+}
+
+@utility chip-active {
+  color: var(--neu-accent-strong);
+  background-color: var(--neu-bg);
+  background-image: none;
+  border-color: rgba(47, 143, 102, 0.4);
+  box-shadow: var(--neu-inset-xs);
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  background-color: rgba(48, 57, 67, 0.06);
+  color: var(--neu-muted);
+}
+
+@utility section {
+  @apply py-16 sm:py-24;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em];
+  color: #8a4127;
+  background-image: linear-gradient(145deg, #fdf0e8, #fbe3d3);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    var(--neu-shadow-raised-xs),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@utility h-section {
+  @apply text-[28px] font-extrabold leading-[1.15] tracking-tight text-neu-ink sm:text-[40px];
+}
+
+@utility link-underline {
+  @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-neu-accent after:transition-all hover:after:w-full;
+}
+
+@utility skeleton {
+  /* Skeletons are the first paint, and a route can hold 20 of them. The old
+     version gave EVERY placeholder its own ::after shimmer — 20 composited
+     layers animating transform at once, on the same main thread that is still
+     parsing the page's JavaScript. That is a self-inflicted delay on a slow
+     phone, and the shimmer was invisible on most of them anyway because the
+     shapes are small.
+
+     Now: one static gradient, no animation, no extra layer. The page still says
+     "content is coming" (role="status" announces it) but stops competing with
+     the work that makes the content arrive. `animate-shimmer` is kept for the
+     handful of places that genuinely want it. */
+  @apply relative overflow-hidden rounded-xl;
+  background-color: var(--neu-sunken);
+}
+
+@utility divider {
+  @apply h-px w-full;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(199, 206, 218, 0.9),
+    transparent
+  );
+}
+
+@utility prose-bn {
+  @apply text-[15px] leading-8 text-neu-muted;
+  & h2 {
+    @apply mt-8 mb-3 text-2xl font-bold text-neu-ink;
+  }
+  & h3 {
+    @apply mt-6 mb-2 text-lg font-semibold text-neu-ink;
+  }
+  & p {
+    @apply mb-4;
+  }
+  & ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-neu-accent;
+  }
+  & strong {
+    @apply font-semibold text-neu-accent-strong;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility mask-fade-r {
+  mask-image: linear-gradient(to right, black 85%, transparent);
+}
+
+@utility h-viewport {
+  /* Full-height sections that actually shrink with the iOS toolbar */
+  height: 100vh;
+  height: 100dvh;
+}
+
+@utility min-h-viewport {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@utility pt-safe {
+  /* Safe-area aware padding for the notch / home indicator */
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+@utility bottom-safe {
+  /* Sticky bottom bars (cart on mobile) must clear the home indicator */
+  bottom: 0;
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@layer utilities {
+  /* ==========================================================================
    JapanLogue · Neumorphism design tokens
    --------------------------------------------------------------------------
    One source of truth for the entire application. The neutral / brand scales
    are exposed as CSS channels so Tailwind's opacity modifiers, gradients,
    rings and divide utilities all re-theme together.
    ========================================================================== */
-:root {
-  color-scheme: light;
+  :root {
+    color-scheme: light;
 
-  /* ── Reference palette — "Farm Paper" (2026 redesign) ───────────────
+    /* ── Reference palette — "Farm Paper" (2026 redesign) ───────────────
      Warm cream paper, deep forest green, lime, terracotta. The old
      grey-blue neumorphism is gone: surfaces are paper, shadows are warm,
      and the only dark slab left is the deep-forest footer. */
-  --neu-bg: #faf6ec;
-  --neu-surface: #fffdf6;
-  --neu-raised: #fffdf6;
-  --neu-sunken: #efe8d3;
-  --neu-line: #ddd2b8;
-  --neu-highlight: #ffffff;
-  --neu-ink: #26301f;
-  --neu-muted: #5c6650;
-  --neu-faint: #54604a; /* was #6f7a63 — lifted to clear WCAG AA 4.5:1 on the light surface */
-  --neu-accent: #15803d;
-  --neu-accent-strong: #0f3d22;
-  --neu-accent-soft: #e3f2d8;
+    --neu-bg: #faf6ec;
+    --neu-surface: #fffdf6;
+    --neu-raised: #fffdf6;
+    --neu-sunken: #efe8d3;
+    --neu-line: #ddd2b8;
+    --neu-highlight: #ffffff;
+    --neu-ink: #26301f;
+    --neu-muted: #5c6650;
+    --neu-faint: #54604a; /* was #6f7a63 — lifted to clear WCAG AA 4.5:1 on the light surface */
+    --neu-accent: #15803d;
+    --neu-accent-strong: #0f3d22;
+    --neu-accent-soft: #e3f2d8;
 
-  /* ── Neumorphic elevation ──────────────────────────────────────────── */
-  --neu-shadow-raised: 10px 10px 24px rgba(120, 100, 60, 0.20), -10px -10px 24px rgba(255, 255, 255, 0.95);
-  --neu-shadow-raised-sm: 6px 6px 14px rgba(120, 100, 60, 0.18), -6px -6px 14px rgba(255, 255, 255, 0.92);
-  --neu-shadow-raised-xs: 3px 3px 8px rgba(120, 100, 60, 0.16), -3px -3px 8px rgba(255, 255, 255, 0.9);
-  --neu-inset: inset 6px 6px 12px rgba(120, 100, 60, 0.16), inset -6px -6px 12px rgba(255, 255, 255, 0.95);
-  --neu-inset-sm: inset 3px 3px 7px rgba(120, 100, 60, 0.14), inset -3px -3px 7px rgba(255, 255, 255, 0.95);
-  --neu-inset-xs: inset 2px 2px 5px rgba(120, 100, 60, 0.12), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+    /* ── Neumorphic elevation ──────────────────────────────────────────── */
+    --neu-shadow-raised:
+      10px 10px 24px rgba(120, 100, 60, 0.2),
+      -10px -10px 24px rgba(255, 255, 255, 0.95);
+    --neu-shadow-raised-sm:
+      6px 6px 14px rgba(120, 100, 60, 0.18),
+      -6px -6px 14px rgba(255, 255, 255, 0.92);
+    --neu-shadow-raised-xs:
+      3px 3px 8px rgba(120, 100, 60, 0.16),
+      -3px -3px 8px rgba(255, 255, 255, 0.9);
+    --neu-inset:
+      inset 6px 6px 12px rgba(120, 100, 60, 0.16),
+      inset -6px -6px 12px rgba(255, 255, 255, 0.95);
+    --neu-inset-sm:
+      inset 3px 3px 7px rgba(120, 100, 60, 0.14),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.95);
+    --neu-inset-xs:
+      inset 2px 2px 5px rgba(120, 100, 60, 0.12),
+      inset -2px -2px 5px rgba(255, 255, 255, 0.9);
 
-  /* ── Tailwind colour channels (light neumorphic values) ────────────── */
-  --ink-950: 15 61 34;
-  --ink-900: 250 246 236;
-  --ink-850: 255 253 246;
-  --ink-800: 239 232 211;
-  --ink-700: 221 210 184;
-  --ink-600: 150 140 115;
-  --ink: 38 48 31;
+    /* ── Tailwind colour channels (light neumorphic values) ────────────── */
+    --ink-950: 15 61 34;
+    --ink-900: 250 246 236;
+    --ink-850: 255 253 246;
+    --ink-800: 239 232 211;
+    --ink-700: 221 210 184;
+    --ink-600: 150 140 115;
+    --ink: 38 48 31;
 
-  --sand-50: 255 255 255;
-  --sand-100: 38 48 31;
-  --sand-200: 92 102 80;
-  --sand-300: 150 140 115;
-  --sand: 250 246 236;
+    --sand-50: 255 255 255;
+    --sand-100: 38 48 31;
+    --sand-200: 92 102 80;
+    --sand-300: 150 140 115;
+    --sand: 250 246 236;
 
-  --leaf-50: 240 248 235;
-  --leaf-100: 15 61 34;
-  --leaf-200: 21 101 52;
-  --leaf-300: 21 128 61; /* #15803d — lifts text-leaf-300 links to >= 4.8:1 on warm paper */
-  --leaf-400: 74 180 90;
-  --leaf-500: 132 204 22;
-  --leaf-600: 21 128 61;
-  --leaf-700: 22 101 52;
-  --leaf-800: 20 83 45;
-  --leaf-900: 15 61 34;
-  --leaf: 34 139 60;
+    --leaf-50: 240 248 235;
+    --leaf-100: 15 61 34;
+    --leaf-200: 21 101 52;
+    --leaf-300: 21 128 61; /* #15803d — lifts text-leaf-300 links to >= 4.8:1 on warm paper */
+    --leaf-400: 74 180 90;
+    --leaf-500: 132 204 22;
+    --leaf-600: 21 128 61;
+    --leaf-700: 22 101 52;
+    --leaf-800: 20 83 45;
+    --leaf-900: 15 61 34;
+    --leaf: 34 139 60;
 
-  /* status text channels (AA on the soft surface) */
-  --red-100: 192 57 43;
-  --red-200: 192 57 43;
-  --red-300: 192 57 43;
-  --red-400: 220 38 38;
-  --amber-100: 163 92 7;
-  --amber-200: 163 92 7;
-  --amber-300: 163 92 7;
-  --sky-300: 3 105 161;
-  --emerald-300: 3 96 71;
-  --emerald-400: 3 96 71;
+    /* status text channels (AA on the soft surface) */
+    --red-100: 192 57 43;
+    --red-200: 192 57 43;
+    --red-300: 192 57 43;
+    --red-400: 220 38 38;
+    --amber-100: 163 92 7;
+    --amber-200: 163 92 7;
+    --amber-300: 163 92 7;
+    --sky-300: 3 105 161;
+    --emerald-300: 3 96 71;
+    --emerald-400: 3 96 71;
+  }
 }
 
 @layer base {
@@ -140,7 +914,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-neu-accent/50 ring-offset-2 ring-offset-neu-bg;
+    @apply outline-hidden ring-2 ring-neu-accent/50 ring-offset-2 ring-offset-neu-bg;
   }
 
   input,
@@ -230,460 +1004,6 @@
     .grid {
       grid-auto-columns: minmax(0, 1fr);
     }
-  }
-}
-
-@layer components {
-  /* ------------------------------------------------------------------ */
-  /* Layout                                                              */
-  /* ------------------------------------------------------------------ */
-  .container-x {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Surfaces                                                            */
-  /* ------------------------------------------------------------------ */
-  /* WHAT CHANGED AND WHY
-     `.card` used to be the whole neumorphic look in one class: a 24 px
-     radius, a white inner ring, a two-layer drop shadow AND a 145° gradient —
-     on 213 call sites. Every list row, every panel, every summary ended up
-     inside a rounded, elevated, gradient-filled box, which is what made the
-     site feel like a collection of frames instead of pages.
-
-     A card is now a *surface*: flat fill, one hairline, a small 12 px radius.
-     Depth is reserved for things that are actually lifted off the page
-     (dropdowns, drawers, modals, the sticky header), so the eye can still read
-     elevation as meaning something.
-
-     Everything else — spacing, colour tokens, hover transitions — is
-     unchanged, and `.card` keeps its name, so no call site had to move. */
-  .card {
-    border-radius: 1.25rem;
-    border: 1px solid var(--neu-line);
-    background-color: var(--neu-surface);
-    color: var(--neu-ink);
-    box-shadow: 0 1px 2px rgba(120, 100, 60, 0.06);
-  }
-
-  /* Opt-in depth, for the rare card that really is floating (a popover menu,
-     a dragged item). Previously every card got this for free. */
-  .card-lifted {
-    box-shadow: var(--neu-shadow-raised-sm);
-    border-radius: 1rem;
-  }
-
-  .card-hover {
-    transition:
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.25s ease;
-  }
-
-  @media (hover: hover) {
-    .card-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.95);
-      box-shadow:
-        16px 16px 36px rgba(163, 177, 198, 0.55),
-        -16px -16px 36px rgba(255, 255, 255, 1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
-  }
-
-  /* Generic raised surface (no colour assumptions) */
-  .neu-raised {
-    background-image: linear-gradient(145deg, #eef2f8 0%, #e3e8f0 100%);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: var(--neu-shadow-raised-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-
-  .neu-raised-xs {
-    background-image: linear-gradient(145deg, #f1f4f9 0%, #e6ebf3 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: var(--neu-shadow-raised-xs), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  }
-
-  .neu-raised-lg {
-    background-image: linear-gradient(145deg, #eef2f8 0%, #e3e8f0 100%);
-    border: 1px solid rgba(255, 255, 255, 0.82);
-    box-shadow: var(--neu-shadow-raised), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  }
-
-  /* Inset well — inputs, search, progress tracks */
-  .neu-inset {
-    background-color: var(--neu-bg);
-    border: 1px solid rgba(199, 206, 218, 0.55);
-    box-shadow: var(--neu-inset);
-  }
-
-  .neu-inset-sm {
-    background-color: var(--neu-bg);
-    border: 1px solid rgba(199, 206, 218, 0.5);
-    box-shadow: var(--neu-inset-sm);
-  }
-
-  /* Floating navigation bar */
-  .neu-bar {
-    background-image: linear-gradient(145deg, rgba(238, 242, 248, 0.99) 0%, rgba(227, 232, 240, 0.99) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow:
-      10px 10px 26px rgba(163, 177, 198, 0.45),
-      -10px -10px 26px rgba(255, 255, 255, 0.95),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    /* No backdrop-filter here on purpose: the bar is 94% opaque so the blur is
-       invisible, but the browser still re-blurs everything behind it on every
-       frame — measurable paint cost on a phone, and it delayed the hero (LCP). */
-  }
-
-  /* Circular raised icon button */
-  .neu-icon-btn {
-    @apply relative grid place-items-center rounded-full text-neu-muted transition-all duration-200;
-    background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: var(--neu-shadow-raised-xs), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-  .neu-icon-btn:hover {
-    color: var(--neu-accent-strong);
-    transform: translateY(-1px);
-    box-shadow: 5px 5px 12px rgba(163, 177, 198, 0.5), -5px -5px 12px rgba(255, 255, 255, 0.95);
-  }
-  .neu-icon-btn:active {
-    transform: scale(0.94);
-    box-shadow: var(--neu-inset-xs);
-  }
-
-  /* Small raised pill used for chips / tags */
-  .neu-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full;
-    background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: var(--neu-shadow-raised-xs), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Buttons                                                             */
-  /* ------------------------------------------------------------------ */
-  .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
-    border: 1px solid transparent;
-  }
-
-  .btn:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  .btn-primary {
-    @apply btn px-5 py-3 text-white;
-    background-image: linear-gradient(145deg, #166534 0%, #0f3d22 100%);
-    border-color: rgba(255, 255, 255, 0.24);
-    box-shadow:
-      7px 7px 16px rgba(163, 177, 198, 0.5),
-      -7px -7px 16px rgba(255, 255, 255, 0.9),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
-  }
-
-  @media (hover: hover) {
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-      box-shadow:
-        9px 9px 20px rgba(163, 177, 198, 0.55),
-        -9px -9px 20px rgba(255, 255, 255, 0.95),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-  }
-
-  .btn-primary:active:not(:disabled) {
-    box-shadow: var(--neu-inset-sm);
-    filter: brightness(0.98);
-  }
-
-  /* Destructive confirm — same neumorphic recipe as primary, red so it can
-     never be confused with the "verify payment" button next to it. */
-  .btn-danger {
-    @apply btn px-5 py-3 text-white;
-    background-image: linear-gradient(145deg, #dd5c5c 0%, #b93838 100%);
-    border-color: rgba(255, 255, 255, 0.24);
-    box-shadow:
-      7px 7px 16px rgba(163, 177, 198, 0.5),
-      -7px -7px 16px rgba(255, 255, 255, 0.9),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
-  }
-
-  @media (hover: hover) {
-    .btn-danger:hover:not(:disabled) {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-      box-shadow:
-        9px 9px 20px rgba(163, 177, 198, 0.55),
-        -9px -9px 20px rgba(255, 255, 255, 0.95),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-  }
-
-  .btn-danger:active:not(:disabled) {
-    box-shadow: var(--neu-inset-sm);
-    filter: brightness(0.98);
-  }
-
-  .btn-ghost {
-    @apply btn px-5 py-3 text-neu-ink;
-    background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
-    border-color: rgba(255, 255, 255, 0.78);
-    box-shadow: var(--neu-shadow-raised-sm), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  }
-
-  @media (hover: hover) {
-    .btn-ghost:hover:not(:disabled) {
-      color: var(--neu-accent-strong);
-      transform: translateY(-1px);
-      box-shadow: 8px 8px 18px rgba(163, 177, 198, 0.5), -8px -8px 18px rgba(255, 255, 255, 0.95);
-    }
-  }
-
-  .btn-ghost:active:not(:disabled) {
-    box-shadow: var(--neu-inset-sm);
-  }
-
-  .btn-mint {
-    @apply btn px-5 py-3;
-    color: #1c6245;
-    background-image: linear-gradient(145deg, #e9f6ef, #dcefe5);
-    border-color: rgba(255, 255, 255, 0.85);
-    box-shadow: var(--neu-shadow-raised-sm), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  }
-
-  @media (hover: hover) {
-    .btn-mint:hover:not(:disabled) {
-      filter: brightness(1.02);
-      transform: translateY(-1px);
-      box-shadow: 8px 8px 18px rgba(163, 177, 198, 0.48), -8px -8px 18px rgba(255, 255, 255, 0.95);
-    }
-  }
-
-  .btn-outline {
-    @apply btn px-5 py-3;
-    color: var(--neu-accent-strong);
-    background-color: rgba(255, 255, 255, 0.32);
-    border-color: rgba(47, 143, 102, 0.32);
-    box-shadow: var(--neu-shadow-raised-xs);
-  }
-
-  @media (hover: hover) {
-    .btn-outline:hover:not(:disabled) {
-      background-color: rgba(47, 143, 102, 0.08);
-      border-color: rgba(47, 143, 102, 0.5);
-      transform: translateY(-1px);
-    }
-  }
-
-  .btn-sm {
-    @apply px-3.5 py-2 text-[13px];
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Forms                                                               */
-  /* ------------------------------------------------------------------ */
-  .input {
-    @apply w-full rounded-2xl px-4 py-3 text-sm text-neu-ink transition placeholder:text-neu-faint;
-    background-color: var(--neu-bg);
-    border: 1px solid rgba(199, 206, 218, 0.55);
-    box-shadow: var(--neu-inset);
-  }
-
-  .input:hover:not(:disabled) {
-    border-color: rgba(152, 163, 179, 0.65);
-  }
-
-  .input:focus {
-    border-color: rgba(47, 143, 102, 0.55);
-    box-shadow: var(--neu-inset), 0 0 0 3px rgba(47, 143, 102, 0.12);
-    outline: none;
-  }
-
-  .input:disabled {
-    opacity: 0.6;
-  }
-
-  .label {
-    @apply mb-1.5 block text-[13px] font-medium text-neu-muted;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* /login split-screen shell                                           */
-  /* ------------------------------------------------------------------ */
-  .auth-card {
-    @apply relative w-full;
-  }
-
-  .auth-inner {
-    @apply relative w-full;
-  }
-
-  /*
-   * Slow ambient drift behind the login card. Purely decorative, GPU-cheap
-   * (transform only) and switched off for prefers-reduced-motion.
-   */
-  .auth-aurora {
-    animation: auth-drift 22s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-
-  /* Compact variant for dense admin forms (payment methods, slides, layout).
-     Same palette and focus ring as `.input`, just tighter. */
-  .inp {
-    @apply w-full rounded-xl px-3 py-2 text-[12.5px] text-neu-ink placeholder:text-neu-faint transition;
-    background-color: var(--neu-bg);
-    border: 1px solid rgba(199, 206, 218, 0.55);
-    box-shadow: var(--neu-inset-sm);
-  }
-
-  .inp:hover:not(:disabled) {
-    border-color: rgba(152, 163, 179, 0.65);
-  }
-
-  .inp:focus {
-    border-color: rgba(47, 143, 102, 0.55);
-    box-shadow: var(--neu-inset-sm), 0 0 0 3px rgba(47, 143, 102, 0.12);
-    outline: none;
-  }
-
-  .inp:disabled {
-    opacity: 0.6;
-  }
-
-  .inp-select {
-    @apply inp appearance-none pr-8;
-  }
-
-  .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-neu-muted transition-all duration-200;
-    background-image: linear-gradient(145deg, #eef2f8, #e3e8f0);
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    box-shadow: var(--neu-shadow-raised-xs);
-  }
-
-  .chip:hover {
-    color: var(--neu-accent-strong);
-    border-color: rgba(47, 143, 102, 0.28);
-  }
-
-  .chip-active {
-    color: var(--neu-accent-strong);
-    background-color: var(--neu-bg);
-    background-image: none;
-    border-color: rgba(47, 143, 102, 0.4);
-    box-shadow: var(--neu-inset-xs);
-  }
-
-  .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold;
-    background-color: rgba(48, 57, 67, 0.06);
-    color: var(--neu-muted);
-  }
-
-  .section {
-    @apply py-16 sm:py-24;
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em];
-    color: #8a4127;
-    background-image: linear-gradient(145deg, #fdf0e8, #fbe3d3);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: var(--neu-shadow-raised-xs), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-
-  .h-section {
-    @apply text-[28px] font-extrabold leading-[1.15] tracking-tight text-neu-ink sm:text-[40px];
-  }
-
-  .link-underline {
-    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-neu-accent after:transition-all hover:after:w-full;
-  }
-
-  /* Skeletons are the first paint, and a route can hold 20 of them. The old
-     version gave EVERY placeholder its own ::after shimmer — 20 composited
-     layers animating transform at once, on the same main thread that is still
-     parsing the page's JavaScript. That is a self-inflicted delay on a slow
-     phone, and the shimmer was invisible on most of them anyway because the
-     shapes are small.
-
-     Now: one static gradient, no animation, no extra layer. The page still says
-     "content is coming" (role="status" announces it) but stops competing with
-     the work that makes the content arrive. `animate-shimmer` is kept for the
-     handful of places that genuinely want it. */
-  .skeleton {
-    @apply relative overflow-hidden rounded-xl;
-    background-color: var(--neu-sunken);
-  }
-
-  .divider {
-    @apply h-px w-full;
-    background-image: linear-gradient(90deg, transparent, rgba(199, 206, 218, 0.9), transparent);
-  }
-
-  .prose-bn {
-    @apply text-[15px] leading-8 text-neu-muted;
-  }
-  .prose-bn h2 {
-    @apply mt-8 mb-3 text-2xl font-bold text-neu-ink;
-  }
-  .prose-bn h3 {
-    @apply mt-6 mb-2 text-lg font-semibold text-neu-ink;
-  }
-  .prose-bn p {
-    @apply mb-4;
-  }
-  .prose-bn ul {
-    @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-neu-accent;
-  }
-  .prose-bn strong {
-    @apply font-semibold text-neu-accent-strong;
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .mask-fade-r {
-    mask-image: linear-gradient(to right, black 85%, transparent);
-  }
-
-  /* Full-height sections that actually shrink with the iOS toolbar */
-  .h-viewport {
-    height: 100vh;
-    height: 100dvh;
-  }
-  .min-h-viewport {
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-
-  /* Safe-area aware padding for the notch / home indicator */
-  .pt-safe {
-    padding-top: env(safe-area-inset-top);
-  }
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  .px-safe {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-  /* Sticky bottom bars (cart on mobile) must clear the home indicator */
-  .bottom-safe {
-    bottom: 0;
-    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
 }
 

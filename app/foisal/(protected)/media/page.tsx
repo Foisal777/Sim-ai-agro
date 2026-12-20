@@ -50,7 +50,7 @@ export default async function AdminMediaPage() {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {assets.map((asset) => (
             <li key={asset.id} className="card overflow-hidden">
-              <div className="relative aspect-square bg-white/[0.03]">
+              <div className="relative aspect-square bg-white/3">
                 <Image
                   src={asset.url}
                   alt={asset.alt_bn ?? ""}
@@ -67,7 +67,7 @@ export default async function AdminMediaPage() {
                 <p className="text-[10px] text-sand-100/60">
                   {asset.bucket} · {formatDateBn(asset.created_at)}
                 </p>
-                <code className="block truncate rounded bg-neu-sunken px-1.5 py-1 text-[9.5px] text-neu-muted">
+                <code className="block truncate rounded-sm bg-neu-sunken px-1.5 py-1 text-[9.5px] text-neu-muted">
                   {asset.url}
                 </code>
               </div>

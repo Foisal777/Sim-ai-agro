@@ -50,7 +50,7 @@ export function WhyChooseUs({ items }: { items: Item[] }) {
               key={item.titleBn}
               className={`overflow-hidden rounded-2xl border transition-colors ${
                 isOpen
-                  ? "border-neu-accent/30 bg-neu-raised shadow-sm"
+                  ? "border-neu-accent/30 bg-neu-raised shadow-xs"
                   : "border-neu-line/50 bg-neu-surface/40"
               } ${i > 0 ? "mt-2" : ""}`}
             >

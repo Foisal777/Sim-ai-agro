@@ -37,7 +37,7 @@ export function FarmDirectory({ farms }: { farms: Farm[] }) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
+        <div className="inline-flex rounded-full border border-white/10 bg-white/3 p-1">
           {(
             [
               { id: "grid", label: "কার্ড", icon: LayoutGrid },
@@ -77,7 +77,7 @@ export function FarmDirectory({ farms }: { farms: Farm[] }) {
               className="group card overflow-hidden transition hover:-translate-y-0.5 hover:border-leaf-600/40"
             >
               <Link href={`/live/farms/${farm.slug}`} className="block">
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-16/10 overflow-hidden">
                   <Image
                     src={farm.cover || REMOTE_IMAGES.farm}
                     alt={farm.name_bn}
@@ -85,8 +85,8 @@ export function FarmDirectory({ farms }: { farms: Farm[] }) {
                     sizes="(max-width:768px) 100vw, 33vw"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/25 to-transparent" />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">
+                  <div className="absolute inset-0 bg-linear-to-t from-scrim/95 via-scrim/25 to-transparent" />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
                     <Video className="h-2.5 w-2.5" />
                     {(() => {
                       const parts = liveBadgeParts(farm, bn);
@@ -100,7 +100,7 @@ export function FarmDirectory({ farms }: { farms: Farm[] }) {
                           <Image src={farm.logo} alt="" fill sizes="32px" className="object-contain p-px" />
                         </span>
                       ) : null}
-                      <h2 className="text-[15px] font-bold text-white drop-shadow">{farm.name_bn}</h2>
+                      <h2 className="text-[15px] font-bold text-white drop-shadow-sm">{farm.name_bn}</h2>
                     </div>
                     <p className="text-[11.5px] text-white/60">
                       {TYPE_LABEL[farm.type]} · {farm.upazila ? `${farm.upazila}, ` : ""}
@@ -170,7 +170,7 @@ export function FarmDirectory({ farms }: { farms: Farm[] }) {
                 className={`w-full rounded-xl border p-3 text-left transition ${
                   activeId === farm.id
                     ? "border-mint/50 bg-mint/10"
-                    : "border-white/8 bg-white/[0.02] hover:border-mint/25"
+                    : "border-white/8 bg-white/2 hover:border-mint/25"
                 }`}
               >
                 <p className="text-[13px] font-semibold text-neu-ink">{farm.name_bn}</p>

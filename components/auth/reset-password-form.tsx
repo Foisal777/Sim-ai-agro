@@ -124,7 +124,7 @@ export function ResetPasswordForm() {
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input !min-h-[52px] !rounded-2xl !border-[#ddd2b8] !bg-[#fffaf0] !pl-10 !pr-12 !text-[16px] !text-[#26301f]"
+            className="input min-h-[52px]! rounded-2xl! border-[#ddd2b8]! bg-[#fffaf0]! pl-10! pr-12! text-[16px]! text-[#26301f]!"
             placeholder="কমপক্ষে ৮ অক্ষর"
             aria-label="নতুন পাসওয়ার্ড"
           />
@@ -132,7 +132,7 @@ export function ResetPasswordForm() {
             type="button"
             onClick={() => setShow((v) => !v)}
             aria-label={show ? "পাসওয়ার্ড লুকান" : "পাসওয়ার্ড দেখুন"}
-            className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-xl text-[#6f7a63] transition hover:bg-[#e3f2d8] hover:text-[#0f3d22]"
+            className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-xl text-[#6f7a63] transition hover:bg-[#e3f2d8] hover:text-forest-900"
           >
             {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -149,7 +149,7 @@ export function ResetPasswordForm() {
             required
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            className="input !min-h-[52px] !rounded-2xl !border-[#ddd2b8] !bg-[#fffaf0] !pl-10 !text-[16px] !text-[#26301f]"
+            className="input min-h-[52px]! rounded-2xl! border-[#ddd2b8]! bg-[#fffaf0]! pl-10! text-[16px]! text-[#26301f]!"
             placeholder="••••••••"
             aria-label="পাসওয়ার্ড নিশ্চিত করুন"
           />
@@ -162,7 +162,7 @@ export function ResetPasswordForm() {
         </p>
       ) : null}
 
-      <button type="submit" disabled={busy} className="btn-primary min-h-[48px] w-full !text-[15px]">
+      <button type="submit" disabled={busy} className="btn-primary min-h-[48px] w-full text-[15px]!">
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
         {busy ? "সংরক্ষণ হচ্ছে…" : "নতুন পাসওয়ার্ড সংরক্ষণ করুন"}
       </button>

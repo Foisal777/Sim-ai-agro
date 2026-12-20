@@ -106,7 +106,7 @@ export function SellerReplyList({ initial }: { initial: ReplyRow[] }) {
             className={`badge h-9 px-3 text-[11.5px] transition ${
               filter === option.key
                 ? "bg-leaf-600/20 text-leaf-100 ring-1 ring-leaf-400/30"
-                : "bg-white/[0.05] text-sand-100/70 hover:bg-white/[0.09]"
+                : "bg-white/5 text-sand-100/70 hover:bg-white/9"
             }`}
           >
             {option.label}
@@ -153,7 +153,7 @@ export function SellerReplyList({ initial }: { initial: ReplyRow[] }) {
             {row.tags.length ? (
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {row.tags.map((tag) => (
-                  <span key={tag} className="badge bg-white/[0.05] text-[10px] text-sand-100/70">
+                  <span key={tag} className="badge bg-white/5 text-[10px] text-sand-100/70">
                     {TAG_BN[tag] ?? tag}
                   </span>
                 ))}
@@ -177,7 +177,7 @@ export function SellerReplyList({ initial }: { initial: ReplyRow[] }) {
             ) : null}
 
             {row.sellerReply ? (
-              <div className="mt-2.5 rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+              <div className="mt-2.5 rounded-lg border border-white/10 bg-white/3 p-2.5">
                 <p className="text-[10.5px] font-semibold uppercase tracking-wide text-leaf-200/80">
                   আপনার উত্তর
                 </p>

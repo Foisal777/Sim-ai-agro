@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ForbiddenPage() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-neu-bg px-6 text-center">
-      <span className="neu-raised grid h-16 w-16 place-items-center rounded-2xl bg-red-500/10 !text-[#c0392b]">
+      <span className="neu-raised grid h-16 w-16 place-items-center rounded-2xl bg-red-500/10 text-[#c0392b]!">
         <ShieldX className="h-7 w-7" />
       </span>
 

@@ -179,9 +179,9 @@ export function HeroScene({ compact = false }: { compact?: boolean }) {
           width={900}
           height={700}
           priority
-          className="aspect-[4/3] w-full object-cover"
+          className="aspect-4/3 w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-forest-950/75 via-transparent to-transparent" />
         <p className="absolute bottom-3 left-3 right-3 rounded-2xl bg-white/95 px-3.5 py-2.5 text-[12.5px] font-semibold text-forest-900">
           আজ ভোর ৫টায় তোলা — সাভার · মধুপুর · যশোর
         </p>

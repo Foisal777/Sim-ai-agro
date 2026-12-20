@@ -136,7 +136,7 @@ export default async function SellerStorePage({ params }: { params: Promise<{ sl
       {/* banner */}
       <section className="relative h-44 overflow-hidden sm:h-56">
         <Image src={cover} alt="" fill sizes="100vw" priority className="object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/70 to-scrim/20" />
+        <div className="absolute inset-0 bg-linear-to-t from-scrim via-scrim/70 to-scrim/20" />
         <div className="container-x absolute inset-x-0 bottom-0 pb-5">
           <nav className="mb-2 flex items-center gap-1.5 text-[11.5px] text-white/55">
             <Link href="/market" className="hover:text-[#7CE3B4]">মার্কেটপ্লেস</Link>
@@ -169,7 +169,7 @@ export default async function SellerStorePage({ params }: { params: Promise<{ sl
       </section>
 
       <div className="container-x py-8">
-        <BackLink fallback="/market" label="মার্কেটপ্লেসে ফিরে যান" className="mb-4 !text-white/75 hover:!text-[#7CE3B4]" />
+        <BackLink fallback="/market" label="মার্কেটপ্লেসে ফিরে যান" className="mb-4 text-white/75! hover:text-[#7CE3B4]!" />
         <div className="mb-6 flex flex-wrap gap-1.5">
           {(seller.product_types ?? []).map((t) => (
             <span key={t} className="chip">

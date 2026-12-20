@@ -71,7 +71,7 @@ export function ChannelLinkTester() {
   };
 
   return (
-    <section className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
+    <section className="rounded-xl border border-white/8 bg-white/2 p-4">
       <div className="flex items-center gap-2">
         <Radio className="h-4 w-4 text-mint" />
         <p className="text-[13px] font-bold text-neu-ink">লিংক পরীক্ষা করুন</p>
@@ -118,7 +118,7 @@ export function ChannelLinkTester() {
 
           <ol className="space-y-1.5">
             {answer.hops.map((h) => (
-              <li key={h.hop} className="rounded-lg border border-white/8 bg-white/[0.03] px-2.5 py-2">
+              <li key={h.hop} className="rounded-lg border border-white/8 bg-white/3 px-2.5 py-2">
                 <p className="text-[11px] text-sand-100/60">
                   ধাপ {h.hop} · {h.status ? `HTTP ${h.status}` : "—"} · {h.contentType ?? "—"}
                   {h.bytes ? ` · ${h.bytes} বাইট` : ""}

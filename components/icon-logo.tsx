@@ -79,7 +79,7 @@ export function Logo({
 
   const mark = (
     <span
-      className="relative inline-flex h-[var(--logo-size)] w-[var(--logo-size)] shrink-0 overflow-hidden rounded-[24%] shadow-neu-xs ring-1 ring-black/[0.06]"
+      className="relative inline-flex h-(--logo-size) w-(--logo-size) shrink-0 overflow-hidden rounded-[24%] shadow-neu-xs ring-1 ring-black/6"
       aria-hidden
     >
       <Image

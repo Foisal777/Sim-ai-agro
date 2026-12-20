@@ -61,7 +61,7 @@ export function CmsBlocks({ blocks }: { blocks: CmsBlock[] }) {
             if (!isSafeSrc(block.src)) return null;
             return (
               <figure key={index} className="space-y-2">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10">
+                <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10">
                   <Image
                     src={block.src}
                     alt={block.alt ?? ""}

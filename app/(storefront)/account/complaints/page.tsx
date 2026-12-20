@@ -59,7 +59,7 @@ export default async function ComplaintsPage() {
             <li key={item.id}>
               <Link
                 href={`/account/complaints/${item.id}`}
-                className="card block p-3.5 transition hover:border-leaf-400/30 hover:bg-white/[0.045]"
+                className="card block p-3.5 transition hover:border-leaf-400/30 hover:bg-white/4.5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">

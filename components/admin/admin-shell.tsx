@@ -265,7 +265,7 @@ export function AdminShell({
                         <span className="truncate">{label}</span>
                         {count > 0 ? (
                           <span
-                            className="ml-auto grid h-5 min-w-[20px] place-items-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold leading-none text-white shadow-sm"
+                            className="ml-auto grid h-5 min-w-[20px] place-items-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold leading-none text-white shadow-xs"
                             title={`${count}টি নতুন/অপেক্ষমাণ`}
                           >
                             {count > 99 ? "99+" : count}
@@ -288,7 +288,7 @@ export function AdminShell({
           <Store className="h-3.5 w-3.5" /> ওয়েবসাইট দেখুন
         </Link>
         <div className="neu-inset-sm mt-2 flex items-center gap-2 rounded-2xl px-2.5 py-2">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-leaf-400 to-leaf-600 text-[10px] font-bold text-white">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-linear-to-br from-leaf-400 to-leaf-600 text-[10px] font-bold text-white">
             {(user.name ?? "A").slice(0, 1)}
           </span>
           <div className="min-w-0 flex-1">
@@ -299,7 +299,7 @@ export function AdminShell({
           </div>
           <button
             onClick={signOut}
-            className="neu-icon-btn h-8 w-8 shrink-0 !text-[#c0392b]"
+            className="neu-icon-btn h-8 w-8 shrink-0 text-[#c0392b]!"
             aria-label="লগআউট"
           >
             <LogOut className="h-3.5 w-3.5" />
@@ -321,9 +321,9 @@ export function AdminShell({
 
       {/* mobile drawer */}
       {open ? (
-        <div className="fixed inset-0 z-[95] lg:hidden">
+        <div className="fixed inset-0 z-95 lg:hidden">
           <button
-            className="absolute inset-0 bg-neu-ink/35 backdrop-blur-sm"
+            className="absolute inset-0 bg-neu-ink/35 backdrop-blur-xs"
             onClick={() => setOpen(false)}
             aria-label="বন্ধ"
           />

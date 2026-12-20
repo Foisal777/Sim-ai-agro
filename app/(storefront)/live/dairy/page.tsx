@@ -57,7 +57,7 @@ export default async function DairyLivePage() {
           { label: "আজকের উৎপাদন", value: totals.litres, suffix: "লিটার", icon: TrendingUp },
           { label: "এখনো বাকি", value: Math.max(0, totals.litres - totals.sold), suffix: "লিটার", icon: ThermometerSun },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-white/8 bg-white/[0.03] p-4">
+          <div key={stat.label} className="rounded-xl border border-white/8 bg-white/3 p-4">
             <stat.icon className="h-4 w-4 text-mint" />
             <p className="mt-2 text-[10.5px] uppercase tracking-wide text-sand-100/60">{stat.label}</p>
             <p className="mt-0.5 text-xl font-bold text-mint">

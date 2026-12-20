@@ -92,7 +92,7 @@ export default async function ContactPage() {
               height="220"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block border-0 grayscale-[35%]"
+              className="block border-0 grayscale-35"
             />
           </div>
         </div>

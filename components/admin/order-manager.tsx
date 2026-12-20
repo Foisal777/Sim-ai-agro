@@ -292,7 +292,7 @@ export function OrderManager({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="অর্ডার নম্বর / নাম / ফোন"
-            className="input !rounded-full !py-2.5 !pl-10 text-[12.5px]"
+            className="input rounded-full! py-2.5! pl-10! text-[12.5px]"
           />
         </label>
         <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
@@ -316,7 +316,7 @@ export function OrderManager({
           {/* min-width makes the wrapper actually scroll instead of crushing
               the order number into one character per line on a phone */}
           <table className="w-full min-w-[760px] text-left text-[12px]">
-            <thead className="bg-white/[0.02] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="bg-white/2 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-3 py-2.5 font-medium">অর্ডার</th>
                 <th className="px-2 py-2.5 font-medium">কাস্টমার</th>
@@ -326,9 +326,9 @@ export function OrderManager({
                 <th className="px-3 py-2.5 text-right font-medium">মোট</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/4">
               {filtered.map((o) => (
-                <tr key={o.id} className="cursor-pointer hover:bg-white/[0.02]" onClick={() => setSelected(o)}>
+                <tr key={o.id} className="cursor-pointer hover:bg-white/2" onClick={() => setSelected(o)}>
                   <td className="whitespace-nowrap px-3 py-2.5">
                     <p className="font-mono text-[11px] font-semibold text-leaf-200">{o.order_no}</p>
                     <p className="text-[9.5px] text-sand-100/30">{formatDateTimeBn(o.created_at)}</p>
@@ -343,12 +343,12 @@ export function OrderManager({
                   </td>
                   <td className="px-2 py-2.5">
                     <div className="flex flex-wrap items-center gap-1">
-                      <span className={`badge !text-[9px] ${paymentBadge(o.payment_status).tone}`}>
+                      <span className={`badge text-[9px]! ${paymentBadge(o.payment_status).tone}`}>
                         {paymentBadge(o.payment_status).label}
                       </span>
                       {(o.payment_reject_count ?? 0) > 0 ? (
                         <span
-                          className={`badge !text-[8.5px] ${
+                          className={`badge text-[8.5px]! ${
                             (o.payment_reject_count ?? 0) >= maxAttempts
                               ? "bg-red-500/20 text-red-300"
                               : "bg-amber-500/20 text-amber-300"
@@ -371,7 +371,7 @@ export function OrderManager({
                       value={o.status}
                       onChange={(e) => requestStatus(o, e.target.value)}
                       disabled={busy === o.id}
-                      className="input !w-auto !rounded-lg !px-2 !py-1 !text-[10.5px]"
+                      className="input w-auto! rounded-lg! px-2! py-1! text-[10.5px]!"
                     >
                       {statuses.map((s) => (
                         <option key={s.key} value={s.key} className="bg-ink-800">{s.label}</option>
@@ -424,7 +424,7 @@ export function OrderManager({
           const isFinalStrike = isReject && nextCount >= maxAttempts;
 
           return (
-            <div className="fixed inset-0 z-[95] flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-sm" role="dialog" aria-modal="true">
+            <div className="fixed inset-0 z-95 flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-xs" role="dialog" aria-modal="true">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -497,7 +497,7 @@ export function OrderManager({
                       <button
                         type="submit"
                         disabled={busy === cancelling.order.id}
-                        className="btn-ghost flex-1 !border-amber-500/40 !text-amber-200"
+                        className="btn-ghost flex-1 border-amber-500/40! text-amber-200!"
                       >
                         {busy === cancelling.order.id ? "হচ্ছে…" : "শুধু লক রাখুন"}
                       </button>
@@ -530,7 +530,7 @@ export function OrderManager({
       {/* delete confirmation */}
       {deleting ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-sm"
+          className="fixed inset-0 z-100 flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-xs"
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="delete-order-title"
@@ -595,7 +595,7 @@ export function OrderManager({
 
       {/* invoice drawer */}
       {selected ? (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6 print:bg-white print:p-0">
+        <div className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6 print:bg-white print:p-0">
           <div className="card my-4 w-full max-w-lg p-5 print:border-0 print:bg-white print:text-black">
             <div className="flex items-center justify-between print:hidden">
               <h2 className="text-[15px] font-bold">অর্ডার বিস্তারিত</h2>
@@ -609,7 +609,7 @@ export function OrderManager({
               </div>
             </div>
 
-            <div className="mt-3 border-b border-white/[0.08] pb-3 print:border-black/20">
+            <div className="mt-3 border-b border-white/8 pb-3 print:border-black/20">
               <p className="text-[16px] font-bold">বিশ্বাস এগ্রো — ইনভয়েস</p>
               <p className="font-mono text-[11px]">{selected.order_no}</p>
               <p className="text-[10.5px] text-sand-100/60 print:text-black/60">{formatDateTimeBn(selected.created_at)}</p>
@@ -630,10 +630,10 @@ export function OrderManager({
             </div>
 
             {/* ── payment verification ─────────────────────────────────────── */}
-            <div className="mt-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 print:border-black/15 print:bg-black/[0.02]">
+            <div className="mt-3 rounded-xl border border-white/8 bg-white/2 p-3 print:border-black/15 print:bg-black/2">
               <div className="flex items-center justify-between">
                 <p className="text-[9.5px] uppercase tracking-wider opacity-50">পেমেন্ট যাচাই</p>
-                <span className={`badge !text-[9px] ${paymentBadge(selected.payment_status).tone}`}>
+                <span className={`badge text-[9px]! ${paymentBadge(selected.payment_status).tone}`}>
                   {paymentBadge(selected.payment_status).label}
                 </span>
               </div>
@@ -692,7 +692,7 @@ export function OrderManager({
             </div>
 
             <table className="mt-3 w-full text-[11.5px]">
-              <thead className="border-y border-white/[0.08] text-[9.5px] uppercase tracking-wider opacity-50 print:border-black/20">
+              <thead className="border-y border-white/8 text-[9.5px] uppercase tracking-wider opacity-50 print:border-black/20">
                 <tr>
                   <th className="py-1.5 text-left font-medium">পণ্য</th>
                   <th className="py-1.5 text-center font-medium">পরিমাণ</th>
@@ -701,7 +701,7 @@ export function OrderManager({
               </thead>
               <tbody>
                 {(selected.order_items ?? []).map((it) => (
-                  <tr key={it.id} className="border-b border-white/[0.04] print:border-black/10">
+                  <tr key={it.id} className="border-b border-white/4 print:border-black/10">
                     <td className="py-1.5">{it.name_bn}</td>
                     <td className="py-1.5 text-center">{toBn(it.quantity)}</td>
                     <td className="py-1.5 text-right">{money(Number(it.price) * it.quantity, true)}</td>
@@ -733,7 +733,7 @@ export function OrderManager({
                   </span>
                 </div>
               ) : null}
-              <div className="flex justify-between border-t border-white/[0.08] pt-1.5 text-[13px] font-bold print:border-black/20">
+              <div className="flex justify-between border-t border-white/8 pt-1.5 text-[13px] font-bold print:border-black/20">
                 <span>সর্বমোট</span>
                 <span>{money(Number(selected.total), true)}</span>
               </div>
@@ -780,7 +780,7 @@ export function OrderManager({
                     setCancelling({ order: selected, mode: "reject_payment" });
                   }}
                   disabled={busy === selected.id}
-                  className="btn-ghost btn-sm !border-amber-500/40 !text-amber-300 hover:!bg-amber-500/10"
+                  className="btn-ghost btn-sm border-amber-500/40! text-amber-300! hover:bg-amber-500/10!"
                 >
                   <XCircle className="h-3.5 w-3.5" />
                   {(selected.payment_reject_count ?? 0) + 1 >= maxAttempts
@@ -792,7 +792,7 @@ export function OrderManager({
                 <button
                   onClick={() => void resetPaymentAttempts(selected)}
                   disabled={busy === selected.id}
-                  className="btn-ghost btn-sm !border-leaf-500/35 !text-leaf-300 hover:!bg-leaf-500/10"
+                  className="btn-ghost btn-sm border-leaf-500/35! text-leaf-300! hover:bg-leaf-500/10!"
                 >
                   চেষ্টা রিসেট (০/{toBn(maxAttempts)})
                 </button>
@@ -805,7 +805,7 @@ export function OrderManager({
                     setCancelling({ order: selected, mode: "cancel" });
                   }}
                   disabled={busy === selected.id}
-                  className="btn-ghost btn-sm !border-red-500/30 !text-red-300 hover:!bg-red-500/10"
+                  className="btn-ghost btn-sm border-red-500/30! text-red-300! hover:bg-red-500/10!"
                 >
                   <XCircle className="h-3.5 w-3.5" /> অর্ডার বাতিল
                 </button>
@@ -813,7 +813,7 @@ export function OrderManager({
               <button
                 onClick={() => setDeleting(selected)}
                 disabled={busy === selected.id}
-                className="btn-ghost btn-sm !border-red-500/30 !text-red-300 hover:!bg-red-500/10"
+                className="btn-ghost btn-sm border-red-500/30! text-red-300! hover:bg-red-500/10!"
               >
                 <Trash2 className="h-3.5 w-3.5" /> অর্ডার মুছুন
               </button>

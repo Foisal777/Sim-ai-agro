@@ -98,12 +98,12 @@ export default async function OrdersPage() {
             {order.order_items?.length ? (
               <ul className="mt-2.5 flex flex-wrap gap-1.5">
                 {order.order_items.slice(0, 4).map((it) => (
-                  <li key={it.id} className="badge bg-white/[0.04] text-sand-100/60">
+                  <li key={it.id} className="badge bg-white/4 text-sand-100/60">
                     {it.name_bn} ×{it.quantity}
                   </li>
                 ))}
                 {order.order_items.length > 4 ? (
-                  <li className="badge bg-white/[0.04] text-sand-100/60">
+                  <li className="badge bg-white/4 text-sand-100/60">
                     +{order.order_items.length - 4}
                   </li>
                 ) : null}
@@ -112,7 +112,7 @@ export default async function OrdersPage() {
 
             {/* Wrong payment details — retry allowed OR locked with helpline */}
             {paymentNeedsRetry ? (
-              <div className="mt-3 rounded-xl border border-amber-500/35 bg-amber-500/[0.09] p-3">
+              <div className="mt-3 rounded-xl border border-amber-500/35 bg-amber-500/9 p-3">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                   <div className="min-w-0 flex-1 space-y-1.5 text-[12px]">
@@ -151,7 +151,7 @@ export default async function OrdersPage() {
                 </div>
               </div>
             ) : paymentLocked ? (
-              <div className="mt-3 rounded-xl border border-red-500/30 bg-red-500/[0.08] p-3">
+              <div className="mt-3 rounded-xl border border-red-500/30 bg-red-500/8 p-3">
                 <div className="flex items-start gap-2">
                   <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />
                   <div className="min-w-0 flex-1 space-y-1.5 text-[12px]">

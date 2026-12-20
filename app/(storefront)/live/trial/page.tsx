@@ -38,7 +38,7 @@ export default async function TrialPage() {
           { Icon: Timer, title: "১০ মিনিট", body: "স্বয়ংক্রিয়ভাবে শেষ হবে, চার্জ নেই" },
           { Icon: Repeat, title: "একবারই", body: "প্রতি ডিভাইসে একবার ফ্রি ট্রায়াল" },
         ].map(({ Icon, title, body }) => (
-          <div key={title} className="rounded-xl border border-white/8 bg-white/[0.02] p-4 text-center">
+          <div key={title} className="rounded-xl border border-white/8 bg-white/2 p-4 text-center">
             <Icon className="mx-auto h-5 w-5 text-neu-accent" strokeWidth={1.75} aria-hidden />
             <p className="mt-1.5 text-[12.5px] font-bold text-neu-ink">{title}</p>
             <p className="mt-0.5 text-[11px] text-sand-100/70">{body}</p>

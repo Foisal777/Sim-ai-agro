@@ -166,7 +166,7 @@ export function ComplaintForm({
                 className={`badge h-9 gap-1.5 px-2.5 text-[11.5px] transition ${
                   problem === p.value
                     ? "bg-amber-500/20 text-amber-100 ring-1 ring-amber-400/40"
-                    : "bg-white/[0.05] text-sand-100/60 hover:bg-white/[0.09]"
+                    : "bg-white/5 text-sand-100/60 hover:bg-white/9"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
@@ -236,7 +236,7 @@ export function ComplaintForm({
               className={`rounded-lg border px-2.5 py-2 text-left transition ${
                 resolution === r.value
                   ? "border-leaf-400/50 bg-leaf-600/15"
-                  : "border-white/10 bg-white/[0.03] hover:border-white/20"
+                  : "border-white/10 bg-white/3 hover:border-white/20"
               }`}
             >
               <span className="block text-[12px] font-semibold text-sand-50">{r.label}</span>

@@ -43,7 +43,7 @@ export function MediaUploader() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <input
-        className="w-44 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[12px] placeholder:text-sand-100/30 focus:border-leaf-500/60 focus:outline-none"
+        className="w-44 rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-[12px] placeholder:text-sand-100/30 focus:border-leaf-500/60 focus:outline-hidden"
         placeholder="alt টেক্সট (ঐচ্ছিক)"
         value={alt}
         onChange={(e) => setAlt(e.target.value)}

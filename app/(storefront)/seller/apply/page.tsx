@@ -35,7 +35,7 @@ export default async function SellerApplyPage() {
           { icon: Camera, title: "লাইভ ক্যামেরা", body: "গ্রাহকের আস্থা বাড়ায় সবচেয়ে বেশি" },
           { icon: TrendingUp, title: "নিজের ড্যাশবোর্ড", body: "অর্ডার, আয় ও স্টক এক জায়গায়" },
         ].map((b) => (
-          <div key={b.title} className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
+          <div key={b.title} className="rounded-xl border border-white/8 bg-white/2 p-4">
             <b.icon className="h-4 w-4 text-mint" />
             <p className="mt-2 text-[12.5px] font-bold text-neu-ink">{b.title}</p>
             <p className="mt-0.5 text-[11px] text-sand-100/70">{b.body}</p>

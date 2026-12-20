@@ -213,7 +213,7 @@ export function TeamManager({
   }
 
   const field =
-    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-[13px] text-sand-50 placeholder:text-sand-100/30 focus:border-leaf-500/60 focus:outline-none";
+    "w-full rounded-xl border border-white/10 bg-white/4 px-3 py-2.5 text-[13px] text-sand-50 placeholder:text-sand-100/30 focus:border-leaf-500/60 focus:outline-hidden";
 
   return (
     <div className="space-y-5">
@@ -252,7 +252,7 @@ export function TeamManager({
               type="button"
               onClick={() => setMode("existing")}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
-                mode === "existing" ? "bg-leaf-600 text-white" : "bg-white/[0.05] text-sand-100/60 hover:bg-white/10"
+                mode === "existing" ? "bg-leaf-600 text-white" : "bg-white/5 text-sand-100/60 hover:bg-white/10"
               }`}
             >
               <UserRoundCheck className="h-3.5 w-3.5" /> বিদ্যমান ব্যবহারকারী
@@ -261,7 +261,7 @@ export function TeamManager({
               type="button"
               onClick={() => setMode("invite")}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
-                mode === "invite" ? "bg-leaf-600 text-white" : "bg-white/[0.05] text-sand-100/60 hover:bg-white/10"
+                mode === "invite" ? "bg-leaf-600 text-white" : "bg-white/5 text-sand-100/60 hover:bg-white/10"
               }`}
             >
               <UserPlus className="h-3.5 w-3.5" /> ইমেইলে ইনভাইট
@@ -274,7 +274,7 @@ export function TeamManager({
                 <div className="relative min-w-0 flex-1">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-sand-100/60" />
                   <input
-                    className={`${field} !pl-9`}
+                    className={`${field} pl-9!`}
                     placeholder="নাম, মোবাইল নম্বর বা ইমেইল লিখুন"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
@@ -294,7 +294,7 @@ export function TeamManager({
               </p>
 
               {results.length ? (
-                <ul className="divide-y divide-white/[0.05] rounded-xl border border-white/[0.06]">
+                <ul className="divide-y divide-white/5 rounded-xl border border-white/6">
                   {results.map((r) => (
                     <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
                       <div className="min-w-0">
@@ -315,7 +315,7 @@ export function TeamManager({
                             value={r.role}
                             disabled={promoting === r.id}
                             onChange={(e) => void promote(r, e.target.value)}
-                            className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[11.5px] text-sand-50"
+                            className="rounded-lg border border-white/10 bg-white/4 px-2 py-1.5 text-[11.5px] text-sand-50"
                           >
                             <option value="customer" className="bg-neu-raised text-neu-ink">
                               কাস্টমার (প্যানেল বন্ধ)
@@ -337,7 +337,7 @@ export function TeamManager({
                   ))}
                 </ul>
               ) : searched && !searching ? (
-                <p className="rounded-xl border border-white/[0.06] px-3 py-2.5 text-[12px] text-sand-100/60">
+                <p className="rounded-xl border border-white/6 px-3 py-2.5 text-[12px] text-sand-100/60">
                   এই নামে কেউ পাওয়া যায়নি। নামের বানান বা মোবাইল নম্বর দিয়ে আবার চেষ্টা করুন —
                   অথবা পাশের ট্যাব থেকে ইমেইল ইনভাইট পাঠান।
                 </p>
@@ -394,7 +394,7 @@ export function TeamManager({
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left text-[12.5px]">
-            <thead className="border-b border-white/[0.06] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="border-b border-white/6 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-4 py-2.5">সদস্য</th>
                 <th className="px-4 py-2.5">রোল</th>
@@ -403,7 +403,7 @@ export function TeamManager({
                 <th className="px-4 py-2.5" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-white/5">
               {rows.map((row) => {
                 const isSelf = row.member_id === selfId;
                 return (
@@ -422,7 +422,7 @@ export function TeamManager({
                             value={nameDraft}
                             onChange={(e) => setNameDraft(e.target.value)}
                             maxLength={80}
-                            className="w-36 rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[12px]"
+                            className="w-36 rounded-lg border border-white/10 bg-white/4 px-2 py-1 text-[12px]"
                             placeholder="পুরো নাম"
                           />
                           <button
@@ -464,7 +464,7 @@ export function TeamManager({
                           value={row.custom_role || row.role}
                           disabled={busy === row.member_id}
                           onChange={(e) => patch(row, { role: e.target.value })}
-                          className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[12px]"
+                          className="rounded-lg border border-white/10 bg-white/4 px-2 py-1.5 text-[12px]"
                         >
                           <option value="customer" className="bg-neu-raised text-neu-ink">
                             কাস্টমার (প্যানেল বন্ধ)

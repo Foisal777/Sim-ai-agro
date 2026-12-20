@@ -67,11 +67,11 @@ export default async function ComboPage({ params }: { params: Promise<{ slug: st
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-        <div className="card relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
+        <div className="card relative aspect-4/3 overflow-hidden rounded-[1.75rem]">
           {combo.image ? (
             <Image src={combo.image} alt={combo.name_bn} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           ) : null}
-          <span className="absolute left-3 top-3 badge bg-leaf-600/90 text-white backdrop-blur">
+          <span className="absolute left-3 top-3 badge bg-leaf-600/90 text-white backdrop-blur-sm">
             {combo.kind === "daily" ? "ডেইলি" : combo.kind === "weekly" ? "উইকলি" : "মাসিক"}
           </span>
           {saving > 0 ? (
@@ -101,7 +101,7 @@ export default async function ComboPage({ params }: { params: Promise<{ slug: st
             </p>
             <ul className="grid gap-2 sm:grid-cols-2">
               {combo.contents.map((c) => (
-                <li key={c.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.03] px-3 py-2">
+                <li key={c.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/3 px-3 py-2">
                   <span className="flex items-center gap-2 text-[12.5px]">
                     <Check className="h-3.5 w-3.5 shrink-0 text-leaf-400" />
                     {c.name}
@@ -131,9 +131,9 @@ export default async function ComboPage({ params }: { params: Promise<{ slug: st
           <div className="grid gap-3 sm:grid-cols-3">
             {others.map((c) => (
               <Link key={c.id} href={`/combos/${c.slug}`} className="card card-hover group overflow-hidden">
-                <div className="relative aspect-[16/9]">
+                <div className="relative aspect-video">
                   {c.image ? <Image src={c.image} alt={c.name_bn} fill sizes="33vw" className="object-cover" /> : null}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-ink-950/90 to-transparent" />
                 </div>
                 <div className="p-3.5">
                   <p className="text-[13px] font-semibold group-hover:text-leaf-200">{c.name_bn}</p>

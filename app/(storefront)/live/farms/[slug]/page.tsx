@@ -113,11 +113,11 @@ export default async function FarmDetailPage({ params }: { params: Promise<{ slu
             sizes="100vw"
             className="object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-scrim/55 via-scrim/85 to-scrim" />
+          <div className="absolute inset-0 bg-linear-to-b from-scrim/55 via-scrim/85 to-scrim" />
         </div>
 
         <div className="container-x py-10 sm:py-14">
-          <BackLink fallback="/live/farms" label="সব খামারে ফিরে যান" className="mb-4 !text-white/75 hover:!text-[#7CE3B4]" />
+          <BackLink fallback="/live/farms" label="সব খামারে ফিরে যান" className="mb-4 text-white/75! hover:text-[#7CE3B4]!" />
           <nav className="mb-4 flex items-center gap-1.5 text-[12px] text-white/55">
             <Link href="/live" className="hover:text-[#7CE3B4]">লাইভ</Link>
             <span>/</span>
@@ -251,7 +251,7 @@ export default async function FarmDetailPage({ params }: { params: Promise<{ slu
               </h2>
               <div className="grid gap-2 sm:grid-cols-2">
                 {farm.harvest_calendar.map((entry) => (
-                  <div key={entry.month} className="rounded-xl border border-white/8 bg-white/[0.02] p-3">
+                  <div key={entry.month} className="rounded-xl border border-white/8 bg-white/2 p-3">
                     <p className="text-[12px] font-semibold text-mint">{entry.month}</p>
                     <div className="mt-1.5 flex flex-wrap gap-1">
                       {entry.crops.map((crop) => (

@@ -253,7 +253,7 @@ export function SellerProductManager({
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="fixed inset-0 z-80 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6">
           <form onSubmit={save} className="card my-6 w-full max-w-lg p-5">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-[15px] font-bold text-neu-ink">{editing ? "পণ্য এডিট" : "নতুন পণ্য"}</h3>

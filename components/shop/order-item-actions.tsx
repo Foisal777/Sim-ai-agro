@@ -23,7 +23,7 @@ export function OrderItemActions({
   const [reported, setReported] = useState<string[]>([]);
 
   return (
-    <div className="mt-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-2.5">
+    <div className="mt-3 rounded-xl border border-white/8 bg-white/2 p-2.5">
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href={`/account/orders/${orderId}/review`}
@@ -57,7 +57,7 @@ export function OrderItemActions({
                 className={`badge h-9 px-2.5 text-[11px] transition ${
                   done
                     ? "bg-leaf-600/15 text-leaf-700"
-                    : "bg-white/[0.05] text-sand-100/60 hover:bg-amber-500/15 hover:text-amber-200"
+                    : "bg-white/5 text-sand-100/60 hover:bg-amber-500/15 hover:text-amber-200"
                 }`}
               >
                 {done ? (

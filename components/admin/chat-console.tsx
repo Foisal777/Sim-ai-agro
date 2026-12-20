@@ -243,7 +243,7 @@ export function ChatConsole({ me }: { me: string }) {
                       setActiveId(c.id);
                       void load(filter, c.id);
                     }}
-                    className={`w-full px-4 py-3 text-left transition ${isActive ? "bg-neu-accent/[0.08]" : "hover:bg-neu-sunken/40"}`}
+                    className={`w-full px-4 py-3 text-left transition ${isActive ? "bg-neu-accent/8" : "hover:bg-neu-sunken/40"}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-1.5 text-[12.5px] font-bold text-neu-ink">
@@ -291,7 +291,7 @@ export function ChatConsole({ me }: { me: string }) {
       </section>
 
       {/* ── RIGHT: the conversation ─────────────────────────────────────── */}
-      <section className="card flex min-h-[28rem] flex-col overflow-hidden">
+      <section className="card flex min-h-112 flex-col overflow-hidden">
         {!active ? (
           <div className="grid flex-1 place-items-center px-6 py-16 text-center text-[12.5px] text-neu-muted">
             বাঁ দিক থেকে একটি চ্যাট বেছে নিন।
@@ -328,7 +328,7 @@ export function ChatConsole({ me }: { me: string }) {
                       type="button"
                       onClick={() => void claim(active.id)}
                       disabled={busy}
-                      className="btn-primary !px-3 !py-1.5 !text-[11.5px]"
+                      className="btn-primary px-3! py-1.5! text-[11.5px]!"
                     >
                       গ্রহণ করুন
                     </button>
@@ -405,7 +405,7 @@ export function ChatConsole({ me }: { me: string }) {
                     rows={1}
                     maxLength={2000}
                     placeholder="উত্তর লিখুন…"
-                    className="max-h-28 min-h-9 flex-1 resize-none rounded-xl border border-neu-line/70 bg-neu-bg px-3 py-2 text-[12.5px] text-neu-ink outline-none focus:border-neu-accent/60"
+                    className="max-h-28 min-h-9 flex-1 resize-none rounded-xl border border-neu-line/70 bg-neu-bg px-3 py-2 text-[12.5px] text-neu-ink outline-hidden focus:border-neu-accent/60"
                   />
                   <button
                     type="button"

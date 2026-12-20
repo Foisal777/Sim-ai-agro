@@ -61,7 +61,7 @@ export function ImageField({
   const [urlMode, setUrlMode] = useState(false);
 
   const ratioClass =
-    ratio === "square" ? "aspect-square" : ratio === "banner" ? "aspect-[21/9]" : "aspect-video";
+    ratio === "square" ? "aspect-square" : ratio === "banner" ? "aspect-21/9" : "aspect-video";
 
   async function handleFile(file: File) {
     setError(null);
@@ -115,7 +115,7 @@ export function ImageField({
         <div className="flex gap-2">
           <Link2 className="mt-2.5 h-4 w-4 shrink-0 text-sand-100/30" />
           <input
-            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[12px]"
+            className="w-full rounded-xl border border-white/10 bg-white/4 px-3 py-2 text-[12px]"
             placeholder="https://… (যেমন Unsplash)"
             value={value}
             onChange={(e) => onChange(e.target.value)}
@@ -141,7 +141,7 @@ export function ImageField({
               if (file) void handleFile(file);
             }}
             className={`relative overflow-hidden rounded-xl border-2 border-dashed transition ${
-              dragging ? "border-leaf-400 bg-leaf-600/10" : "border-white/12 bg-white/[0.03]"
+              dragging ? "border-leaf-400 bg-leaf-600/10" : "border-white/12 bg-white/3"
             }`}
           >
             <label
@@ -195,7 +195,7 @@ export function ImageField({
               <button
                 type="button"
                 onClick={() => onChange("")}
-                className="absolute right-2 top-2 rounded-full bg-ink-950/70 p-1 text-sand-100/70 backdrop-blur hover:text-red-300"
+                className="absolute right-2 top-2 rounded-full bg-ink-950/70 p-1 text-sand-100/70 backdrop-blur-sm hover:text-red-300"
                 aria-label="ছবি সরান"
               >
                 <X className="h-3.5 w-3.5" />

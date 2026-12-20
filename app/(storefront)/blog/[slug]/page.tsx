@@ -185,7 +185,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </header>
 
         {post.cover ? (
-          <div className="relative mx-auto mt-6 aspect-[16/9] max-w-4xl overflow-hidden rounded-[1.75rem] border border-white/[0.06]">
+          <div className="relative mx-auto mt-6 aspect-video max-w-4xl overflow-hidden rounded-[1.75rem] border border-white/6">
             <Image src={post.cover} alt={post.title_bn} fill priority sizes="(max-width: 1024px) 100vw, 900px" className="object-cover" />
           </div>
         ) : null}
@@ -198,7 +198,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           />
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-3xl items-center justify-between gap-3 border-t border-white/[0.06] pt-5">
+        <div className="mx-auto mt-8 flex max-w-3xl items-center justify-between gap-3 border-t border-white/6 pt-5">
           <p className="text-[12px] text-sand-100/60">লেখাটি ভালো লাগলে শেয়ার করুন</p>
           <a
             href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${site.url}/blog/${post.slug}`)}`}
@@ -216,7 +216,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="grid gap-3 sm:grid-cols-3">
               {others.map((p) => (
                 <Link key={p.id} href={`/blog/${p.slug}`} className="card card-hover group overflow-hidden">
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-16/10">
                     {p.cover ? <Image src={p.cover} alt={p.title_bn} fill sizes="33vw" className="object-cover" /> : null}
                   </div>
                   <div className="p-3">

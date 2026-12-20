@@ -624,7 +624,7 @@ export function CheckoutFlow({
               type="button"
               onClick={() => s.n < step && setStep(s.n)}
               aria-current={step === s.n ? "step" : undefined}
-              className={`chip shrink-0 !px-1.5 !py-1.5 !text-[10.5px] sm:!px-2.5 sm:!text-[11.5px] ${step >= s.n ? "chip-active" : ""} ${s.n < step ? "cursor-pointer" : "cursor-default"}`}
+              className={`chip shrink-0 px-1.5! py-1.5! text-[10.5px]! sm:px-2.5! sm:text-[11.5px]! ${step >= s.n ? "chip-active" : ""} ${s.n < step ? "cursor-pointer" : "cursor-default"}`}
             >
               <span
                 className={`grid h-4.5 w-4.5 place-items-center rounded-full text-[10px] font-bold ${
@@ -664,7 +664,7 @@ export function CheckoutFlow({
                 setUnavailable([]);
                 toast.success(t("অপ্রাপ্য পণ্য সরানো হয়েছে", "Unavailable items removed"));
               }}
-              className="btn-ghost btn-sm mt-3 !border-red-500/25 !text-[#c0392b]"
+              className="btn-ghost btn-sm mt-3 border-red-500/25! text-[#c0392b]!"
             >
               {t("সরিয়ে ফেলুন", "Remove them")}
             </button>
@@ -846,7 +846,7 @@ export function CheckoutFlow({
                     account has no address yet, and the number/save happen the
                     moment this step is completed — not at the end of the
                     checkout, where a failure would be invisible. */}
-                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neu-accent/25 bg-neu-accent/[0.06] p-3">
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neu-accent/25 bg-neu-accent/6 p-3">
                   <input
                     type="checkbox"
                     checked={saveAddress}
@@ -854,7 +854,7 @@ export function CheckoutFlow({
                       setSaveAddress(e.target.checked);
                       if (!e.target.checked) setAddressSaved(false);
                     }}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--neu-accent)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-(--neu-accent)"
                   />
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-semibold text-neu-ink">
@@ -920,7 +920,7 @@ export function CheckoutFlow({
                           setUseWallet(e.target.checked);
                           if (e.target.checked && walletInput === null) setWalletInput(walletMax);
                         }}
-                        className="h-4 w-4 rounded border-neu-line accent-[var(--neu-accent,#2f855a)]"
+                        className="h-4 w-4 rounded-sm border-neu-line accent-(--neu-accent,#2f855a)"
                       />
                       <span className="text-[12.5px] font-medium text-neu-ink">
                         {t("ব্যালেন্স ব্যবহার করব", "Use my balance")}
@@ -937,14 +937,14 @@ export function CheckoutFlow({
                             step="any"
                             value={walletUsed || ""}
                             onChange={(e) => setWalletInput(Math.max(0, Number(e.target.value) || 0))}
-                            className="input !py-2.5 text-[13px]"
+                            className="input py-2.5! text-[13px]"
                             placeholder={t("কত টাকা ব্যবহার করবেন", "Amount to use")}
                           />
                           <button
                             type="button"
                             onClick={() => setWalletInput(walletMax)}
                             disabled={walletMax <= 0}
-                            className="btn-ghost shrink-0 !py-2.5 text-[12.5px] disabled:opacity-50"
+                            className="btn-ghost shrink-0 py-2.5! text-[12.5px] disabled:opacity-50"
                           >
                             {t("সর্বোচ্চ", "Max")}
                           </button>
@@ -956,7 +956,7 @@ export function CheckoutFlow({
                                 key={c.share}
                                 type="button"
                                 onClick={() => setWalletInput(c.amount)}
-                                className="rounded-full border border-neu-accent/25 bg-neu-accent/[0.06] px-2.5 py-1 text-[11px] font-semibold text-neu-accent-strong hover:bg-neu-accent/15"
+                                className="rounded-full border border-neu-accent/25 bg-neu-accent/6 px-2.5 py-1 text-[11px] font-semibold text-neu-accent-strong hover:bg-neu-accent/15"
                               >
                                 {c.share === 100 ? t("সর্বোচ্চ", "Max") : `${c.share}%`} · {money(c.amount, isBn)}
                               </button>
@@ -1008,7 +1008,7 @@ export function CheckoutFlow({
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span className="text-[14px] font-bold text-neu-ink">{isBn ? m.name_bn : m.name_en || m.name_bn}</span>
                           {m.kind === "cod" ? (
-                            <span className="badge !bg-neu-accent/10 !text-neu-accent-strong">{t("ডেলিভারিতে বুঝবেন", "Pay on delivery")}</span>
+                            <span className="badge bg-neu-accent/10! text-neu-accent-strong!">{t("ডেলিভারিতে বুঝবেন", "Pay on delivery")}</span>
                           ) : null}
                         </span>
                         {m.kind === "cod" ? (
@@ -1078,7 +1078,7 @@ export function CheckoutFlow({
                         <span className="font-normal text-neu-faint">{t("(এই ধাপে প্রয়োগ করুন)", "(apply here)")}</span>
                       </p>
                     {appliedCoupon ? (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-neu-accent/25 bg-neu-accent/[0.08] px-3 py-2">
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-neu-accent/25 bg-neu-accent/8 px-3 py-2">
                       <span className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold text-neu-accent-strong">
                         <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
                         <span className="truncate">{appliedCoupon}</span>
@@ -1093,10 +1093,10 @@ export function CheckoutFlow({
                       <input
                         value={coupon}
                         onChange={(e) => setCoupon(e.target.value)}
-                        /* `min-w-0` + `!w-auto`: `.input` is `w-full`, and inside
+                        /* `min-w-0` + `w-auto!`: `.input` is `w-full`, and inside
                            this flex row its min-content width pushed the Apply
                            button out of the card. The box now shrinks instead. */
-                        className="input !w-auto min-w-0 flex-1 !py-2.5 text-[13px]"
+                        className="input w-auto! min-w-0 flex-1 py-2.5! text-[13px]"
                         placeholder={t("কুপন কোড (ঐচ্ছিক)", "Coupon code (optional)")}
                         autoComplete="off"
                         aria-label={t("কুপন কোড", "Coupon code")}
@@ -1105,7 +1105,7 @@ export function CheckoutFlow({
                         type="button"
                         onClick={() => void applyCoupon()}
                         disabled={couponLoading || !coupon.trim()}
-                        className="btn-ghost shrink-0 !py-2.5 text-[13px] disabled:opacity-50"
+                        className="btn-ghost shrink-0 py-2.5! text-[13px] disabled:opacity-50"
                       >
                         {couponLoading ? <Spinner className="h-4 w-4" /> : <Tag className="h-4 w-4" />}
                         {t("প্রয়োগ", "Apply")}
@@ -1130,7 +1130,7 @@ export function CheckoutFlow({
                         onClick={() => setCouponPickerOpen(true)}
                         aria-haspopup="dialog"
                         aria-expanded={couponPickerOpen}
-                        className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-neu-accent/25 bg-neu-accent/[0.06] px-3 py-2 text-left transition hover:bg-neu-accent/[0.12]"
+                        className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-neu-accent/25 bg-neu-accent/6 px-3 py-2 text-left transition hover:bg-neu-accent/12"
                       >
                         <Ticket className="h-4 w-4 shrink-0 text-neu-accent-strong" />
                         <span className="min-w-0 flex-1">
@@ -1170,7 +1170,7 @@ export function CheckoutFlow({
                 title={t("অর্ডার রিভিউ", "Review your order")}
                 sub={t("আপনার অর্ডার করা পণ্য ও মূল্য দেখে নিন", "Verify the items and totals in your order")}
                 action={
-                  <span className="chip !py-1 !text-[11px] text-neu-muted">
+                  <span className="chip py-1! text-[11px]! text-neu-muted">
                     {t("পড়ে নিন", "Read-only")}
                   </span>
                 }
@@ -1303,7 +1303,7 @@ export function CheckoutFlow({
                     type="checkbox"
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--neu-accent)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-(--neu-accent)"
                   />
                   <span className="text-[12px] leading-relaxed text-neu-muted">
                     {t(
@@ -1327,7 +1327,7 @@ export function CheckoutFlow({
                 </p>
                 <p className="mt-0.5 text-[12px] text-neu-muted">{t("যা যা অর্ডার করছেন", "What you're ordering")}</p>
               </div>
-              <span className="neu-pill px-3 py-1 text-[12px] font-semibold !text-neu-ink">
+              <span className="neu-pill px-3 py-1 text-[12px] font-semibold text-neu-ink!">
                 {t(`${quantity} টি পণ্য`, `${quantity} items`)}
               </span>
             </div>
@@ -1347,7 +1347,7 @@ export function CheckoutFlow({
                     <p className="truncate text-[13px] font-semibold text-neu-ink">{isBn ? l.nameBn : l.nameEn}</p>
                     <p className="text-[11px] text-neu-muted">{money(l.price, isBn)} · {l.unit}</p>
                   </div>
-                  <span className="neu-pill grid h-6 min-w-6 place-items-center px-2 text-[11px] font-bold !text-neu-ink">
+                  <span className="neu-pill grid h-6 min-w-6 place-items-center px-2 text-[11px] font-bold text-neu-ink!">
                     {l.quantity}
                   </span>
                 </li>
@@ -1399,7 +1399,7 @@ export function CheckoutFlow({
                 type="button"
                 onClick={advance}
                 disabled={submitting || (step === 4 && !agreed)}
-                className="btn-primary w-full !py-3.5 !text-[15px]"
+                className="btn-primary w-full py-3.5! text-[15px]!"
               >
                 {submitting ? (
                   <>
@@ -1436,7 +1436,7 @@ export function CheckoutFlow({
             <div className="mt-2.5 flex flex-wrap gap-2">
               <a
                 href={`tel:${store.phone}`}
-                className="chip !py-1.5 !text-[11.5px] font-semibold"
+                className="chip py-1.5! text-[11.5px]! font-semibold"
               >
                 <Phone className="h-3.5 w-3.5 text-neu-accent" />
                 <span className="tabular-nums">{store.phone_display}</span>
@@ -1447,12 +1447,12 @@ export function CheckoutFlow({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="chip !py-1.5 !text-[11.5px] font-semibold"
+                className="chip py-1.5! text-[11.5px]! font-semibold"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
                 {t("হোয়াটসঅ্যাপ", "WhatsApp")}
               </a>
-              <span className="chip !py-1.5 !text-[11.5px] text-neu-muted">
+              <span className="chip py-1.5! text-[11.5px]! text-neu-muted">
                 <Clock className="h-3.5 w-3.5" />
                 {t(store.hours_bn, store.hours_en)}
               </span>
@@ -1471,7 +1471,7 @@ export function CheckoutFlow({
           sit next to a Review screen that cannot apply anything. */}
       {couponPickerOpen && step === 2 ? (
         <div
-          className="fixed inset-0 z-[90] grid place-items-end bg-neu-ink/45 p-0 backdrop-blur-[2px] sm:place-items-center sm:p-4"
+          className="fixed inset-0 z-90 grid place-items-end bg-neu-ink/45 p-0 backdrop-blur-[2px] sm:place-items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={t("সব কুপন", "All coupons")}
@@ -1513,9 +1513,9 @@ export function CheckoutFlow({
                         setCouponPickerOpen(false);
                         void applyCoupon(c.code);
                       }}
-                      className="flex w-full items-center gap-3 rounded-xl border border-neu-accent/25 bg-white/70 p-3 text-left transition hover:border-neu-accent/50 hover:bg-neu-accent/[0.08]"
+                      className="flex w-full items-center gap-3 rounded-xl border border-neu-accent/25 bg-white/70 p-3 text-left transition hover:border-neu-accent/50 hover:bg-neu-accent/8"
                     >
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-neu-accent/[0.12] text-neu-accent-strong">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-neu-accent/12 text-neu-accent-strong">
                         <Ticket className="h-5 w-5" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -1587,7 +1587,7 @@ function CheckoutShell({ children }: { children: React.ReactNode }) {
         className="sticky top-0 z-40 border-b border-forest-900/10 bg-[#faf6ec]/95 px-3 pb-2.5 backdrop-blur-md sm:px-6"
         style={{ paddingTop: "max(0.65rem, env(safe-area-inset-top))" }}
       >
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between rounded-xl border border-neu-line/70 bg-white px-4 py-2.5 shadow-sm sm:px-5">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between rounded-xl border border-neu-line/70 bg-white px-4 py-2.5 shadow-xs sm:px-5">
           <Link href="/" className="flex items-center gap-2.5">
             <Logo size={34} href={null} />
           </Link>
@@ -1608,13 +1608,13 @@ function CheckoutShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-2.5">
-            <span className="neu-pill hidden items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold !text-neu-accent-strong sm:flex">
+            <span className="neu-pill hidden items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-neu-accent-strong! sm:flex">
               <Lock className="h-3.5 w-3.5" />
               {t("নিরাপদ", "Secure")}
             </span>
             <Link
               href="/cart"
-              className="neu-pill flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold !text-neu-ink"
+              className="neu-pill flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold text-neu-ink!"
             >
               <ShoppingBag className="h-4 w-4 text-neu-accent" />
               {t("কার্ট", "Cart")}

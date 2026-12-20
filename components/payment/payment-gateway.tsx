@@ -381,7 +381,7 @@ export function PaymentGateway({
                 "Your payment has been verified and approved. Your order is now being processed."
               )}
             </p>
-            <div className="mt-5 space-y-1.5 rounded-xl bg-white/15 p-3.5 text-left text-[12px] text-white backdrop-blur-sm">
+            <div className="mt-5 space-y-1.5 rounded-xl bg-white/15 p-3.5 text-left text-[12px] text-white backdrop-blur-xs">
               <div className="flex justify-between gap-2">
                 <span className="text-emerald-100">{t("ইনভয়েস", "Invoice")}</span>
                 <span className="font-mono font-bold">{refLabel}</span>
@@ -400,7 +400,7 @@ export function PaymentGateway({
             <div className="mt-5 flex flex-col gap-2">
               <Link
                 href={trackHref}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-3 text-[13px] font-bold text-emerald-800 shadow transition hover:bg-emerald-50"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-3 text-[13px] font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50"
               >
                 <BadgeCheck className="h-4 w-4" />
                 {t("অর্ডার ট্র্যাক করুন", "Track Order")}
@@ -437,7 +437,7 @@ export function PaymentGateway({
               {helplineDigits ? (
                 <a
                   href={`tel:${helplineDigits}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-[13px] font-bold text-red-800 shadow transition hover:bg-red-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-[13px] font-bold text-red-800 shadow-sm transition hover:bg-red-50"
                 >
                   <Phone className="h-4 w-4" />
                   {t(`হেল্পলাইনে কল করুন (${helpline})`, `Call Helpline (${helpline})`)}
@@ -448,7 +448,7 @@ export function PaymentGateway({
                   href={`https://wa.me/${waDigits}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-[12.5px] font-bold text-white shadow transition hover:bg-emerald-700"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-[12.5px] font-bold text-white shadow-sm transition hover:bg-emerald-700"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {t("WhatsApp-এ কথা বলুন", "Chat on WhatsApp")}
@@ -484,7 +484,7 @@ export function PaymentGateway({
               )}
             </p>
 
-            <div className="mt-5 space-y-2 rounded-xl bg-white/15 p-3.5 text-left text-[12px] backdrop-blur-sm">
+            <div className="mt-5 space-y-2 rounded-xl bg-white/15 p-3.5 text-left text-[12px] backdrop-blur-xs">
               <div className="flex justify-between gap-2">
                 <span className="text-white/80">{t("মাধ্যম", "Method")}</span>
                 <span className="font-bold">{isBn ? method.name_bn : method.name_en || method.name_bn}</span>
@@ -506,7 +506,7 @@ export function PaymentGateway({
             <div className="mt-5 flex flex-col gap-2">
               <Link
                 href={orderNo ? "/account/orders" : "/account"}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-3 text-[13px] font-extrabold shadow transition hover:opacity-95"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-3 text-[13px] font-extrabold shadow-sm transition hover:opacity-95"
                 style={{ color: theme.primary }}
               >
                 {t("এখান থেকে বের হয়ে যান · অর্ডার দেখুন", "Leave & View Orders")}
@@ -583,7 +583,7 @@ export function PaymentGateway({
 
               {/* Our Payment Number Box (always visible at top!) */}
               {number ? (
-                <div className="rounded-xl border border-white/25 bg-black/15 p-3.5 text-center backdrop-blur-sm">
+                <div className="rounded-xl border border-white/25 bg-black/15 p-3.5 text-center backdrop-blur-xs">
                   <p className="text-[10.5px] font-semibold uppercase tracking-wider text-white/85">
                     {t("আমাদের পেমেন্ট নম্বর", "Our Payment Number")} · {accountLabel}
                   </p>
@@ -594,7 +594,7 @@ export function PaymentGateway({
                     <button
                       type="button"
                       onClick={copyNumber}
-                      className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold shadow transition hover:bg-neutral-100 active:scale-95"
+                      className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold shadow-sm transition hover:bg-neutral-100 active:scale-95"
                       style={{ color: theme.primary }}
                     >
                       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -648,7 +648,7 @@ export function PaymentGateway({
                       placeholder="e.g 01XXXXXXXXX"
                       autoComplete="tel"
                       required
-                      className="w-full rounded-lg border-0 bg-white px-4 py-3 text-center font-mono text-[15px] font-semibold text-neutral-900 placeholder:text-neutral-400 shadow-inner focus:outline-none focus:ring-2 focus:ring-white/70"
+                      className="w-full rounded-lg border-0 bg-white px-4 py-3 text-center font-mono text-[15px] font-semibold text-neutral-900 placeholder:text-neutral-400 shadow-inner focus:outline-hidden focus:ring-2 focus:ring-white/70"
                     />
                   </div>
 
@@ -668,7 +668,7 @@ export function PaymentGateway({
                       onChange={(e) => setSentAmount(e.target.value)}
                       placeholder="e.g 1085"
                       required
-                      className="w-full rounded-lg border-0 bg-white px-4 py-3 text-center font-mono text-[16px] font-extrabold text-neutral-900 placeholder:text-neutral-400 shadow-inner focus:outline-none focus:ring-2 focus:ring-white/70"
+                      className="w-full rounded-lg border-0 bg-white px-4 py-3 text-center font-mono text-[16px] font-extrabold text-neutral-900 placeholder:text-neutral-400 shadow-inner focus:outline-hidden focus:ring-2 focus:ring-white/70"
                     />
                   </div>
 
@@ -709,7 +709,7 @@ export function PaymentGateway({
                       autoComplete="off"
                       autoFocus
                       required={method.requires_trx}
-                      className="w-full rounded-lg border-0 bg-white px-4 py-3 text-center font-mono text-[15px] font-bold uppercase tracking-wider text-neutral-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-neutral-400 shadow-inner focus:outline-none focus:ring-2 focus:ring-white/70"
+                      className="w-full rounded-lg border-0 bg-white px-4 py-3 text-center font-mono text-[15px] font-bold uppercase tracking-wider text-neutral-900 placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-neutral-400 shadow-inner focus:outline-hidden focus:ring-2 focus:ring-white/70"
                     />
                     <p className="mt-1.5 text-center text-[10.5px] text-white/85">
                       {t(

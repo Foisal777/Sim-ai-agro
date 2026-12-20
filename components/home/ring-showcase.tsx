@@ -750,7 +750,7 @@ export function RingShowcase({
 
         {/* category chips — the ring only ever contains products that exist */}
         {chips.length > 1 ? (
-          <div className="mb-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mb-4 flex gap-2 overflow-x-auto pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
               onClick={() => setCatId("all")}
@@ -833,7 +833,7 @@ export function RingShowcase({
                   onFocus={(e) => {
                     if (!isFront) focusCard(i, e.target as HTMLElement);
                   }}
-                  className="absolute left-1/2 top-1/2 flex flex-col overflow-hidden rounded-[1.4rem] border border-white/85 bg-neu-surface shadow-neu-sm [backface-visibility:hidden]"
+                  className="absolute left-1/2 top-1/2 flex flex-col overflow-hidden rounded-[1.4rem] border border-white/85 bg-neu-surface shadow-neu-sm backface-hidden"
                   style={{
                     width: box.cardW,
                     height: box.cardH,
@@ -860,7 +860,7 @@ export function RingShowcase({
                     )}
 
                     {off > 0 ? (
-                      <span className="absolute left-2 top-2 rounded-full bg-leaf-600 px-2 py-0.5 text-[10px] font-bold text-white shadow">
+                      <span className="absolute left-2 top-2 rounded-full bg-leaf-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
                         {toBn(off)}% {t("ছাড়", "OFF")}
                       </span>
                     ) : p.badge_bn ? (
@@ -956,8 +956,8 @@ export function RingShowcase({
             />
 
             {/* edge fades, so cards leave the frame instead of being cut */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-neu-bg to-transparent sm:w-16" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-neu-bg to-transparent sm:w-16" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-neu-bg to-transparent sm:w-16" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-neu-bg to-transparent sm:w-16" />
           </div>
 
           {items.length > 1 ? (

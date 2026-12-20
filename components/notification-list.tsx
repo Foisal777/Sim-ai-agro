@@ -134,7 +134,7 @@ export function NotificationList({ initial }: { initial: Item[] }) {
                   href={item.link}
                   onClick={() => markOne(item.id)}
                   className={`flex gap-2.5 rounded-xl border p-3 transition hover:border-mint/30 ${
-                    item.is_read ? "border-white/5 bg-white/[0.01]" : "border-mint/20 bg-mint/[0.05]"
+                    item.is_read ? "border-white/5 bg-white/1" : "border-mint/20 bg-mint/5"
                   }`}
                 >
                   {content}
@@ -144,7 +144,7 @@ export function NotificationList({ initial }: { initial: Item[] }) {
                   type="button"
                   onClick={() => markOne(item.id)}
                   className={`flex w-full gap-2.5 rounded-xl border p-3 text-left transition ${
-                    item.is_read ? "border-white/5 bg-white/[0.01]" : "border-mint/20 bg-mint/[0.05]"
+                    item.is_read ? "border-white/5 bg-white/1" : "border-mint/20 bg-mint/5"
                   }`}
                 >
                   {content}

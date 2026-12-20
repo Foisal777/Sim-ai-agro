@@ -195,7 +195,7 @@ export default async function AccountPremiumPage() {
         <p className="border-b border-neu-line/50 px-4 py-3 text-[13px] font-bold text-neu-ink">সাবস্ক্রিপশন ইতিহাস</p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[11.5px]">
-            <thead className="bg-white/[0.02] text-[10px] uppercase tracking-wider text-sand-100/60">
+            <thead className="bg-white/2 text-[10px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-4 py-2 font-medium">সাব নং</th>
                 <th className="px-4 py-2 font-medium">স্টেটাস</th>
@@ -204,7 +204,7 @@ export default async function AccountPremiumPage() {
                 <th className="px-4 py-2 font-medium">নোট</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/4">
               {history.map((s) => (
                 <tr key={s.id}>
                   <td className="px-4 py-2 font-mono text-[10.5px]">{s.sub_no}</td>

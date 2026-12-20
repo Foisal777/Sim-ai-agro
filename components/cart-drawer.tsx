@@ -33,9 +33,9 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
   const progress = Math.min(100, (cart.subtotal / freeDeliveryTarget) * 100);
 
   return (
-    <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label={t("শপিং কার্ট", "Shopping cart")}>
+    <div className="fixed inset-0 z-80" role="dialog" aria-modal="true" aria-label={t("শপিং কার্ট", "Shopping cart")}>
       <button
-        className="absolute inset-0 bg-neu-ink/35 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 bg-neu-ink/35 backdrop-blur-xs animate-fade-in"
         onClick={onClose}
         aria-label={t("বন্ধ করুন", "Close")}
       />
@@ -92,7 +92,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
               </div>
               <div className="neu-inset-xs h-1.5 overflow-hidden rounded-full">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-leaf-600 to-leaf-400 transition-all duration-500"
+                  className="h-full rounded-full bg-linear-to-r from-leaf-600 to-leaf-400 transition-all duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>

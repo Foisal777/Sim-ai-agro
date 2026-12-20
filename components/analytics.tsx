@@ -56,7 +56,7 @@ export function Analytics() {
         <div
           role="dialog"
           aria-label="কুকি অনুমতি"
-          className="neu-raised-lg fixed inset-x-3 bottom-3 z-[70] rounded-2xl p-4 md:inset-x-auto md:right-4 md:bottom-4 md:max-w-sm"
+          className="neu-raised-lg fixed inset-x-3 bottom-3 z-70 rounded-2xl p-4 md:inset-x-auto md:right-4 md:bottom-4 md:max-w-sm"
         >
           <p className="text-[13.5px] leading-relaxed text-neu-muted">
             সাইটটি কীভাবে ব্যবহার হচ্ছে তা বুঝতে আমরা অ্যানালিটিক্স কুকি ব্যবহার করি।

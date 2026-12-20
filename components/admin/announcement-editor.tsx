@@ -77,7 +77,7 @@ function MessageList({
   dir: "bn" | "en";
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3">
+    <div className="rounded-2xl border border-white/[0.07] bg-white/2 p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <p className="text-[11.5px] font-semibold text-sand-100/70">{title}</p>
         <span className="text-[10px] text-sand-100/60">
@@ -93,7 +93,7 @@ function MessageList({
               value={value}
               onChange={(e) => onChange(values.map((v, i) => (i === index ? e.target.value : v)))}
               placeholder={dir === "bn" ? "ঘোষণার লেখা…" : "Announcement text…"}
-              className="input flex-1 !py-2 !text-[13px]"
+              className="input flex-1 py-2! text-[13px]!"
               lang={dir}
             />
             <button
@@ -112,7 +112,7 @@ function MessageList({
         <button
           type="button"
           onClick={() => onChange([...values, ""])}
-          className="btn-ghost mt-2 w-full !py-2 !text-[11.5px]"
+          className="btn-ghost mt-2 w-full py-2! text-[11.5px]!"
         >
           <Plus className="h-3.5 w-3.5" /> নতুন লাইন
         </button>
@@ -178,7 +178,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
 
   return (
     <section className="card overflow-hidden">
-      <header className="flex flex-wrap items-center gap-2 border-b border-white/[0.06] px-4 py-3 sm:px-5">
+      <header className="flex flex-wrap items-center gap-2 border-b border-white/6 px-4 py-3 sm:px-5">
         <Megaphone className="h-4 w-4 text-leaf-300" aria-hidden />
         <div className="min-w-0">
           <h2 className="text-[13.5px] font-bold">উপরের ঘোষণা (মার্কি)</h2>
@@ -194,7 +194,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
       <div className="space-y-4 px-4 py-4 sm:px-5">
         {/* live preview */}
         <div className="overflow-hidden rounded-xl border border-white/[0.07]">
-          <p className="flex items-center gap-1.5 bg-white/[0.03] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-sand-100/60">
+          <p className="flex items-center gap-1.5 bg-white/3 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-sand-100/60">
             <Eye className="h-3 w-3" /> লাইভ প্রিভিউ
           </p>
           {preview.enabled && preview.messages_bn.length ? (
@@ -207,7 +207,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/2 px-3 py-2.5">
             <span className="text-[12px] font-semibold text-sand-100/80">মার্কি দেখাবে</span>
             <input
               type="checkbox"
@@ -217,7 +217,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
             />
           </label>
 
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
+          <label className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/2 px-3 py-2.5">
             <span className="text-[12px] font-semibold text-sand-100/80">মোবাইলেও দেখাবে</span>
             <input
               type="checkbox"
@@ -238,7 +238,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
               step={1}
               value={draft.speed}
               onChange={(e) => patch("speed", Number(e.target.value) || 38)}
-              className="input !py-2 !text-[13px]"
+              className="input py-2! text-[13px]!"
             />
           </Field>
 
@@ -247,7 +247,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
               value={draft.link_url}
               onChange={(e) => patch("link_url", e.target.value)}
               placeholder="/products"
-              className="input !py-2 !text-[13px]"
+              className="input py-2! text-[13px]!"
               inputMode="url"
             />
           </Field>
@@ -257,7 +257,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
               value={draft.link_label_bn}
               onChange={(e) => patch("link_label_bn", e.target.value)}
               placeholder="নতুন পণ্য দেখুন"
-              className="input !py-2 !text-[13px]"
+              className="input py-2! text-[13px]!"
             />
           </Field>
 
@@ -266,7 +266,7 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
               value={draft.link_label_en}
               onChange={(e) => patch("link_label_en", e.target.value)}
               placeholder="See what's new"
-              className="input !py-2 !text-[13px]"
+              className="input py-2! text-[13px]!"
             />
           </Field>
         </div>
@@ -287,13 +287,13 @@ export function AnnouncementEditor({ initial }: { initial?: Record<string, unkno
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={save} disabled={busy} className="btn-primary !py-2.5">
+          <button type="button" onClick={save} disabled={busy} className="btn-primary py-2.5!">
             <Save className="h-4 w-4" /> {busy ? "সেভ হচ্ছে…" : "সেভ করুন"}
           </button>
           <button
             type="button"
             onClick={() => setDraft(defaultAnnouncementSettings)}
-            className="btn-ghost !py-2.5"
+            className="btn-ghost py-2.5!"
           >
             ডিফল্ট লেখা ফিরিয়ে আনুন
           </button>

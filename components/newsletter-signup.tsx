@@ -67,14 +67,14 @@ export function NewsletterSignup({ variant = "section" }: { variant?: "section" 
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("আপনার ইমেইল", "Your email")}
-          className="input !rounded-full !pl-11"
+          className="input rounded-full! pl-11!"
           aria-label={t("ইমেইল ঠিকানা", "Email address")}
         />
       </label>
       <button
         type="submit"
         disabled={loading}
-        className="btn-primary shrink-0 !px-4 sm:!px-5"
+        className="btn-primary shrink-0 px-4! sm:px-5!"
         aria-label={t("সাবস্ক্রাইব করুন", "Subscribe")}
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : done ? <Check className="h-4 w-4" /> : <Send className="h-4 w-4" />}

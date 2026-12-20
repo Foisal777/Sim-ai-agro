@@ -44,7 +44,7 @@ export function PaymentInstructions({ method }: { method: PaymentMethodRow }) {
     <button
       type="button"
       onClick={copy}
-      className="group mt-2 block w-full overflow-hidden rounded-xl border border-leaf-500/30 bg-leaf-600/[0.06] p-4 text-left transition hover:border-leaf-500/60 hover:bg-leaf-600/[0.10]"
+      className="group mt-2 block w-full overflow-hidden rounded-xl border border-leaf-500/30 bg-leaf-600/6 p-4 text-left transition hover:border-leaf-500/60 hover:bg-leaf-600/10"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">

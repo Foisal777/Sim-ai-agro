@@ -190,13 +190,13 @@ export function SlideManager({ initial }: { initial: HeroSlide[] }) {
         <ul className="space-y-2">
           {sorted.map((row, index) => (
             <li key={row.id} className={`card flex flex-wrap items-center gap-3 p-2.5 ${row.is_active ? "" : "opacity-55"}`}>
-              <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-white/[0.06]">
+              <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-white/6">
                 {row.image_url ? (
                   <Image src={row.image_url} alt="" fill sizes="112px" className="object-cover" />
                 ) : (
                   <span className="grid h-full place-items-center text-[9px] text-sand-100/30">ভিডিও</span>
                 )}
-                <span className="absolute left-1 top-1 rounded bg-ink-950/70 px-1 text-[9px] font-bold text-sand-100/80">
+                <span className="absolute left-1 top-1 rounded-sm bg-ink-950/70 px-1 text-[9px] font-bold text-sand-100/80">
                   {index + 1}
                 </span>
               </div>
@@ -205,7 +205,7 @@ export function SlideManager({ initial }: { initial: HeroSlide[] }) {
                 <p className="truncate text-[13px] font-semibold">{row.title_bn}</p>
                 <p className="truncate text-[11px] text-sand-100/60">{row.subtitle_bn ?? "—"}</p>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[9.5px] text-sand-100/60">
-                  <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5">
+                  <span className="rounded-full bg-white/6 px-1.5 py-0.5">
                     {row.text_position === "left" ? "বাঁয়ে" : row.text_position === "right" ? "ডানে" : "মাঝে"}
                   </span>
                   {row.image_mobile_url ? (
@@ -213,7 +213,7 @@ export function SlideManager({ initial }: { initial: HeroSlide[] }) {
                       <Smartphone className="h-2.5 w-2.5" /> মোবাইল ছবি
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-1.5 py-0.5">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/6 px-1.5 py-0.5">
                       <Monitor className="h-2.5 w-2.5" /> ডেস্কটপ ছবি
                     </span>
                   )}
@@ -252,7 +252,7 @@ export function SlideManager({ initial }: { initial: HeroSlide[] }) {
                 >
                   {row.is_active ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
                 </button>
-                <button onClick={() => open(row)} className="rounded-lg bg-white/[0.07] px-2 py-1.5 text-[11px] hover:bg-white/[0.12]">
+                <button onClick={() => open(row)} className="rounded-lg bg-white/[0.07] px-2 py-1.5 text-[11px] hover:bg-white/12">
                   সম্পাদনা
                 </button>
                 <button onClick={() => setConfirmId(row.id)} className="rounded-lg p-1.5 text-sand-100/30 hover:bg-red-500/15 hover:text-red-300" aria-label="মুছুন">
@@ -275,10 +275,10 @@ export function SlideManager({ initial }: { initial: HeroSlide[] }) {
       )}
 
       {draft ? (
-        <div className="fixed inset-0 z-[96]">
-          <button className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" onClick={() => setDraft(null)} aria-label="বন্ধ" />
+        <div className="fixed inset-0 z-96">
+          <button className="absolute inset-0 bg-ink-950/70 backdrop-blur-xs" onClick={() => setDraft(null)} aria-label="বন্ধ" />
           <form onSubmit={save} className="absolute inset-y-0 right-0 flex w-full max-w-lg flex-col border-l border-white/85 bg-neu-surface shadow-neu-lg">
-            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/6 px-4 py-3">
               <h2 className="text-[14px] font-bold">{draft.id ? "স্লাইড সম্পাদনা" : "নতুন স্লাইড"}</h2>
               <button type="button" onClick={() => setDraft(null)} className="rounded-lg p-1.5 text-sand-100/70 hover:bg-white/10">
                 <X className="h-4 w-4" />
@@ -382,7 +382,7 @@ export function SlideManager({ initial }: { initial: HeroSlide[] }) {
               </div>
             </div>
 
-            <div className="flex gap-2 border-t border-white/[0.06] px-4 py-3">
+            <div className="flex gap-2 border-t border-white/6 px-4 py-3">
               <button type="button" onClick={() => setDraft(null)} className="btn-ghost flex-1 rounded-xl text-[13px]">
                 বাতিল
               </button>

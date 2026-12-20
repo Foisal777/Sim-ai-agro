@@ -114,16 +114,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       />
 
       {/* category hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
+      <section className="relative overflow-hidden border-b border-white/6">
         <div className="absolute inset-0 -z-10">
           {category.image ? (
             <Image src={category.image} alt="" fill sizes="100vw" className="object-cover opacity-25" priority />
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-b from-scrim/70 via-scrim/85 to-scrim" />
+          <div className="absolute inset-0 bg-linear-to-b from-scrim/70 via-scrim/85 to-scrim" />
         </div>
 
         <div className="container-x py-10 sm:py-14">
-          <BackLink fallback="/categories" label="সব ক্যাটাগরিতে ফিরে যান" className="mb-4 !text-white/70 hover:!text-[#7CE3B4]" />
+          <BackLink fallback="/categories" label="সব ক্যাটাগরিতে ফিরে যান" className="mb-4 text-white/70! hover:text-[#7CE3B4]!" />
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-[12px] text-white/65">
             <Link href="/" className="hover:text-[#7CE3B4]">
               <BiText bn="হোম" en="Home" />

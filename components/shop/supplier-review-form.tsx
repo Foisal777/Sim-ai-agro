@@ -177,7 +177,7 @@ export function SupplierReviewForm({
 
   return (
     <section className="card overflow-hidden">
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/3 px-4 py-3">
         <div>
           <p className="text-[11px] uppercase tracking-wide text-sand-100/60">সেলার</p>
           <h3 className="text-[15px] font-bold text-sand-50">{sellerNameBn}</h3>
@@ -204,7 +204,7 @@ export function SupplierReviewForm({
                     className="h-14 w-14 shrink-0 rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-white/[0.05] text-neu-accent/70">
+                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-white/5 text-neu-accent/70">
                     <Leaf className="h-5 w-5" strokeWidth={1.75} aria-hidden />
                   </div>
                 )}
@@ -283,7 +283,7 @@ export function SupplierReviewForm({
                                 ? isNeg
                                   ? "bg-red-500/20 text-red-200 ring-1 ring-red-400/40"
                                   : "bg-leaf-600/25 text-leaf-100 ring-1 ring-leaf-400/40"
-                                : "bg-white/[0.05] text-sand-100/70 hover:bg-white/[0.09]"
+                                : "bg-white/5 text-sand-100/70 hover:bg-white/9"
                             }`}
                           >
                             {tag.label_bn}

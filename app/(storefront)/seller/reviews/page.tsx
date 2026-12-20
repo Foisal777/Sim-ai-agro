@@ -130,19 +130,19 @@ export default async function SellerReviewPage() {
             </p>
           </div>
           <dl className="mt-2 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-lg bg-white/[0.03] py-1.5">
+            <div className="rounded-lg bg-white/3 py-1.5">
               <dt className="text-[9.5px] text-sand-100/60">গড় রেটিং</dt>
               <dd className="text-[12.5px] font-semibold">
                 {toBn(Number(quality.avg_rating).toFixed(1))}/৫
               </dd>
             </div>
-            <div className="rounded-lg bg-white/[0.03] py-1.5">
+            <div className="rounded-lg bg-white/3 py-1.5">
               <dt className="text-[9.5px] text-sand-100/60">অভিযোগের হার</dt>
               <dd className="text-[12.5px] font-semibold">
                 {toBn(Math.round(Number(quality.complaint_rate)))}%
               </dd>
             </div>
-            <div className="rounded-lg bg-white/[0.03] py-1.5">
+            <div className="rounded-lg bg-white/3 py-1.5">
               <dt className="text-[9.5px] text-sand-100/60">সময়মতো ডেলিভারি</dt>
               <dd className="text-[12.5px] font-semibold text-leaf-200">
                 {toBn(Math.round(Number(quality.on_time_rate)))}%

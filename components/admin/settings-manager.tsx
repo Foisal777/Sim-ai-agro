@@ -313,7 +313,7 @@ export function SettingsManager({ initial }: { initial: Values }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-amber-500/20 bg-amber-500/6 px-4 py-3">
         <ShieldCheck className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
         <p className="text-[11.5px] leading-relaxed text-amber-100/80">
           এই পাতার প্রতিটি পরিবর্তন <b>সাথে সাথে</b> সাইটে কার্যকর হয় — ডিপ্লয় লাগে না।
@@ -325,7 +325,7 @@ export function SettingsManager({ initial }: { initial: Values }) {
         const count = dirtyIn(group);
         return (
           <section key={group.key} className="card overflow-hidden">
-            <header className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.06] px-4 py-3">
+            <header className="flex flex-wrap items-start justify-between gap-3 border-b border-white/6 px-4 py-3">
               <div>
                 <h2 className="text-[13.5px] font-bold">{group.title}</h2>
                 <p className="mt-0.5 text-[11.5px] leading-relaxed text-sand-100/60">{group.desc}</p>
@@ -381,7 +381,7 @@ export function SettingsManager({ initial }: { initial: Values }) {
                         className={`flex min-h-[38px] w-full items-center justify-between rounded-xl border px-3 text-[12px] transition ${
                           value
                             ? "border-leaf-500/40 bg-leaf-600/15 text-leaf-100"
-                            : "border-white/10 bg-white/[0.03] text-sand-100/70"
+                            : "border-white/10 bg-white/3 text-sand-100/70"
                         }`}
                       >
                         <span>{value ? "চালু" : "বন্ধ"}</span>
@@ -389,8 +389,8 @@ export function SettingsManager({ initial }: { initial: Values }) {
                           className={`h-3.5 w-6 rounded-full transition ${value ? "bg-leaf-400" : "bg-white/15"}`}
                         >
                           <span
-                            className={`block h-3 w-3 translate-y-[1px] rounded-full bg-white shadow-neu-xs transition ${
-                              value ? "translate-x-[11px]" : "translate-x-[1px]"
+                            className={`block h-3 w-3 translate-y-px rounded-full bg-white shadow-neu-xs transition ${
+                              value ? "translate-x-[11px]" : "translate-x-px"
                             }`}
                           />
                         </span>

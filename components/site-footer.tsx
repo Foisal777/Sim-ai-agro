@@ -85,7 +85,7 @@ export function SiteFooter({
                 )}
               </span>
               {locale === "bn" ? (
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#b9e0a5]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-forest-200">
                   Bishwas Agro
                 </span>
               ) : null}
@@ -97,7 +97,7 @@ export function SiteFooter({
                 "Since 2021 Biswas Agro has delivered safe, traceable food from Bangladeshi farmers directly to families — no middlemen, no harmful chemicals."
               )}
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#a64f30] px-3.5 py-1.5 text-[12.5px] font-semibold text-white">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-terradk px-3.5 py-1.5 text-[12.5px] font-semibold text-white">
               <Sprout className="h-3.5 w-3.5" aria-hidden />
               {t("বিশুদ্ধতার আস্থায়, খামার থেকে আপনার ঘরে", "Trust in purity — from our farms to your home")}
             </p>
@@ -162,7 +162,7 @@ export function SiteFooter({
 
             {/* ml-auto: stays on the right even when there is no payment block */}
             <div className="flex flex-col items-center gap-2 text-center lg:ml-auto lg:items-end lg:text-right">
-              <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12px] text-[#b9e0a5]" aria-label="আইনি">
+              <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12px] text-forest-200" aria-label="আইনি">
                 <LegalLink href="/policies/privacy">{t("প্রাইভেসি", "Privacy")}</LegalLink>
                 <span aria-hidden className="text-neu-line">
                   ·
@@ -173,7 +173,7 @@ export function SiteFooter({
                 </span>
                 <LegalLink href="/policies/refund">{t("রিফান্ড", "Refund")}</LegalLink>
               </nav>
-              <p className="text-[11.5px] text-[#b9e0a5]/70">
+              <p className="text-[11.5px] text-forest-200/70">
                 © {toBn(new Date().getFullYear())} {t(store.name, store.name_en)} ·{" "}
                 {t("সর্বস্বত্ব সংরক্ষিত", "All rights reserved")}
               </p>
@@ -249,7 +249,7 @@ function FooterGroup({ id, title, links }: { id: string; title: string; links: F
             {headingLabel}
             <ChevronDown
               aria-hidden
-              className={`h-4 w-4 shrink-0 text-[#b9e0a5] transition-transform duration-300 ${
+              className={`h-4 w-4 shrink-0 text-forest-200 transition-transform duration-300 ${
                 open ? "rotate-180 text-limeleaf" : ""
               }`}
             />
@@ -259,7 +259,7 @@ function FooterGroup({ id, title, links }: { id: string; title: string; links: F
 
       <div
         id={panelId}
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:!grid-rows-[1fr] md:opacity-100 ${
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:grid-rows-[1fr]! md:opacity-100 ${
           open || isDesktop ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >

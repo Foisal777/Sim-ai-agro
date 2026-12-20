@@ -202,7 +202,7 @@ export function ComboBuilder({
               <div
                 key={p.id}
                 className={`relative rounded-xl border p-2 transition ${
-                  qty > 0 ? "border-mint/50 bg-mint/8" : "border-white/8 bg-white/[0.02]"
+                  qty > 0 ? "border-mint/50 bg-mint/8" : "border-white/8 bg-white/2"
                 }`}
               >
                 <div className="relative mb-2 aspect-square overflow-hidden rounded-lg bg-ink-800">

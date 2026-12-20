@@ -367,7 +367,7 @@ export function LoginForm({
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className="h-4 w-4 rounded border-[#c9cfc2] text-[#1f7a4d] focus:ring-[#1f7a4d]"
+            className="h-4 w-4 rounded-sm border-[#c9cfc2] text-[#1f7a4d] focus:ring-[#1f7a4d]"
           />
           আমাকে মনে রাখুন
         </label>
@@ -397,7 +397,7 @@ export function LoginForm({
       ) : (
         <p className="pt-1 text-center text-[11.5px] leading-relaxed text-[#8b9587]">
           অ্যাডমিন অ্যাক্সেস দরকার? সাইটের মালিককে বলুন{" "}
-          <code className="rounded bg-[#f3efe2] px-1 py-0.5 text-[10.5px]">MAKE_ADMINS.sql</code> চালাতে।
+          <code className="rounded-sm bg-[#f3efe2] px-1 py-0.5 text-[10.5px]">MAKE_ADMINS.sql</code> চালাতে।
         </p>
       )}
     </form>

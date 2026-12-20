@@ -383,7 +383,7 @@ export function AccessEditor({
 
   const visibleRoles = selectedRole === "all" ? roles : roles.filter((r) => r.role === selectedRole);
   const inputCls =
-    "w-full rounded-xl border border-neu-line/70 bg-white/80 px-3 py-2 text-[13px] text-sand-100 placeholder:text-sand-100/40 focus:border-leaf-600 focus:outline-none";
+    "w-full rounded-xl border border-neu-line/70 bg-white/80 px-3 py-2 text-[13px] text-sand-100 placeholder:text-sand-100/40 focus:border-leaf-600 focus:outline-hidden";
 
   return (
     <div className="space-y-5">
@@ -404,7 +404,7 @@ export function AccessEditor({
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-leaf-600 px-4 py-2 text-[12.5px] font-semibold text-white shadow-sm transition hover:bg-leaf-700"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-leaf-600 px-4 py-2 text-[12.5px] font-semibold text-white shadow-xs transition hover:bg-leaf-700"
           >
             {showCreate ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             <BiText bn={showCreate ? "বন্ধ করুন" : "নতুন রোল তৈরি"} en={showCreate ? "Close" : "Create Role"} />
@@ -525,7 +525,7 @@ export function AccessEditor({
       )}
 
       {/* Safety notice */}
-      <div className="flex gap-2.5 rounded-2xl border border-leaf-600/25 bg-leaf-600/[0.08] px-3.5 py-3">
+      <div className="flex gap-2.5 rounded-2xl border border-leaf-600/25 bg-leaf-600/8 px-3.5 py-3">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-leaf-700" />
         <p className="text-[11.5px] leading-relaxed text-sand-100/75">
           <BiText
@@ -554,7 +554,7 @@ export function AccessEditor({
           onClick={() => setSelectedRole("all")}
           className={`rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition ${
             selectedRole === "all"
-              ? "bg-leaf-600 text-white shadow-sm"
+              ? "bg-leaf-600 text-white shadow-xs"
               : "border border-neu-line/70 bg-white/60 text-sand-100/75 hover:bg-white"
           }`}
         >
@@ -567,14 +567,14 @@ export function AccessEditor({
             onClick={() => setSelectedRole(r.role)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition ${
               selectedRole === r.role
-                ? "bg-leaf-600 text-white shadow-sm"
+                ? "bg-leaf-600 text-white shadow-xs"
                 : "border border-neu-line/70 bg-white/60 text-sand-100/75 hover:bg-white"
             }`}
           >
             <BiText bn={r.labelBn} en={r.labelEn || r.labelBn} />
             <span
               className={`rounded-full px-1.5 py-0.5 text-[9.5px] ${
-                selectedRole === r.role ? "bg-white/20 text-white" : "bg-black/[0.06] text-sand-100/65"
+                selectedRole === r.role ? "bg-white/20 text-white" : "bg-black/6 text-sand-100/65"
               }`}
             >
               {(drafts[r.role] ?? new Set()).size}
@@ -598,7 +598,7 @@ export function AccessEditor({
                   <span className="text-[15px] font-bold text-sand-100">
                     <BiText bn={labelBn} en={labelEn || labelBn} />
                   </span>
-                  <span className="rounded-full bg-black/[0.06] px-2 py-0.5 font-mono text-[10px] text-sand-100/70">
+                  <span className="rounded-full bg-black/6 px-2 py-0.5 font-mono text-[10px] text-sand-100/70">
                     {role}
                   </span>
                   <span
@@ -611,10 +611,10 @@ export function AccessEditor({
                       en={isSystem ? "System" : "Custom"}
                     />
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] text-sand-100/70">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2 py-0.5 text-[10px] text-sand-100/70">
                     <Users className="h-3 w-3" /> {memberCount}
                   </span>
-                  <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[10.5px] text-sand-100/70">
+                  <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10.5px] text-sand-100/70">
                     <BiText bn={`${held.size}টি অনুমতি`} en={`${held.size} permissions`} />
                   </span>
                   {hasDefaults && changedCount > 0 && (
@@ -737,8 +737,8 @@ export function AccessEditor({
                         <li key={row.permission}>
                           <label
                             className={`flex cursor-pointer items-start gap-2.5 rounded-xl px-2.5 py-2 transition ${
-                              canEdit ? "hover:bg-black/[0.03]" : "cursor-default"
-                            } ${on ? "bg-leaf-600/[0.05]" : ""}`}
+                              canEdit ? "hover:bg-black/3" : "cursor-default"
+                            } ${on ? "bg-leaf-600/5" : ""}`}
                           >
                             <span
                               className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${

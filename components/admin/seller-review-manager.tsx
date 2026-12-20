@@ -267,10 +267,10 @@ export function SellerReviewManager({
                     <td className="px-4 py-3">
                       <div className="flex max-w-[220px] flex-wrap gap-1">
                         {r.product_types.slice(0, 3).map((p) => (
-                          <span key={p} className="badge !bg-neu-sunken/70 !text-neu-muted">{p}</span>
+                          <span key={p} className="badge bg-neu-sunken/70! text-neu-muted!">{p}</span>
                         ))}
                         {r.product_types.length > 3 ? (
-                          <span className="badge !bg-neu-sunken/70 !text-neu-muted">+{toBn(r.product_types.length - 3)}</span>
+                          <span className="badge bg-neu-sunken/70! text-neu-muted!">+{toBn(r.product_types.length - 3)}</span>
                         ) : null}
                       </div>
                     </td>
@@ -284,7 +284,7 @@ export function SellerReviewManager({
                       <button
                         type="button"
                         onClick={() => open(r)}
-                        className="btn-ghost btn-sm !border-neu-accent/25 !text-neu-accent-strong"
+                        className="btn-ghost btn-sm border-neu-accent/25! text-neu-accent-strong!"
                       >
                         <Eye className="h-3.5 w-3.5" /> রিভিউ
                       </button>
@@ -300,7 +300,7 @@ export function SellerReviewManager({
       {/* ── review modal ──────────────────────────────────────────────── */}
       {selected ? (
         <div
-          className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${selected.name_bn} আবেদন রিভিউ`}
@@ -383,7 +383,7 @@ export function SellerReviewManager({
 
                 <p className="mt-2.5 flex flex-wrap gap-1">
                   {selected.product_types.map((p) => (
-                    <span key={p} className="badge !bg-neu-accent/10 !text-neu-accent-strong">{p}</span>
+                    <span key={p} className="badge bg-neu-accent/10! text-neu-accent-strong!">{p}</span>
                   ))}
                 </p>
 

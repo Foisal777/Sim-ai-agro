@@ -101,19 +101,19 @@ export function AuthFrame({
               className="auth-kenburns object-cover"
             />
             {/* three stacked washes: photo → depth → legible white type */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#03110a] via-[#03110a]/82 to-[#03110a]/38" />
+            <div className="absolute inset-0 bg-linear-to-t from-[#03110a] via-[#03110a]/82 to-[#03110a]/38" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(47,143,102,.45),transparent_60%)]" />
-            <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent auth-sweep" />
+            <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-linear-to-r from-transparent via-white/6 to-transparent auth-sweep" />
 
             <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
               <div className="flex items-center justify-between">
                 <Link href="/" className="group inline-flex items-center gap-3 text-white">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/12 ring-1 ring-white/25 backdrop-blur transition-transform duration-300 group-hover:-rotate-6">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/12 ring-1 ring-white/25 backdrop-blur-sm transition-transform duration-300 group-hover:-rotate-6">
                     <Sprout className="h-5 w-5" />
                   </span>
                   <span className="text-[17px] font-bold tracking-tight">বিশ্বাস এগ্রো</span>
                 </Link>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-semibold text-white/85 backdrop-blur">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-semibold text-white/85 backdrop-blur-sm">
                   <BadgeCheck className="h-3.5 w-3.5" /> ১০০% খাঁটি
                 </span>
               </div>
@@ -132,7 +132,7 @@ export function AuthFrame({
                   {STATS.map((s) => (
                     <div
                       key={s.label}
-                      className="rounded-2xl border border-white/12 bg-white/[0.07] px-3 py-2.5 backdrop-blur"
+                      className="rounded-2xl border border-white/12 bg-white/[0.07] px-3 py-2.5 backdrop-blur-sm"
                     >
                       <p className="text-[16px] font-bold leading-none text-white">{s.value}</p>
                       <p className="mt-1 text-[10px] leading-tight text-white/55">{s.label}</p>
@@ -174,7 +174,7 @@ export function AuthFrame({
             ) : (
               <div className="mb-6 flex items-center justify-between lg:hidden">
                 <Link href="/" className="inline-flex items-center gap-2.5 text-[#1d2a1f]">
-                  <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#1f7a4d] text-white shadow-sm">
+                  <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#1f7a4d] text-white shadow-xs">
                     <Sprout className="h-[18px] w-[18px]" />
                   </span>
                   <span className="text-[16px] font-bold tracking-tight">বিশ্বাস এগ্রো</span>
@@ -188,7 +188,7 @@ export function AuthFrame({
             <div
               className={`relative overflow-hidden rounded-[30px] border p-6 sm:p-7 ${
                 isPanel
-                  ? "border-white/12 bg-[#0f231a]/92 shadow-[0_30px_80px_-40px_rgba(0,0,0,.9)] backdrop-blur"
+                  ? "border-white/12 bg-[#0f231a]/92 shadow-[0_30px_80px_-40px_rgba(0,0,0,.9)] backdrop-blur-sm"
                   : "border-[#e6dec6] bg-white shadow-[0_1px_0_rgba(255,255,255,.9)_inset,0_28px_60px_-34px_rgba(15,40,25,.35)]"
               }`}
             >
@@ -196,7 +196,7 @@ export function AuthFrame({
               <span
                 aria-hidden
                 className={`pointer-events-none absolute inset-x-0 top-0 h-px ${
-                  isPanel ? "bg-white/20" : "bg-gradient-to-r from-transparent via-[#d8cfb4] to-transparent"
+                  isPanel ? "bg-white/20" : "bg-linear-to-r from-transparent via-[#d8cfb4] to-transparent"
                 }`}
               />
 
@@ -206,7 +206,7 @@ export function AuthFrame({
                     className={`mb-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] ${
                       isPanel
                         ? "bg-white/10 text-[#9fe0ba]"
-                        : "bg-[#1f7a4d]/[0.08] text-[#1a6b45]"
+                        : "bg-[#1f7a4d]/8 text-[#1a6b45]"
                     }`}
                   >
                     {eyebrow}

@@ -58,11 +58,11 @@ export default async function AdminCamerasPage() {
           <strong>লাইভের কোনো পথ চালু নেই।</strong> সবচেয়ে সহজ: নিচে স্ট্রিম সোর্স{" "}
           <strong>“লাইভ টিভি চ্যানেল”</strong> বেছে নিয়ে চ্যানেলের .m3u8 লিংক বসান — কোনো সার্ভার,
           ভিপিএস বা API কী লাগবে না। অথবা Imou/EZVIZ ব্যবহার করতে চাইলে: Vercel-এ{" "}
-          <code className="rounded bg-neu-sunken px-1 text-neu-accent-strong">IMOU_APP_ID</code> /{" "}
-          <code className="rounded bg-neu-sunken px-1 text-neu-accent-strong">IMOU_APP_SECRET</code> দিন, তারপর
+          <code className="rounded-sm bg-neu-sunken px-1 text-neu-accent-strong">IMOU_APP_ID</code> /{" "}
+          <code className="rounded-sm bg-neu-sunken px-1 text-neu-accent-strong">IMOU_APP_SECRET</code> দিন, তারপর
           ক্যামেরার স্ট্রিম সোর্স <strong>Imou Life</strong> বেছে নিন — কোনো ভিপিএস বা ল্যাপটপ লাগবে না।
-          EZVIZ হলে <code className="rounded bg-neu-sunken px-1 text-neu-accent-strong">EZVIZ_APP_KEY</code> /{" "}
-          <code className="rounded bg-neu-sunken px-1 text-neu-accent-strong">EZVIZ_APP_SECRET</code>।
+          EZVIZ হলে <code className="rounded-sm bg-neu-sunken px-1 text-neu-accent-strong">EZVIZ_APP_KEY</code> /{" "}
+          <code className="rounded-sm bg-neu-sunken px-1 text-neu-accent-strong">EZVIZ_APP_SECRET</code>।
         </div>
       )}
 
@@ -72,7 +72,7 @@ export default async function AdminCamerasPage() {
         (!ezvizReady && rows.some((r) => r.cloud_provider === "ezviz"))) && (
         <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3.5 text-[11.5px] leading-relaxed text-[#1b5878]">
           <strong>কিছু ক্যামেরার ক্লাউড কী সেট করা নেই।</strong> Imou/EZVIZ ক্যামেরা চালু করতে Vercel-এ
-          সংশ্লিষ্ট <code className="rounded bg-neu-sunken px-1">*_APP_ID / *_APP_SECRET</code> যোগ করুন, নইলে
+          সংশ্লিষ্ট <code className="rounded-sm bg-neu-sunken px-1">*_APP_ID / *_APP_SECRET</code> যোগ করুন, নইলে
           দর্শক "ক্যামেরা চালু করা যাচ্ছে না" দেখবেন।
         </div>
       )}

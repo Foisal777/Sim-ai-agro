@@ -43,7 +43,7 @@ export default async function WishlistPage() {
             থাকবে এবং যেকোনো ডিভাইস থেকে দেখা যাবে।
           </p>
         </div>
-        <span className="shrink-0 rounded-full bg-white/[0.05] px-2.5 py-1 text-[11px] font-semibold text-sand-100/60">
+        <span className="shrink-0 rounded-full bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-sand-100/60">
           {saved.length}টি
         </span>
       </div>

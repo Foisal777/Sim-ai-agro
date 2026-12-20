@@ -52,7 +52,7 @@ export default async function LiveHubPage() {
       <section className="relative overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 -z-10">
           <Image src={REMOTE_IMAGES.farm} alt="" fill priority sizes="100vw" className="object-cover opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-scrim/50 via-scrim/85 to-scrim" />
+          <div className="absolute inset-0 bg-linear-to-b from-scrim/50 via-scrim/85 to-scrim" />
         </div>
 
         <div className="container-x py-14 sm:py-20">
@@ -104,7 +104,7 @@ export default async function LiveHubPage() {
               { label: "জেলা", value: new Set(farms.map((f) => f.district)).size, suffix: "" },
               { label: "ফ্রি ট্রায়াল", value: 10, suffix: " মিনিট" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-white/8 bg-white/[0.03] p-4">
+              <div key={stat.label} className="rounded-xl border border-white/8 bg-white/3 p-4">
                 <dt className="text-[11px] uppercase tracking-wide text-white/55">{stat.label}</dt>
                 <dd className="mt-1 text-xl font-bold text-[#7CE3B4]">
                   {toBn(stat.value)}
@@ -120,7 +120,7 @@ export default async function LiveHubPage() {
       <section className="container-x py-12">
         <Link
           href="/live/dairy"
-          className="group relative block overflow-hidden rounded-2xl border border-neu-accent/20 bg-gradient-to-br from-neu-accent-soft via-neu-raised to-neu-surface p-6 transition hover:border-mint/40 sm:p-8"
+          className="group relative block overflow-hidden rounded-2xl border border-neu-accent/20 bg-linear-to-br from-neu-accent-soft via-neu-raised to-neu-surface p-6 transition hover:border-mint/40 sm:p-8"
         >
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">
@@ -173,7 +173,7 @@ export default async function LiveHubPage() {
               href={`/live/farms/${farm.slug}`}
               className="group card overflow-hidden transition hover:-translate-y-0.5 hover:border-leaf-600/40"
             >
-              <div className="relative aspect-[16/9] overflow-hidden">
+              <div className="relative aspect-video overflow-hidden">
                 <Image
                   src={farm.cover || REMOTE_IMAGES.farm}
                   alt={farm.name_bn}
@@ -181,8 +181,8 @@ export default async function LiveHubPage() {
                   sizes="(max-width:768px) 100vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/35 to-transparent" />
-                <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">
+                <div className="absolute inset-0 bg-linear-to-t from-scrim via-scrim/35 to-transparent" />
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
                   <span className={`h-1.5 w-1.5 rounded-full ${isAnythingLive(farm) ? "bg-red-500" : "bg-white/35"}`} />
                   {(() => {
                     const cams = farm.online_cameras ?? 0;
@@ -193,7 +193,7 @@ export default async function LiveHubPage() {
                     return parts.length ? parts.join(" · ") : "অফলাইন";
                   })()}
                 </span>
-                <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-medium text-white/85 backdrop-blur">
+                <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-medium text-white/85 backdrop-blur-sm">
                   <FarmTypeIcon type={farm.type} className="h-4 w-4 shrink-0" />
                   {farmTypeLabelBn[farm.type]}
                 </span>
@@ -235,7 +235,7 @@ export default async function LiveHubPage() {
             <Link
               key={type}
               href={`/live/farms?type=${type}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[12px] text-sand-100/70 transition hover:border-mint/40 hover:text-mint"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/3 px-3.5 py-1.5 text-[12px] text-sand-100/70 transition hover:border-mint/40 hover:text-mint"
             >
               <FarmTypeIcon type={type} className="h-4 w-4 shrink-0" />
               <span>{farmTypeLabelBn[type as keyof typeof farmTypeLabelBn]}</span>
@@ -259,7 +259,7 @@ export default async function LiveHubPage() {
               <div
                 key={plan.id}
                 className={`relative rounded-xl border p-5 ${
-                  plan.is_popular ? "border-mint/45 bg-leaf-900/25" : "border-white/8 bg-white/[0.02]"
+                  plan.is_popular ? "border-mint/45 bg-leaf-900/25" : "border-white/8 bg-white/2"
                 }`}
               >
                 {plan.is_popular && (
@@ -300,7 +300,7 @@ export default async function LiveHubPage() {
             { Icon: Eye, title: "সম্পাদনা নেই", body: "কোনো রেকর্ড করা ভিডিও নয় — প্রতিটি ফ্রেম সরাসরি খামার থেকে আসে।" },
             { Icon: Smartphone, title: "মোবাইলে হালকা", body: "ডেটা বাঁচাতে HLS অ্যাডাপ্টিভ স্ট্রিমিং ও লো-ল্যাটেন্সি মোড।" },
           ].map(({ Icon, title, body }) => (
-            <div key={title} className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
+            <div key={title} className="rounded-xl border border-white/8 bg-white/2 p-4">
               <Icon className="h-5 w-5 text-neu-accent" strokeWidth={1.75} aria-hidden />
               <h3 className="mt-2 text-[13px] font-bold text-neu-ink">{title}</h3>
               <p className="mt-1 text-[12px] leading-relaxed text-sand-100/70">{body}</p>

@@ -116,7 +116,7 @@ export default function CartPage() {
               issues.forEach((i) => cart.remove(i.id));
               setIssues([]);
             }}
-            className="btn-ghost btn-sm mt-3 !border-amber-300/30 !text-amber-100"
+            className="btn-ghost btn-sm mt-3 border-amber-300/30! text-amber-100!"
           >
             {t("সরিয়ে ফেলুন", "Remove them")}
           </button>

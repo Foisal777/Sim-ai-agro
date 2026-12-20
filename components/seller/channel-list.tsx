@@ -64,7 +64,7 @@ export function ChannelList({ channels, farmSlug }: { channels: SellerChannel[];
 
       <ul className="space-y-2">
         {channels.map((c) => (
-          <li key={c.id} className="flex items-center gap-2.5 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2">
+          <li key={c.id} className="flex items-center gap-2.5 rounded-lg border border-white/8 bg-white/2 px-3 py-2">
             {c.status === "online" ? (
               <Wifi className="h-3.5 w-3.5 shrink-0 text-mint" />
             ) : (

@@ -121,7 +121,7 @@ function Cell({ row, col }: { row: Record<string, unknown>; col: Column }) {
 
     case "badge":
       return (
-        <span className={`badge !text-[9px] ${raw ? GREEN : MUTED}`}>
+        <span className={`badge text-[9px]! ${raw ? GREEN : MUTED}`}>
           {raw ? (col.trueLabel ?? "সক্রিয়") : (col.falseLabel ?? "নিষ্ক্রিয়")}
         </span>
       );
@@ -139,7 +139,7 @@ function Cell({ row, col }: { row: Record<string, unknown>; col: Column }) {
 
     case "scope":
       return (
-        <span className={`badge !text-[9px] ${raw === "inside_dhaka" ? GREEN : "bg-white/[0.07] text-sand-100/60"}`}>
+        <span className={`badge text-[9px]! ${raw === "inside_dhaka" ? GREEN : "bg-white/[0.07] text-sand-100/60"}`}>
           {raw === "inside_dhaka" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে"}
         </span>
       );
@@ -387,7 +387,7 @@ export function SimpleManager({
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[12px]">
-            <thead className="bg-white/[0.02] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="bg-white/2 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 {columns.map((c) => (
                   <th key={c.key} className="whitespace-nowrap px-3 py-2.5 font-medium">{c.label}</th>
@@ -395,9 +395,9 @@ export function SimpleManager({
                 <th className="px-3 py-2.5 text-right font-medium">অ্যাকশন</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/4">
               {rows.map((row) => (
-                <tr key={String(row.id)} className="hover:bg-white/[0.02]">
+                <tr key={String(row.id)} className="hover:bg-white/2">
                   {columns.map((c) => (
                     <td key={c.key} className={`px-3 py-2.5 ${c.nowrap ? "whitespace-nowrap" : ""}`}>
                       <Cell row={row} col={c} />
@@ -429,7 +429,7 @@ export function SimpleManager({
       </div>
 
       {form ? (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6">
           <form onSubmit={save} className="card my-4 w-full max-w-xl p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[15px] font-bold">{form.id ? "সম্পাদনা" : "নতুন যোগ করুন"}</h2>
@@ -538,7 +538,7 @@ export function SimpleManager({
                           type="checkbox"
                           checked={Boolean(value)}
                           onChange={(e) => set(e.target.checked)}
-                          className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500"
+                          className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500"
                         />
                         <span className="text-[12px] text-sand-100/60">{f.hint ?? "সক্রিয়"}</span>
                       </span>

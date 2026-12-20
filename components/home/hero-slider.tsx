@@ -272,17 +272,17 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
 
         {/* overlay — opacity is per-slide, from the admin panel */}
         <div
-          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-ink-950 via-ink-950/70 to-transparent"
+          className="pointer-events-none absolute inset-0 z-2 bg-linear-to-r from-ink-950 via-ink-950/70 to-transparent"
           style={{ opacity: (slide.overlay_opacity ?? 45) / 100 }}
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-ink-950/85 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 z-2 bg-linear-to-t from-ink-950/85 via-transparent to-transparent"
           aria-hidden
         />
 
         {/* ---- copy ---- */}
-        <div className="absolute inset-0 z-[3] flex">
+        <div className="absolute inset-0 z-3 flex">
           <div className={`container-x flex flex-col justify-center pb-10 pt-4 sm:py-6 ${position} ${tone}`}>
             {/* Skip fade-up animation on the initial slide so the <h1> and CTAs
                 paint at opacity: 1 immediately (no LCP/FCP/Speed Index delay). */}
@@ -302,7 +302,7 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
 
               <div className={`mt-3 flex flex-wrap gap-2 sm:mt-4 ${slide.text_position === "center" ? "justify-center" : slide.text_position === "right" ? "justify-end" : ""}`}>
                 {slide.cta_label_bn && slide.cta_href ? (
-                  <Link href={slide.cta_href} className="btn-primary min-h-[44px] px-5 text-[13.5px] !shadow-none">
+                  <Link href={slide.cta_href} className="btn-primary min-h-[44px] px-5 text-[13.5px] shadow-none!">
                     {slide.cta_label_bn}
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
@@ -310,7 +310,7 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
                 {slide.secondary_label_bn && slide.secondary_href ? (
                   <Link
                     href={slide.secondary_href}
-                    className="btn min-h-[44px] border border-white/60 bg-black/45 px-5 text-[13.5px] text-white !shadow-none hover:bg-black/65"
+                    className="btn min-h-[44px] border border-white/60 bg-black/45 px-5 text-[13.5px] text-white shadow-none! hover:bg-black/65"
                   >
                     {slide.secondary_label_bn}
                   </Link>
@@ -330,7 +330,7 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
               type="button"
               onClick={prev}
               aria-label="আগের স্লাইড"
-              className="absolute left-3 top-1/2 z-[4] hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/45 text-white transition hover:bg-black/65 sm:grid"
+              className="absolute left-3 top-1/2 z-4 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/45 text-white transition hover:bg-black/65 sm:grid"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden />
             </button>
@@ -338,7 +338,7 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
               type="button"
               onClick={next}
               aria-label="পরের স্লাইড"
-              className="absolute right-3 top-1/2 z-[4] hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/45 text-white transition hover:bg-black/65 sm:grid"
+              className="absolute right-3 top-1/2 z-4 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/45 text-white transition hover:bg-black/65 sm:grid"
             >
               <ChevronRight className="h-5 w-5" aria-hidden />
             </button>
@@ -347,7 +347,7 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
 
         {/* ---- controls ---- */}
         {count > 1 ? (
-          <div className="absolute bottom-2 left-0 right-0 z-[4]">
+          <div className="absolute bottom-2 left-0 right-0 z-4">
             <div className="container-x flex items-center justify-between gap-3">
               {showDots ? (
                 <div className="flex items-center" role="group" aria-label="স্লাইড বাছাই">
@@ -358,7 +358,7 @@ export function HeroSlider({ slides, autoplayMs = 6000, showArrows = true, showD
                       aria-current={i === index ? "true" : undefined}
                       aria-label={`${i + 1} নম্বর স্লাইড`}
                       onClick={() => go(i)}
-                      className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span
                         className={`block h-1.5 rounded-full transition-all ${

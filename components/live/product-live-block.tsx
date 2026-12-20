@@ -101,7 +101,7 @@ export function ProductLiveBlock({
         )}
         action={
           farmSlug ? (
-            <Link href={`/live/farms/${farmSlug}`} className="btn-ghost !px-3 !py-1.5 !text-[12px]">
+            <Link href={`/live/farms/${farmSlug}`} className="btn-ghost px-3! py-1.5! text-[12px]!">
               {t("খামার প্রোফাইল দেখুন", "View farm profile")}
             </Link>
           ) : null
@@ -126,11 +126,11 @@ export function ProductLiveBlock({
           <>
             <Link
               href={`/login?next=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname : "/products")}`}
-              className="btn-primary !px-4 !py-1.5 !text-[12px]"
+              className="btn-primary px-4! py-1.5! text-[12px]!"
             >
               {t("লগইন করুন", "Sign in")}
             </Link>
-            <Link href="/live/plans" className="btn-ghost !px-4 !py-1.5 !text-[12px]">
+            <Link href="/live/plans" className="btn-ghost px-4! py-1.5! text-[12px]!">
               {t("প্রিমিয়াম প্ল্যান", "Premium plans")}
             </Link>
           </>
@@ -201,11 +201,11 @@ export function ProductLiveBlock({
                 unoptimized
               />
             ) : (
-              <div className="aspect-video w-full bg-gradient-to-br from-leaf-900/60 via-scrim to-scrim" />
+              <div className="aspect-video w-full bg-linear-to-br from-leaf-900/60 via-scrim to-scrim" />
             )}
 
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-6 text-center">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-black/55 text-white ring-1 ring-white/20 backdrop-blur">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-black/55 text-white ring-1 ring-white/20 backdrop-blur-sm">
                 <Lock className="h-5 w-5" />
               </span>
               <p className="text-[13.5px] font-bold text-white">
@@ -304,7 +304,7 @@ export function ProductLiveBlock({
                 online.length ? (
                   <button
                     onClick={() => setActiveId(online[0].id)}
-                    className="btn-ghost !px-3 !py-1.5 !text-[12px]"
+                    className="btn-ghost px-3! py-1.5! text-[12px]!"
                   >
                     {t("চালু ক্যামেরা দেখুন", "Watch an online camera")}
                   </button>
@@ -395,7 +395,7 @@ function StateCard({
       className={
         embedded
           ? "relative overflow-hidden rounded-2xl bg-black ring-1 ring-white/10"
-          : "relative overflow-hidden rounded-2xl bg-gradient-to-br from-ink-850 to-ink-900 ring-1 ring-white/[0.07]"
+          : "relative overflow-hidden rounded-2xl bg-linear-to-br from-ink-850 to-ink-900 ring-1 ring-white/[0.07]"
       }
     >
       {poster ? (
@@ -404,11 +404,11 @@ function StateCard({
           alt=""
           width={800}
           height={450}
-          className="aspect-video w-full object-cover opacity-40 blur-sm"
+          className="aspect-video w-full object-cover opacity-40 blur-xs"
           unoptimized
         />
       ) : (
-        <div className="aspect-video w-full bg-gradient-to-br from-leaf-900/40 via-scrim to-scrim" />
+        <div className="aspect-video w-full bg-linear-to-br from-leaf-900/40 via-scrim to-scrim" />
       )}
 
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
@@ -416,7 +416,7 @@ function StateCard({
           className={`grid h-11 w-11 place-items-center rounded-full ${
             tone === "locked"
               ? "bg-black/55 text-white ring-1 ring-white/20"
-              : "bg-white/[0.06] text-white/70 ring-1 ring-white/10"
+              : "bg-white/6 text-white/70 ring-1 ring-white/10"
           }`}
         >
           {icon}

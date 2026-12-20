@@ -64,7 +64,7 @@ export function SystemCheck() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/2 px-4 py-3">
         <button
           type="button"
           onClick={run}
@@ -80,7 +80,7 @@ export function SystemCheck() {
             type="checkbox"
             checked={onlyFailures}
             onChange={(e) => setOnlyFailures(e.target.checked)}
-            className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500"
+            className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500"
           />
           শুধু ব্যর্থগুলো দেখান
         </label>
@@ -94,7 +94,7 @@ export function SystemCheck() {
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-semibold ${
                 report.failed
                   ? "border-red-500/30 bg-red-500/10 text-red-200"
-                  : "border-white/10 bg-white/[0.04] text-sand-100/70"
+                  : "border-white/10 bg-white/4 text-sand-100/70"
               }`}
             >
               <XCircle className="h-3.5 w-3.5" /> {report.failed} ব্যর্থ
@@ -119,13 +119,13 @@ export function SystemCheck() {
         const failures = rows.filter((r) => r.status === "fail").length;
         return (
           <section key={group} className="overflow-hidden rounded-2xl border border-white/80 bg-neu-surface/70 shadow-neu-sm">
-            <header className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-2.5">
+            <header className="flex items-center justify-between gap-3 border-b border-white/6 px-4 py-2.5">
               <h2 className="text-[13px] font-bold text-sand-100">{GROUP_LABEL[group]}</h2>
               <span className={`text-[11px] font-semibold ${failures ? "text-red-300" : "text-leaf-300"}`}>
                 {failures ? `${failures} টি ব্যর্থ` : "সব ঠিক"}
               </span>
             </header>
-            <ul className="divide-y divide-white/[0.05]">
+            <ul className="divide-y divide-white/5">
               {rows.map((row) => (
                 <li key={row.id} className="flex items-start gap-3 px-4 py-2.5">
                   {row.status === "pass" ? (
@@ -138,7 +138,7 @@ export function SystemCheck() {
                   <div className="min-w-0 flex-1">
                     <p className="text-[12.5px] font-medium text-sand-100/90">{row.label}</p>
                     <p
-                      className={`mt-0.5 break-words text-[11px] leading-relaxed ${
+                      className={`mt-0.5 wrap-break-word text-[11px] leading-relaxed ${
                         row.status === "fail" ? "text-red-200/80" : "text-sand-100/60"
                       }`}
                     >
@@ -156,7 +156,7 @@ export function SystemCheck() {
       {!report && busy ? (
         <div className="space-y-2">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-12 animate-pulse rounded-2xl bg-white/[0.04]" />
+            <div key={i} className="h-12 animate-pulse rounded-2xl bg-white/4" />
           ))}
         </div>
       ) : null}

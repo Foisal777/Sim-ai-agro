@@ -92,7 +92,7 @@ export default async function PaymentPage({
 
         {isCod ? (
           <div className="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5">
-            <div className="bg-gradient-to-br from-forest-700 to-forest-900 px-6 py-8 text-center text-white">
+            <div className="bg-linear-to-br from-forest-700 to-forest-900 px-6 py-8 text-center text-white">
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white/20">
                 <CheckCircle2 className="h-8 w-8 text-white" />
               </span>

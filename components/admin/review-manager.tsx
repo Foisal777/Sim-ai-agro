@@ -132,7 +132,7 @@ export function ReviewManager({
               className={`badge h-9 px-3 text-[11.5px] transition ${
                 filter === option.key
                   ? "bg-leaf-600/20 text-leaf-100 ring-1 ring-leaf-400/30"
-                  : "bg-white/[0.05] text-sand-100/70 hover:bg-white/[0.09]"
+                  : "bg-white/5 text-sand-100/70 hover:bg-white/9"
               }`}
             >
               {option.label}
@@ -203,7 +203,7 @@ export function ReviewManager({
               {row.tags?.length ? (
                 <div className="mt-2 flex flex-wrap gap-1">
                   {row.tags.map((tag) => (
-                    <span key={tag} className="rounded-md bg-white/[0.05] px-1.5 py-0.5 text-[10px] text-sand-100/70">
+                    <span key={tag} className="rounded-md bg-white/5 px-1.5 py-0.5 text-[10px] text-sand-100/70">
                       {tagLabels[tag] ?? tag}
                     </span>
                   ))}
@@ -211,7 +211,7 @@ export function ReviewManager({
               ) : null}
 
               {row.seller_reply ? (
-                <p className="mt-2 rounded-lg bg-white/[0.04] px-2.5 py-1.5 text-[11px] text-sand-100/70">
+                <p className="mt-2 rounded-lg bg-white/4 px-2.5 py-1.5 text-[11px] text-sand-100/70">
                   <span className="font-semibold text-leaf-200/80">সেলারের উত্তর:</span>{" "}
                   {row.seller_reply}
                 </p>
@@ -253,7 +253,7 @@ export function ReviewManager({
                   type="button"
                   onClick={() => void remove(row)}
                   disabled={busy === row.id}
-                  className="btn-ghost btn-sm min-h-[40px] !text-red-300 hover:!bg-red-500/10"
+                  className="btn-ghost btn-sm min-h-[40px] text-red-300! hover:bg-red-500/10!"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> মুছুন
                 </button>

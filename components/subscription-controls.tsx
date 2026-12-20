@@ -39,7 +39,7 @@ export function SubscriptionControls({ subNo, status }: { subNo: string; status:
   }
 
   return (
-    <div className="mt-3 flex flex-wrap gap-2 border-t border-white/[0.06] pt-3">
+    <div className="mt-3 flex flex-wrap gap-2 border-t border-white/6 pt-3">
       {status === "active" ? (
         <button onClick={() => act("pause")} disabled={loading !== null} className="btn-ghost btn-sm">
           {loading === "pause" ? <Spinner /> : <Pause className="h-3.5 w-3.5" />}
@@ -54,7 +54,7 @@ export function SubscriptionControls({ subNo, status }: { subNo: string; status:
 
       {confirming ? (
         <div className="flex items-center gap-2">
-          <button onClick={() => act("cancel")} disabled={loading !== null} className="btn-ghost btn-sm !border-red-500/40 !text-red-300">
+          <button onClick={() => act("cancel")} disabled={loading !== null} className="btn-ghost btn-sm border-red-500/40! text-red-300!">
             {loading === "cancel" ? <Spinner /> : null}
             {t("নিশ্চিত বাতিল", "Confirm cancel")}
           </button>
@@ -63,7 +63,7 @@ export function SubscriptionControls({ subNo, status }: { subNo: string; status:
           </button>
         </div>
       ) : (
-        <button onClick={() => setConfirming(true)} className="btn-ghost btn-sm !text-red-300/80">
+        <button onClick={() => setConfirming(true)} className="btn-ghost btn-sm text-red-300/80!">
           <XCircle className="h-3.5 w-3.5" />
           {t("বাতিল করুন", "Cancel")}
         </button>

@@ -84,7 +84,7 @@ async function CategoryGrid() {
           >
             {/* Keep the photo completely unobstructed — no text sits on top of
                 bright vegetable/fruit imagery where contrast breaks down. */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-neu-sunken">
+            <div className="relative aspect-16/10 w-full overflow-hidden bg-neu-sunken">
               {c.image ? (
                 <Image
                   src={c.image}
@@ -100,7 +100,7 @@ async function CategoryGrid() {
               )}
               <span
                 aria-hidden
-                className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/95 text-leaf-700 shadow-sm ring-1 ring-black/5"
+                className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/95 text-leaf-700 shadow-xs ring-1 ring-black/5"
               >
                 <CategoryIcon icon={c.icon} slug={c.slug} className="h-5 w-5" />
               </span>
@@ -126,7 +126,7 @@ async function CategoryGrid() {
               </div>
               <span
                 aria-hidden
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-leaf-700 text-white shadow-sm transition group-hover:bg-leaf-600"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-leaf-700 text-white shadow-xs transition group-hover:bg-leaf-600"
               >
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -144,7 +144,7 @@ function CategoryGridFallback() {
     <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3" aria-hidden>
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="overflow-hidden rounded-3xl">
-          <div className="skeleton aspect-[16/10] w-full" />
+          <div className="skeleton aspect-16/10 w-full" />
           <div className="h-24 w-full bg-neu-surface/60" />
         </div>
       ))}

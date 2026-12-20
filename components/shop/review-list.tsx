@@ -119,7 +119,7 @@ function ReviewCard({ review }: { review: ReviewWithProfile }) {
       {review.tags?.length ? (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {review.tags.map((tag) => (
-            <span key={tag} className="badge bg-white/[0.05] text-[10px] text-sand-100/70">
+            <span key={tag} className="badge bg-white/5 text-[10px] text-sand-100/70">
               {TAG_BN[tag] ?? tag}
             </span>
           ))}
@@ -152,7 +152,7 @@ function ReviewCard({ review }: { review: ReviewWithProfile }) {
       ) : null}
 
       {review.seller_reply ? (
-        <div className="mt-2.5 rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+        <div className="mt-2.5 rounded-lg border border-white/10 bg-white/3 p-2.5">
           <p className="text-[10.5px] font-semibold uppercase tracking-wide text-leaf-200/80">
             {review.sellers?.name_bn ?? "সেলার"}-এর উত্তর
           </p>
@@ -217,7 +217,7 @@ export async function ReviewList({
             className={`badge h-8 px-2.5 text-[11px] transition ${
               sort === option.key
                 ? "bg-leaf-600/20 text-leaf-100 ring-1 ring-leaf-400/30"
-                : "bg-white/[0.05] text-sand-100/70 hover:bg-white/[0.09]"
+                : "bg-white/5 text-sand-100/70 hover:bg-white/9"
             }`}
           >
             {option.bn}

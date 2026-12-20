@@ -235,7 +235,7 @@ export function LiveChatPanel({
       </div>
 
       {/* full-height scrollable transcript */}
-      <div ref={scroller} className="min-h-[14rem] flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 py-3">
+      <div ref={scroller} className="min-h-56 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 py-3">
         {!chat?.messages.length ? (
           <p className="rounded-xl bg-neu-sunken/50 px-3 py-2.5 text-[12px] leading-relaxed text-neu-muted">
             {t(
@@ -319,7 +319,7 @@ export function LiveChatPanel({
             maxLength={2000}
             id="ba-chat-input"
             placeholder={t("আপনার প্রশ্ন লিখুন…", "Type your question…")}
-            className="max-h-24 min-h-9 flex-1 resize-none rounded-xl border border-neu-line/70 bg-neu-bg px-3 py-2 text-[12.5px] text-neu-ink outline-none focus:border-neu-accent/60"
+            className="max-h-24 min-h-9 flex-1 resize-none rounded-xl border border-neu-line/70 bg-neu-bg px-3 py-2 text-[12.5px] text-neu-ink outline-hidden focus:border-neu-accent/60"
           />
           <button
             type="button"

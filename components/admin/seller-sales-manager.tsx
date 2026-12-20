@@ -295,7 +295,7 @@ function SellerDetail({ row, onClose }: { row: SellerSalesRow | null; onClose: (
   }
 
   return (
-    <div className="fixed inset-0 z-[95] flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-95 flex items-center justify-center bg-ink-950/80 p-3 backdrop-blur-xs" role="dialog" aria-modal="true">
       <div className="card max-h-[90vh] w-full max-w-2xl overflow-y-auto p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -419,7 +419,7 @@ function ResetConfirm({
 }) {
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/70 p-4"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-ink-950/70 p-4"
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="reset-title"

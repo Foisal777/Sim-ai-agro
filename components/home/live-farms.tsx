@@ -25,7 +25,7 @@ export async function LiveFarmsStrip() {
   const onlineTv = farms.reduce((n, f) => n + (f.tv_online ?? 0), 0);
 
   return (
-    <section className="cv-auto border-y border-white/[0.06] bg-gradient-to-b from-ink-850/60 to-ink-900">
+    <section className="cv-auto border-y border-white/6 bg-linear-to-b from-ink-850/60 to-ink-900">
       <div className="container-x py-12 sm:py-16">
         <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -57,7 +57,7 @@ export async function LiveFarmsStrip() {
             <Link
               key={farm.id}
               href={`/live/farms/${farm.slug}`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-white/10 transition hover:ring-mint/40"
+              className="group relative aspect-4/3 overflow-hidden rounded-xl ring-1 ring-white/10 transition hover:ring-mint/40"
             >
               <Image
                 src={farm.cover || REMOTE_IMAGES.farm}
@@ -66,7 +66,7 @@ export async function LiveFarmsStrip() {
                 sizes="(max-width:640px) 50vw, 25vw"
                 className="object-cover opacity-65 transition duration-500 group-hover:scale-105 group-hover:opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-scrim via-scrim/30 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-scrim via-scrim/30 to-transparent" />
 
               <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-red-700 px-1.5 py-0.5 text-[9.5px] font-bold tracking-wide text-white">
                 <span className="relative flex h-1 w-1" aria-hidden>
@@ -83,7 +83,7 @@ export async function LiveFarmsStrip() {
                       <Image src={farm.logo} alt="" fill sizes="28px" className="object-contain p-px" />
                     </span>
                   ) : null}
-                  <p className="text-[11.5px] font-bold leading-tight text-white drop-shadow">{farm.name_bn}</p>
+                  <p className="text-[11.5px] font-bold leading-tight text-white drop-shadow-sm">{farm.name_bn}</p>
                 </div>
                 <p className={`${farm.logo ? "ml-9" : "mt-0.5"} flex items-center gap-1 text-[10px] text-white/90`}>
                   <Video className="h-2.5 w-2.5" aria-hidden />

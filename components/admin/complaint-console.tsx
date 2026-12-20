@@ -140,7 +140,7 @@ export function ComplaintConsole({ initial }: { initial: AdminComplaintRow[] }) 
             className={`badge h-9 px-3 text-[11.5px] transition ${
               status === key
                 ? "bg-leaf-600/20 text-leaf-100 ring-1 ring-leaf-400/30"
-                : "bg-white/[0.05] text-sand-100/70 hover:bg-white/[0.09]"
+                : "bg-white/5 text-sand-100/70 hover:bg-white/9"
             }`}
           >
             {key === "all" ? "সব" : STATUS[key].bn}
@@ -249,7 +249,7 @@ export function ComplaintConsole({ initial }: { initial: AdminComplaintRow[] }) 
                           className={`badge h-9 px-2.5 text-[11px] ${
                             resolution === r
                               ? "bg-leaf-600/20 text-leaf-100 ring-1 ring-leaf-400/30"
-                              : "bg-white/[0.05] text-sand-100/70"
+                              : "bg-white/5 text-sand-100/70"
                           }`}
                         >
                           {RESOLUTION[r]}

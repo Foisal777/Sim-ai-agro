@@ -73,7 +73,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
           <button
             type="button"
             onClick={prev}
-            className="btn-ghost !h-9 !w-9 !rounded-full !p-0"
+            className="btn-ghost h-9! w-9! rounded-full! p-0!"
             aria-label={t("আগের মতামত", "Previous review")}
           >
             <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -86,7 +86,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
                 onClick={() => setIndex(i)}
                 aria-label={t(`${i + 1} নম্বর মতামত`, `Review ${i + 1}`)}
                 aria-current={i === index ? "true" : undefined}
-                className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neu-accent"
+                className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neu-accent"
               >
                 <span
                   className={`block h-1.5 rounded-full transition-all ${
@@ -99,7 +99,7 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
           <button
             type="button"
             onClick={next}
-            className="btn-ghost !h-9 !w-9 !rounded-full !p-0"
+            className="btn-ghost h-9! w-9! rounded-full! p-0!"
             aria-label={t("পরের মতামত", "Next review")}
           >
             <ChevronRight className="h-4 w-4" aria-hidden />

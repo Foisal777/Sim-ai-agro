@@ -30,7 +30,7 @@ export function StaticProductCard({ product }: { product: CardProduct }) {
 
   return (
     <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-t-3xl bg-neu-sunken">
+      <div className="relative aspect-4/3 overflow-hidden rounded-t-3xl bg-neu-sunken">
         <Link href={`/products/${product.slug}`} className="relative block h-full w-full">
           {product.image ? (
             <Image
@@ -119,7 +119,7 @@ export function StaticProductCard({ product }: { product: CardProduct }) {
               data-qa={payload}
               disabled={soldOut}
               aria-disabled={soldOut}
-              className="btn-primary btn-sm flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl !px-3 !py-2 text-[12px] font-semibold whitespace-nowrap aria-disabled:opacity-75 sm:text-[12.5px]"
+              className="btn-primary btn-sm flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl px-3! py-2! text-[12px] font-semibold whitespace-nowrap aria-disabled:opacity-75 sm:text-[12.5px]"
             >
               <svg className="pointer-events-none h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <use href="#ba-bag" />

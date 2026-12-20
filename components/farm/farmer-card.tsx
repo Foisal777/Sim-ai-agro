@@ -17,7 +17,7 @@ export function FarmerCard({ f }: { f: Farmer }) {
   return (
     <article className="card overflow-hidden">
       <div className="grid sm:grid-cols-[160px_1fr]">
-        <div className="relative aspect-[4/3] bg-leaf-600/10 sm:aspect-auto sm:self-stretch">
+        <div className="relative aspect-4/3 bg-leaf-600/10 sm:aspect-auto sm:self-stretch">
           {f.image ? (
             <Image src={f.image} alt={f.name_bn} fill sizes="200px" className="object-cover" />
           ) : (
@@ -25,7 +25,7 @@ export function FarmerCard({ f }: { f: Farmer }) {
             <Sprout className="h-6 w-6" strokeWidth={1.75} aria-hidden />
           </div>
           )}
-          {f.image ? <div className="absolute inset-0 bg-gradient-to-r from-transparent to-scrim/60 sm:to-scrim" /> : null}
+          {f.image ? <div className="absolute inset-0 bg-linear-to-r from-transparent to-scrim/60 sm:to-scrim" /> : null}
           {f.logo ? (
             <span className="absolute bottom-2 left-2 h-10 w-10 overflow-hidden rounded-xl bg-white shadow-md ring-2 ring-white/80">
               <Image src={f.logo} alt={`${f.name_bn} লোগো`} fill sizes="40px" className="object-contain p-0.5" />
@@ -40,7 +40,7 @@ export function FarmerCard({ f }: { f: Farmer }) {
                 <MapPin className="h-3 w-3" /> {f.location_bn}
               </p>
             </div>
-            <span className="badge bg-white/[0.06] text-sand-100/60">
+            <span className="badge bg-white/6 text-sand-100/60">
               {f.years > 0 ? `${f.years}+ বছর` : "নতুন খামার"}
             </span>
           </div>

@@ -100,7 +100,7 @@ export function StarRating({
             onClick={() => onChange?.(i)}
             onMouseEnter={() => setHover(i)}
             onMouseLeave={() => setHover(0)}
-            className="rounded p-0.5 transition hover:scale-110"
+            className="rounded-sm p-0.5 transition hover:scale-110"
           >
             <Star
               width={size}
@@ -167,7 +167,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 export function ProductCardSkeleton() {
   return (
     <div className="card overflow-hidden p-3">
-      <Skeleton className="aspect-[4/3] w-full rounded-2xl" />
+      <Skeleton className="aspect-4/3 w-full rounded-2xl" />
       <Skeleton className="mt-3 h-4 w-3/4" />
       <Skeleton className="mt-2 h-3 w-1/2" />
       <div className="mt-4 flex items-center justify-between">
@@ -190,7 +190,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 
 export function Shimmer({ children, loading }: { children: ReactNode; loading: boolean }) {
   if (!loading) return <>{children}</>;
-  return <span className="inline-block h-4 w-16 animate-pulse rounded bg-neu-sunken" aria-hidden />;
+  return <span className="inline-block h-4 w-16 animate-pulse rounded-sm bg-neu-sunken" aria-hidden />;
 }
 
 export function Spinner({ className = "h-4 w-4" }: { className?: string }) {
@@ -292,7 +292,7 @@ export function Toast({ message }: { message: string }) {
 export function Accordion({ items }: { items: { q: string; a: ReactNode }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="card divide-y divide-neu-line/50 overflow-hidden !rounded-xl p-2">
+    <div className="card divide-y divide-neu-line/50 overflow-hidden rounded-xl! p-2">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (

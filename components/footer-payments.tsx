@@ -64,7 +64,7 @@ const KIND_ICON = {
  *  the same method can never be two different sizes in two places. */
 const TILE =
   "relative grid h-9 w-16 shrink-0 place-items-center overflow-hidden rounded-[10px] " +
-  "bg-white px-2 py-1.5 shadow-neu-xs ring-1 ring-black/[0.06]";
+  "bg-white px-2 py-1.5 shadow-neu-xs ring-1 ring-black/6";
 
 function MethodTile({
   method,
@@ -73,7 +73,7 @@ function MethodTile({
 }: {
   method: FooterPaymentMethod;
   name: string;
-  /** `!w-full` when the dialog hands the tile its column width. */
+  /** `w-full!` when the dialog hands the tile its column width. */
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
@@ -98,7 +98,7 @@ function MethodTile({
           image finally paints. */}
       <span className="flex min-w-0 items-center justify-center gap-1 text-[9px] font-bold uppercase leading-[1.05] tracking-tight text-[#1d2a23]">
         <Icon className="h-3 w-3 shrink-0 text-[#1f7a4d]" aria-hidden />
-        <span className="line-clamp-2 break-words">{name}</span>
+        <span className="line-clamp-2 wrap-break-word">{name}</span>
       </span>
 
       {showLogo ? (
@@ -225,7 +225,7 @@ export function FooterPayments({ methods }: { methods: FooterPaymentMethod[] }) 
 
   return (
     <div className="flex w-full flex-col gap-2.5 lg:w-auto lg:flex-row lg:items-center lg:gap-3">
-      <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#b9e0a5]">
+      <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-forest-200">
         <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-limeleaf" aria-hidden />
         {t("নিরাপদ পেমেন্ট", "Secure payment")}
       </p>
@@ -240,7 +240,7 @@ export function FooterPayments({ methods }: { methods: FooterPaymentMethod[] }) 
               <MethodTile
                 method={m}
                 name={label(m)}
-                className="!w-full sm:!w-16"
+                className="w-full! sm:w-16!"
               />
             </li>
           ))}
@@ -268,7 +268,7 @@ export function FooterPayments({ methods }: { methods: FooterPaymentMethod[] }) 
                 outside-click handler already closes it. */}
             {phone ? (
               <div
-                className="fixed inset-0 z-[70] bg-neu-ink/45 backdrop-blur-[2px] animate-fade-in motion-reduce:animate-none"
+                className="fixed inset-0 z-70 bg-neu-ink/45 backdrop-blur-[2px] animate-fade-in motion-reduce:animate-none"
                 aria-hidden
                 onClick={close}
               />
@@ -284,7 +284,7 @@ export function FooterPayments({ methods }: { methods: FooterPaymentMethod[] }) 
               aria-modal={phone ? true : undefined}
               aria-label={t("সব পেমেন্ট মাধ্যম", "All payment methods")}
               /* Phone: bottom sheet. Desktop: popover anchored above the row. */
-              className="fixed inset-x-0 bottom-0 z-[71] max-h-[70vh] origin-bottom overflow-y-auto rounded-t-[22px] border-t border-white/80 bg-neu-surface p-4 shadow-neu-lg animate-fade-up motion-reduce:animate-none sm:absolute sm:inset-x-auto sm:bottom-[calc(100%+10px)] sm:right-0 sm:max-h-[min(50vh,320px)] sm:w-[min(380px,calc(100vw-32px))] sm:origin-bottom-right sm:rounded-[18px] sm:border sm:p-3.5 sm:animate-pop"
+              className="fixed inset-x-0 bottom-0 z-71 max-h-[70vh] origin-bottom overflow-y-auto rounded-t-[22px] border-t border-white/80 bg-neu-surface p-4 shadow-neu-lg animate-fade-up motion-reduce:animate-none sm:absolute sm:inset-x-auto sm:bottom-[calc(100%+10px)] sm:right-0 sm:max-h-[min(50vh,320px)] sm:w-[min(380px,calc(100vw-32px))] sm:origin-bottom-right sm:rounded-[18px] sm:border sm:p-3.5 sm:animate-pop"
               style={{ paddingBottom: "max(1.15rem, env(safe-area-inset-bottom))" }}
             >
               <div className="mb-3 flex items-center justify-between gap-3">
@@ -305,7 +305,7 @@ export function FooterPayments({ methods }: { methods: FooterPaymentMethod[] }) 
               <ul className="grid grid-cols-3 gap-x-2.5 gap-y-3">
                 {methods.map((m) => (
                   <li key={m.code} className="grid min-w-0 content-start justify-items-center gap-1.5">
-                    <MethodTile method={m} name={label(m)} className="!w-full" />
+                    <MethodTile method={m} name={label(m)} className="w-full!" />
                     {/* The caption is for methods whose tile shows a LOGO —
                         a logo-less tile already spells the name out, and
                         printing it twice in one cell reads like a glitch. */}

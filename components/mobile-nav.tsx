@@ -200,7 +200,7 @@ export function MobileNav({
 
   return (
     <div
-      className="fixed inset-0 z-[90] lg:hidden"
+      className="fixed inset-0 z-90 lg:hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mob-nav-title"
@@ -224,7 +224,7 @@ export function MobileNav({
         <div aria-hidden className="pointer-events-none absolute -left-16 -top-20 h-44 w-44 rounded-full bg-neu-accent/10 blur-[60px]" />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-white/70 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-px bg-linear-to-b from-transparent via-white/70 to-transparent"
         />
 
         {/* ── header ─────────────────────────────────────────────── */}
@@ -476,7 +476,7 @@ export function MobileNav({
                       {active ? (
                         <span
                           aria-hidden
-                          className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-gradient-to-b from-leaf-300 to-leaf-600"
+                          className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-linear-to-b from-leaf-300 to-leaf-600"
                         />
                       ) : null}
                       <span

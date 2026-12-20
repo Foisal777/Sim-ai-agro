@@ -227,7 +227,7 @@ export function PremiumManager({ initial }: { initial: AdminPremiumSub[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="সাব নং, নাম, মোবাইল বা TrxID"
-            className="input !pl-9"
+            className="input pl-9!"
             aria-label="খুঁজুন"
           />
         </label>
@@ -361,7 +361,7 @@ export function PremiumManager({ initial }: { initial: AdminPremiumSub[] }) {
                         setReference(trx);
                         setApproving(s);
                       }}
-                      className="btn-primary btn-sm flex-1 whitespace-nowrap !px-2.5 text-[12px]"
+                      className="btn-primary btn-sm flex-1 whitespace-nowrap px-2.5! text-[12px]"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" /> যাচাই করে চালু করুন
                     </button>
@@ -372,7 +372,7 @@ export function PremiumManager({ initial }: { initial: AdminPremiumSub[] }) {
                         setReason("");
                         setRejecting(s);
                       }}
-                      className="btn-ghost btn-sm flex-1 whitespace-nowrap !border-red-500/35 !px-2.5 text-[12px] !text-red-300 hover:!bg-red-500/10"
+                      className="btn-ghost btn-sm flex-1 whitespace-nowrap border-red-500/35! px-2.5! text-[12px] text-red-300! hover:bg-red-500/10!"
                     >
                       <XCircle className="h-3.5 w-3.5" /> বাতিল করুন
                     </button>
@@ -393,7 +393,7 @@ export function PremiumManager({ initial }: { initial: AdminPremiumSub[] }) {
 
       {/* ── approve dialog ─────────────────────────────────────────── */}
       {approving ? (
-        <div className="fixed inset-0 z-[70] grid place-items-end bg-black/45 p-0 backdrop-blur-sm sm:place-items-center sm:p-4">
+        <div className="fixed inset-0 z-70 grid place-items-end bg-black/45 p-0 backdrop-blur-xs sm:place-items-center sm:p-4">
           <form
             className="w-full max-w-md rounded-t-xl border border-white/80 bg-neu-surface p-4 shadow-neu animate-pop sm:rounded-xl"
             onSubmit={(e) => {
@@ -470,7 +470,7 @@ export function PremiumManager({ initial }: { initial: AdminPremiumSub[] }) {
 
       {/* ── reject dialog ──────────────────────────────────────────── */}
       {rejecting ? (
-        <div className="fixed inset-0 z-[70] grid place-items-end bg-black/45 p-0 backdrop-blur-sm sm:place-items-center sm:p-4">
+        <div className="fixed inset-0 z-70 grid place-items-end bg-black/45 p-0 backdrop-blur-xs sm:place-items-center sm:p-4">
           <form
             className="w-full max-w-md rounded-t-xl border border-white/80 bg-neu-surface p-4 shadow-neu animate-pop sm:rounded-xl"
             onSubmit={(e) => {

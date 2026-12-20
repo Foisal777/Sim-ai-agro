@@ -103,7 +103,7 @@ export async function SocialLinksList({ placement = "contact" }: { placement?: S
               href={safeHref(link.url)}
               target={link.url.startsWith("http") ? "_blank" : undefined}
               rel={link.url.startsWith("http") ? "noopener noreferrer me" : undefined}
-              className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2.5 text-[12.5px] transition hover:border-leaf-500/40 hover:bg-white/[0.06]"
+              className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/3 px-3 py-2.5 text-[12.5px] transition hover:border-leaf-500/40 hover:bg-white/6"
             >
               <Icon className="h-4 w-4 shrink-0 text-leaf-300" />
               <span className="min-w-0 flex-1 truncate">{link.label_bn ?? link.platform}</span>

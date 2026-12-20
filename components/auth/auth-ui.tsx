@@ -32,7 +32,7 @@ export function Alert({ tone = "error", children }: { tone?: AlertTone; children
       className={`flex items-start gap-2.5 rounded-2xl border px-3.5 py-3 text-[12.5px] leading-relaxed ${box}`}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-      <div className="min-w-0 break-words">{children}</div>
+      <div className="min-w-0 wrap-break-word">{children}</div>
     </div>
   );
 }
@@ -51,7 +51,7 @@ type TextFieldProps = FieldShell & Omit<InputHTMLAttributes<HTMLInputElement>, "
 
 const INPUT =
   "peer h-12 w-full rounded-2xl border bg-[#fcfbf6] px-3.5 text-[14.5px] text-[#17251b] " +
-  "placeholder:text-[#a3ad9d] outline-none transition-[border-color,box-shadow,background-color] duration-200 " +
+  "placeholder:text-[#a3ad9d] outline-hidden transition-[border-color,box-shadow,background-color] duration-200 " +
   "disabled:cursor-not-allowed disabled:bg-[#f4f1e7] disabled:text-[#8b9587]";
 
 export function TextField({ label, hint, error, icon, trailing, id, ...rest }: TextFieldProps) {
@@ -81,7 +81,7 @@ export function TextField({ label, hint, error, icon, trailing, id, ...rest }: T
           aria-describedby={describedBy || undefined}
           className={`${INPUT} ${icon ? "pl-11" : ""} ${trailing ? "pr-12" : ""} ${
             error
-              ? "border-[#e3a390] bg-[#fdf7f5] focus:border-[#c4633f] focus:ring-4 focus:ring-[#c4633f]/12"
+              ? "border-[#e3a390] bg-[#fdf7f5] focus:border-terra focus:ring-4 focus:ring-terra/12"
               : "border-[#e2dbc6] hover:border-[#d3cbb0] focus:border-[#1f7a4d] focus:bg-white focus:ring-4 focus:ring-[#1f7a4d]/12"
           }`}
           {...rest}
@@ -146,12 +146,12 @@ export function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="group relative mt-1 inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-b from-[#228755] to-[#1a6b45] px-4 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(26,107,69,.75),inset_0_1px_0_rgba(255,255,255,.18)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-px hover:shadow-[0_16px_30px_-14px_rgba(26,107,69,.8),inset_0_1px_0_rgba(255,255,255,.22)] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7a4d] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+      className="group relative mt-1 inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-b from-[#228755] to-[#1a6b45] px-4 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(26,107,69,.75),inset_0_1px_0_rgba(255,255,255,.18)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-px hover:shadow-[0_16px_30px_-14px_rgba(26,107,69,.8),inset_0_1px_0_rgba(255,255,255,.22)] active:translate-y-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7a4d] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
     >
       {/* sheen that sweeps on hover — one transform, no layout work */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/18 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/18 to-transparent transition-transform duration-700 group-hover:translate-x-full"
       />
       {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
       <span className="relative">{pending ? pendingLabel : children}</span>
@@ -162,9 +162,9 @@ export function SubmitButton({
 export function FormDivider({ children }: { children: ReactNode }) {
   return (
     <div className="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-[#9aa791]">
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#e2dbc6]" />
+      <span className="h-px flex-1 bg-linear-to-r from-transparent to-[#e2dbc6]" />
       {children}
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#e2dbc6]" />
+      <span className="h-px flex-1 bg-linear-to-l from-transparent to-[#e2dbc6]" />
     </div>
   );
 }

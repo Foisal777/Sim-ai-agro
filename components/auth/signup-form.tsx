@@ -327,7 +327,7 @@ export function SignUpForm() {
             type="checkbox"
             checked={accepted}
             onChange={(e) => setAccepted(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-[#c9cfc2] text-[#1f7a4d] focus:ring-[#1f7a4d]"
+            className="mt-0.5 h-4 w-4 rounded-sm border-[#c9cfc2] text-[#1f7a4d] focus:ring-[#1f7a4d]"
           />
           <span>
             আমি{" "}

@@ -117,7 +117,7 @@ export function WalletPanel({
     <div className="space-y-4">
       {/* ---------------------------------------------------------- balance */}
       <div className="card overflow-hidden">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[0.06] px-4 py-4">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/6 px-4 py-4">
           <div>
             <p className="text-[11.5px] text-sand-100/60">ব্যালেন্স</p>
             <p className="mt-1 text-[28px] font-bold leading-none">{money(balance, true)}</p>
@@ -173,7 +173,7 @@ export function WalletPanel({
             ) : null}
 
             <div className="grid gap-2 sm:grid-cols-2">
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/3 px-3 py-2.5">
                 <div className="min-w-0">
                   <p className="text-[10px] uppercase tracking-wide text-sand-100/60">আপনার কোড</p>
                   <p className="truncate font-mono text-[15px] font-bold tracking-[0.18em] text-leaf-300">
@@ -189,7 +189,7 @@ export function WalletPanel({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/3 px-3 py-2.5">
                 <div className="min-w-0">
                   <p className="text-[10px] uppercase tracking-wide text-sand-100/60">শেয়ার লিংক</p>
                   <p className="truncate text-[11.5px] text-sand-100/60">{link || "—"}</p>
@@ -221,7 +221,7 @@ export function WalletPanel({
             </div>
 
             {!referred ? (
-              <form onSubmit={claim} className="flex flex-wrap gap-2 border-t border-white/[0.06] pt-3">
+              <form onSubmit={claim} className="flex flex-wrap gap-2 border-t border-white/6 pt-3">
                 <input
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
@@ -234,7 +234,7 @@ export function WalletPanel({
                 </button>
               </form>
             ) : (
-              <p className="border-t border-white/[0.06] pt-3 text-[11px] text-sand-100/60">
+              <p className="border-t border-white/6 pt-3 text-[11px] text-sand-100/60">
                 ✓ আপনি ইতিমধ্যে পরিচিত কারো রেফারেল কোড ব্যবহার করেছেন।
               </p>
             )}
@@ -244,7 +244,7 @@ export function WalletPanel({
 
       {/* ---------------------------------------------------------- ledger */}
       <div className="card overflow-hidden">
-        <div className="border-b border-white/[0.06] px-4 py-3">
+        <div className="border-b border-white/6 px-4 py-3">
           <h2 className="text-[13.5px] font-bold">লেনদেন</h2>
           <p className="mt-0.5 text-[11px] text-sand-100/60">প্রতিটি জমা ও খরচের হিসাব</p>
         </div>
@@ -254,7 +254,7 @@ export function WalletPanel({
             এখনো কোনো লেনদেন নেই — আত্মীয় বা বন্ধুকে রেফার করলে এখানে জমা দেখবেন।
           </p>
         ) : (
-          <ul className="divide-y divide-white/[0.06]">
+          <ul className="divide-y divide-white/6">
             {ledger.map((row) => (
               <li key={row.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">

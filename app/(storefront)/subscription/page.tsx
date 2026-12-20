@@ -58,7 +58,7 @@ export default async function SubscriptionPage() {
   return (
     <div>
       {/* hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
+      <section className="relative overflow-hidden border-b border-white/6">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-leaf-radial" />
         <div className="container-x py-12 sm:py-16">
           <div className="mx-auto max-w-3xl text-center">
@@ -68,7 +68,7 @@ export default async function SubscriptionPage() {
             <h1 className="text-[28px] font-bold leading-tight sm:text-[42px]">
               পুরো মাসের তাজা খাবার,
               <br />
-              <span className="bg-gradient-to-r from-leaf-200 to-leaf-500 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-leaf-200 to-leaf-500 bg-clip-text text-transparent">
                 একবার সিদ্ধান্তেই
               </span>
             </h1>

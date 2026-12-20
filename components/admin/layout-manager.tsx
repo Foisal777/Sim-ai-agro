@@ -154,12 +154,12 @@ export function LayoutManager({ initial }: { initial: HomepageSection[] }) {
               className={`flex items-center gap-2 rounded-xl px-2 py-2 transition ${
                 dragIndex === index ? "opacity-40" : ""
               } ${overIndex === index && dragIndex !== index ? "ring-1 ring-leaf-500/60" : ""} ${
-                row.is_visible ? "bg-white/[0.03]" : "bg-white/[0.015]"
+                row.is_visible ? "bg-white/3" : "bg-white/1.5"
               }`}
             >
               <GripVertical className="h-4 w-4 shrink-0 cursor-grab text-sand-100/25 active:cursor-grabbing" />
 
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-[10px] font-bold text-sand-100/70">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white/6 text-[10px] font-bold text-sand-100/70">
                 {index + 1}
               </span>
 
@@ -194,7 +194,7 @@ export function LayoutManager({ initial }: { initial: HomepageSection[] }) {
                 <button
                   onClick={() => move(index, -1)}
                   disabled={index === 0}
-                  className="rounded p-0.5 text-sand-100/60 hover:text-sand-100 disabled:opacity-20"
+                  className="rounded-sm p-0.5 text-sand-100/60 hover:text-sand-100 disabled:opacity-20"
                   aria-label="উপরে"
                 >
                   <ChevronUp className="h-3 w-3" />
@@ -202,7 +202,7 @@ export function LayoutManager({ initial }: { initial: HomepageSection[] }) {
                 <button
                   onClick={() => move(index, 1)}
                   disabled={index === rows.length - 1}
-                  className="rounded p-0.5 text-sand-100/60 hover:text-sand-100 disabled:opacity-20"
+                  className="rounded-sm p-0.5 text-sand-100/60 hover:text-sand-100 disabled:opacity-20"
                   aria-label="নিচে"
                 >
                   <ChevronDown className="h-3 w-3" />
@@ -213,7 +213,7 @@ export function LayoutManager({ initial }: { initial: HomepageSection[] }) {
         </ul>
       </div>
 
-      <p className="flex items-start gap-1.5 rounded-xl bg-white/[0.03] px-3 py-2 text-[10.5px] text-sand-100/60">
+      <p className="flex items-start gap-1.5 rounded-xl bg-white/3 px-3 py-2 text-[10.5px] text-sand-100/60">
         <LayoutTemplate className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         হেডার সবসময় সবার উপরে এবং ফুটার সবার নিচে থাকে — সেগুলো এই তালিকায় নেই। স্লাইডার সেকশনটি হেডারের ঠিক
         নিচে রাখতে প্রথমে রাখুন।
@@ -273,10 +273,10 @@ function ConfigDrawer({
   const fields = FIELDS[row.key] ?? [];
 
   return (
-    <div className="fixed inset-0 z-[96]">
-      <button className="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" onClick={onClose} aria-label="বন্ধ" />
+    <div className="fixed inset-0 z-96">
+      <button className="absolute inset-0 bg-ink-950/70 backdrop-blur-xs" onClick={onClose} aria-label="বন্ধ" />
       <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-white/85 bg-neu-surface shadow-neu-lg">
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-white/6 px-4 py-3">
           <h2 className="text-[13.5px] font-bold">{row.label_bn} — সেটিংস</h2>
           <button onClick={onClose} className="rounded-lg px-2 py-1 text-sand-100/60 hover:bg-white/10">
             বন্ধ
@@ -311,7 +311,7 @@ function ConfigDrawer({
           {/* The two numbers above are meaningless on their own ("১৮" what?),
               so the drawer says what they do to the wheel in plain words. */}
           {row.key === "product_ring" ? (
-            <p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[10.5px] leading-relaxed text-sand-100/60">
+            <p className="rounded-xl border border-white/6 bg-white/2 px-3 py-2 text-[10.5px] leading-relaxed text-sand-100/60">
               “এক পাক” কমালে চাকা দ্রুত ঘুরবে। গ্রাহক মাউস রাখলে বা ধরলে চাকা থেমে যায়,
               ছাড়লে আবার ঘোরে। “নিজে ঘোরে = ০” দিলে চাকা স্থির থাকবে, শুধু টেনে বা তীর
               চেপে ঘোরাতে হবে।
@@ -319,7 +319,7 @@ function ConfigDrawer({
           ) : null}
         </div>
 
-        <div className="flex gap-2 border-t border-white/[0.06] px-4 py-3">
+        <div className="flex gap-2 border-t border-white/6 px-4 py-3">
           <button onClick={onClose} className="btn-ghost flex-1 rounded-xl text-[12.5px]">
             বাতিল
           </button>

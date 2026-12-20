@@ -209,7 +209,7 @@ export function ProductManager({
       {canImportDemo ? <DemoCatalogueBanner rows={demoRows} what="পণ্য" /> : null}
 
       {dbReady && stored === 0 && !demoRows ? (
-        <p className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11.5px] text-sand-100/70">
+        <p className="rounded-xl border border-white/10 bg-white/3 px-3 py-2 text-[11.5px] text-sand-100/70">
           ডেটাবেসে কোনো পণ্য নেই — <strong>নতুন পণ্য</strong> দিয়ে শুরু করুন, অথবা
           Supabase SQL Editor-এ <span className="font-mono">supabase/sql/11_seed_sample_data.sql</span> চালান।
         </p>
@@ -221,14 +221,14 @@ export function ProductManager({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="পণ্য খুঁজুন…"
-          className="input !rounded-full !py-2.5 !pl-10 text-[12.5px]"
+          className="input rounded-full! py-2.5! pl-10! text-[12.5px]"
         />
       </label>
 
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[12px]">
-            <thead className="bg-white/[0.02] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="bg-white/2 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-3 py-2.5 font-medium">পণ্য</th>
                 <th className="px-2 py-2.5 font-medium">দাম</th>
@@ -237,9 +237,9 @@ export function ProductManager({
                 <th className="px-3 py-2.5 text-right font-medium">অ্যাকশন</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/4">
               {filtered.map((p) => (
-                <tr key={p.id} className="hover:bg-white/[0.02]">
+                <tr key={p.id} className="hover:bg-white/2">
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-ink-800">
@@ -262,12 +262,12 @@ export function ProductManager({
                   </td>
                   <td className="px-2 py-2">
                     <div className="flex flex-wrap gap-1">
-                      <span className={`badge !text-[9px] ${p.is_active ? "bg-leaf-600/20 text-leaf-700" : "bg-white/[0.07] text-sand-100/70"}`}>
+                      <span className={`badge text-[9px]! ${p.is_active ? "bg-leaf-600/20 text-leaf-700" : "bg-white/[0.07] text-sand-100/70"}`}>
                         {p.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}
                       </span>
-                      {p.is_featured ? <span className="badge !text-[9px] bg-amber-500/15 text-amber-300">ফিচার্ড</span> : null}
+                      {p.is_featured ? <span className="badge text-[9px]! bg-amber-500/15 text-amber-300">ফিচার্ড</span> : null}
                       {isDemoRow(p.id) ? (
-                        <span className="badge !text-[9px] bg-sky-500/15 text-sky-300" title="ডেমো ক্যাটালগ — ডেটাবেসে নেই">
+                        <span className="badge text-[9px]! bg-sky-500/15 text-sky-300" title="ডেমো ক্যাটালগ — ডেটাবেসে নেই">
                           ডেমো
                         </span>
                       ) : null}
@@ -309,7 +309,7 @@ export function ProductManager({
 
       {/* editor modal */}
       {editing ? (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6">
           <form onSubmit={save} className="card my-4 w-full max-w-2xl p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[15px] font-bold">{editing.id ? "পণ্য সম্পাদনা" : "নতুন পণ্য"}</h2>
@@ -430,11 +430,11 @@ export function ProductManager({
               </label>
 
               <label className="flex items-center gap-2">
-                <input type="checkbox" checked={editing.is_featured} onChange={(e) => setEditing({ ...editing, is_featured: e.target.checked })} className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500" />
+                <input type="checkbox" checked={editing.is_featured} onChange={(e) => setEditing({ ...editing, is_featured: e.target.checked })} className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500" />
                 <span className="text-[12.5px] text-sand-100/70">হোমপেজে ফিচার করুন</span>
               </label>
               <label className="flex items-center gap-2">
-                <input type="checkbox" checked={editing.is_active} onChange={(e) => setEditing({ ...editing, is_active: e.target.checked })} className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500" />
+                <input type="checkbox" checked={editing.is_active} onChange={(e) => setEditing({ ...editing, is_active: e.target.checked })} className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500" />
                 <span className="text-[12.5px] text-sand-100/70">সক্রিয় (সাইটে দেখাবে)</span>
               </label>
             </div>

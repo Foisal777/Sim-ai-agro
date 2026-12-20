@@ -53,7 +53,7 @@ export function FarmCameras({
 
   if (!cameras.length) {
     return (
-      <div className="grid place-items-center rounded-2xl border border-dashed border-white/10 bg-white/[0.02] p-10 text-center">
+      <div className="grid place-items-center rounded-2xl border border-dashed border-white/10 bg-white/2 p-10 text-center">
         <Video className="h-7 w-7 text-sand-100/25" />
         <p className="mt-3 text-sm text-sand-100/60">এই খামারে এখনো লাইভ ক্যামেরা নেই</p>
         <p className="mt-1 text-[11.5px] text-sand-100/60">শীঘ্রই যোগ করা হবে — নোটিফিকেশন চালু রাখুন</p>
@@ -122,7 +122,7 @@ export function FarmCameras({
               className={`flex w-44 shrink-0 items-start gap-2 rounded-xl border p-2.5 text-left transition lg:w-auto ${
                 isActive
                   ? "border-mint/50 bg-mint/10"
-                  : "border-white/8 bg-white/[0.02] hover:border-mint/25"
+                  : "border-white/8 bg-white/2 hover:border-mint/25"
               }`}
             >
               <span className="mt-0.5">

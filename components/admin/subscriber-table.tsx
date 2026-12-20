@@ -190,7 +190,7 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] text-left text-[12px]">
-            <thead className="bg-white/[0.02] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="bg-white/2 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-3 py-2.5 font-medium">সাব নং</th>
                 <th className="px-2 py-2.5 font-medium">কাস্টমার</th>
@@ -202,9 +202,9 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
                 <th className="px-3 py-2.5 text-right font-medium">কাজ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/4">
               {filtered.map((r) => (
-                <tr key={r.id} className="hover:bg-white/[0.02]">
+                <tr key={r.id} className="hover:bg-white/2">
                   <td className="px-3 py-2.5 font-mono text-[10.5px] text-leaf-200">{r.sub_no}</td>
                   <td className="px-2 py-2.5">
                     <p className="truncate">{r.customer_name}</p>
@@ -221,7 +221,7 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
                       value={r.status}
                       onChange={(e) => setStatus(r.id, e.target.value as "active" | "paused" | "cancelled")}
                       disabled={busy === r.id}
-                      className={`input !w-auto !rounded-lg !border-0 !px-2 !py-1 !text-[10px] ${statusTone[r.status]}`}
+                      className={`input w-auto! rounded-lg! border-0! px-2! py-1! text-[10px]! ${statusTone[r.status]}`}
                       aria-label={`${r.customer_name} — স্টেটাস`}
                     >
                       {Object.entries(statusLabel).map(([k, v]) => (
@@ -233,7 +233,7 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
                   <td className="whitespace-nowrap px-3 py-2.5 text-right">
                     <button
                       onClick={() => setDraft(draftOf(r))}
-                      className="rounded p-1.5 hover:bg-white/10"
+                      className="rounded-sm p-1.5 hover:bg-white/10"
                       aria-label={`${r.customer_name} — সম্পাদনা`}
                       title="সম্পাদনা"
                     >
@@ -241,7 +241,7 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
                     </button>
                     <button
                       onClick={() => setConfirmId(r.id)}
-                      className="rounded p-1.5 text-red-300 hover:bg-red-500/10"
+                      className="rounded-sm p-1.5 text-red-300 hover:bg-red-500/10"
                       aria-label={`${r.customer_name} — মুছুন`}
                       title="মুছুন"
                     >
@@ -258,7 +258,7 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
 
       {/* ── edit ─────────────────────────────────────────────────────── */}
       {draft ? (
-        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/55 p-3" role="dialog" aria-modal="true" aria-label="সাবস্ক্রিপশন সম্পাদনা">
+        <div className="fixed inset-0 z-80 grid place-items-center bg-black/55 p-3" role="dialog" aria-modal="true" aria-label="সাবস্ক্রিপশন সম্পাদনা">
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-ink-850 p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-[15px] font-bold">সাবস্ক্রিপশন সম্পাদনা</h2>
@@ -339,7 +339,7 @@ export function SubscriberTable({ initial, dbReady }: { initial: Subscription[];
 
       {/* ── delete confirmation ──────────────────────────────────────── */}
       {confirmId ? (
-        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/55 p-3" role="dialog" aria-modal="true" aria-label="সাবস্ক্রিপশন মুছুন">
+        <div className="fixed inset-0 z-80 grid place-items-center bg-black/55 p-3" role="dialog" aria-modal="true" aria-label="সাবস্ক্রিপশন মুছুন">
           <div className="w-full max-w-sm rounded-2xl border border-red-500/25 bg-ink-850 p-5">
             <h2 className="text-[15px] font-bold text-red-200">স্থায়ীভাবে মুছে ফেলবেন?</h2>
             <p className="mt-2 text-[12px] leading-relaxed text-sand-100/60">

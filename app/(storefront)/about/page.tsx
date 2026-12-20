@@ -43,10 +43,10 @@ const timeline = [
 export default function AboutPage() {
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
+      <section className="relative overflow-hidden border-b border-white/6">
         <div className="absolute inset-0 -z-10">
           <Image src={REMOTE_IMAGES.vegetables} alt="" fill priority sizes="100vw" className="object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-scrim/70 to-scrim" />
+          <div className="absolute inset-0 bg-linear-to-b from-scrim/70 to-scrim" />
         </div>
         <div className="container-x py-14 sm:py-20">
           <span className="eyebrow mb-4">আমাদের গল্প</span>
@@ -80,7 +80,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/[0.08]">
+          <div className="relative aspect-4/5 overflow-hidden rounded-4xl border border-white/8">
             <Image
               src={REMOTE_IMAGES.farm}
               alt="বিশ্বাস এগ্রোর খামার"
@@ -88,8 +88,8 @@ export default function AboutPage() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-transparent to-transparent" />
-            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink-950/70 p-4 backdrop-blur">
+            <div className="absolute inset-0 bg-linear-to-t from-ink-950/90 via-transparent to-transparent" />
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink-950/70 p-4 backdrop-blur-sm">
               <p className="text-[12px] leading-relaxed text-white/85">
                 “আমরা বিশ্বাস করি — ভালো খাবার কোনো বিলাসিতা নয়, এটি প্রতিটি পরিবারের অধিকার।”
               </p>
@@ -102,7 +102,7 @@ export default function AboutPage() {
       <section className="section container-x">
         <SectionHeader eyebrow="যাত্রা" title="আমাদের পথচলা" align="center" />
         <ol className="relative mx-auto max-w-2xl">
-          <span className="absolute left-3 top-2 h-[calc(100%-1rem)] w-px bg-gradient-to-b from-leaf-500/60 to-transparent" aria-hidden />
+          <span className="absolute left-3 top-2 h-[calc(100%-1rem)] w-px bg-linear-to-b from-leaf-500/60 to-transparent" aria-hidden />
           {timeline.map((t) => (
             <li key={t.year} className="relative flex gap-4 pb-5 last:pb-0">
               <span className="relative z-10 mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-leaf-600 text-[9px] font-bold text-white">

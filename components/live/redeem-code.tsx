@@ -48,7 +48,7 @@ export function RedeemCode({ signedIn }: { signedIn: boolean }) {
   };
 
   return (
-    <form onSubmit={submit} className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
+    <form onSubmit={submit} className="rounded-xl border border-white/8 bg-white/2 p-4">
       <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-neu-ink">
         <Ticket className="h-3.5 w-3.5 text-mint" /> অ্যাক্সেস কোড আছে?
       </p>

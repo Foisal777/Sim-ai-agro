@@ -159,7 +159,7 @@ export function ProductBrowser({
           type="checkbox"
           checked={inStock}
           onChange={(e) => { setInStock(e.target.checked); setPage(1); }}
-          className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500"
+          className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500"
         />
         <span className="text-[12.5px] text-sand-100/70">{t("শুধু স্টকে থাকা", "In stock only")}</span>
       </label>
@@ -179,7 +179,7 @@ export function ProductBrowser({
             value={query}
             onChange={(e) => { setQuery(e.target.value); setPage(1); }}
             placeholder={t("পণ্য খুঁজুন…", "Search products…")}
-            className="input !rounded-full !py-2.5"
+            className="input rounded-full! py-2.5!"
             aria-label={t("পণ্য খুঁজুন", "Search products")}
           />
         </label>
@@ -187,7 +187,7 @@ export function ProductBrowser({
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
-          className="input !w-auto !rounded-full !py-2.5 text-[12.5px]"
+          className="input w-auto! rounded-full! py-2.5! text-[12.5px]"
           aria-label={t("সাজান", "Sort by")}
         >
           {sortOptions.map((o) => (
@@ -199,7 +199,7 @@ export function ProductBrowser({
 
         <button
           onClick={() => setFiltersOpen((v) => !v)}
-          className="btn-ghost btn-sm !rounded-full lg:hidden"
+          className="btn-ghost btn-sm rounded-full! lg:hidden"
           aria-expanded={filtersOpen}
         >
           <SlidersHorizontal className="h-4 w-4" />
@@ -224,8 +224,8 @@ export function ProductBrowser({
 
         {/* mobile filter sheet */}
         {filtersOpen ? (
-          <div className="fixed inset-0 z-[85] lg:hidden">
-            <button className="absolute inset-0 bg-ink-950/75 backdrop-blur-sm" onClick={() => setFiltersOpen(false)} aria-label={t("বন্ধ", "Close")} />
+          <div className="fixed inset-0 z-85 lg:hidden">
+            <button className="absolute inset-0 bg-ink-950/75 backdrop-blur-xs" onClick={() => setFiltersOpen(false)} aria-label={t("বন্ধ", "Close")} />
             <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-ink-900 p-5 animate-[fade-up_.25s_ease]">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="text-base font-bold">{t("ফিল্টার", "Filters")}</h2>

@@ -161,7 +161,7 @@ export function AddressManager({ initial }: { initial: Address[] }) {
                 type="checkbox"
                 checked={form.is_default}
                 onChange={(e) => setForm({ ...form, is_default: e.target.checked })}
-                className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500"
+                className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500"
               />
               <span className="text-[12.5px] text-sand-100/70">{t("ডিফল্ট ঠিকানা হিসেবে সেট করুন", "Set as default address")}</span>
             </label>
@@ -179,7 +179,7 @@ export function AddressManager({ initial }: { initial: Address[] }) {
           {addresses.map((a) => (
             <article key={a.id} className="card p-4">
               <div className="flex items-start justify-between gap-2">
-                <span className="badge bg-white/[0.06] text-sand-100/70">{a.label}</span>
+                <span className="badge bg-white/6 text-sand-100/70">{a.label}</span>
                 {a.is_default ? (
                   <span className="badge bg-leaf-600/20 text-leaf-700">
                     <Star className="h-2.5 w-2.5 fill-current" /> ডিফল্ট

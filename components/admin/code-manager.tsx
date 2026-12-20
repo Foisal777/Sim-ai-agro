@@ -482,7 +482,7 @@ export function CodeManager({
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[12px]">
-            <thead className="bg-black/[0.03] text-[10.5px] uppercase tracking-wider text-sand-100/65">
+            <thead className="bg-black/3 text-[10.5px] uppercase tracking-wider text-sand-100/65">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">
                   <BiText bn="কোড" en="Code" />
@@ -509,7 +509,7 @@ export function CodeManager({
                   cls: "bg-black/10 text-sand-100/70",
                 };
                 return (
-                  <tr key={r.id} className="hover:bg-black/[0.015]">
+                  <tr key={r.id} className="hover:bg-black/1.5">
                     <td className="px-3 py-2.5 align-top">
                       <div className="flex items-center gap-1.5">
                         <span className="font-mono text-[11.5px] font-semibold text-sand-100">
@@ -518,7 +518,7 @@ export function CodeManager({
                         <button
                           type="button"
                           onClick={() => copySingle(r.code)}
-                          className="rounded p-1 text-sand-100/50 transition hover:bg-black/5 hover:text-sand-100"
+                          className="rounded-sm p-1 text-sand-100/50 transition hover:bg-black/5 hover:text-sand-100"
                           title="কপি করুন"
                           aria-label={`Copy ${r.code}`}
                         >
@@ -641,7 +641,7 @@ export function CodeManager({
             </div>
 
             {/* Code status toggle */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/[0.03] px-3 py-2 text-[11.5px]">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/3 px-3 py-2 text-[11.5px]">
               <span className="text-sand-100/75">
                 <BiText bn="কোডের অবস্থা:" en="Code status:" />{" "}
                 <strong className="text-sand-100">
@@ -685,7 +685,7 @@ export function CodeManager({
                     type="checkbox"
                     checked={revokeSubOnRemove}
                     onChange={(e) => setRevokeSubOnRemove(e.target.checked)}
-                    className="rounded border-neu-line"
+                    className="rounded-sm border-neu-line"
                   />
                   <BiText bn="রিমুভ করলে সাবস্ক্রিপশন বাতিল" en="Cancel subscription on remove" />
                 </label>
@@ -708,7 +708,7 @@ export function CodeManager({
                       <div className="min-w-0">
                         <p className="truncate text-[12.5px] font-semibold text-sand-100">
                           {displayUser(u)}
-                          <span className="ml-1.5 rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[9.5px] font-medium text-sand-100/70">
+                          <span className="ml-1.5 rounded-full bg-black/6 px-1.5 py-0.5 text-[9.5px] font-medium text-sand-100/70">
                             {u.source === "admin" ? "অ্যাডমিন" : "রিডিম"}
                           </span>
                         </p>

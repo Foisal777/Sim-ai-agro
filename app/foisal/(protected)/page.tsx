@@ -171,7 +171,7 @@ export default async function AdminDashboard() {
           {recent.length ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[12px]">
-                <thead className="bg-black/[0.02] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+                <thead className="bg-black/2 text-[10.5px] uppercase tracking-wider text-sand-100/60">
                   <tr>
                     <th className="px-4 py-2 font-medium"><BiText bn="অর্ডার" en="Order" /></th>
                     <th className="px-2 py-2 font-medium"><BiText bn="কাস্টমার" en="Customer" /></th>
@@ -181,7 +181,7 @@ export default async function AdminDashboard() {
                 </thead>
                 <tbody className="divide-y divide-neu-line/40">
                   {recent.map((o) => (
-                    <tr key={o.id} className="hover:bg-black/[0.02]">
+                    <tr key={o.id} className="hover:bg-black/2">
                       <td className="px-4 py-2.5">
                         <Link href={adminHref(`orders?q=${o.order_no}`)} className="font-mono text-[11px] font-semibold text-leaf-700">
                           {o.order_no}
@@ -193,7 +193,7 @@ export default async function AdminDashboard() {
                         <p className="text-[9.5px] text-sand-100/50">{o.phone}</p>
                       </td>
                       <td className="px-2 py-2.5">
-                        <span className={`badge ${statusTone[o.status] ?? statusTone.received} !text-[9px]`}>
+                        <span className={`badge ${statusTone[o.status] ?? statusTone.received} text-[9px]!`}>
                           <BiText
                             bn={o.status === "received" ? "গৃহীত" : o.status === "packing" ? "প্যাকিং" : o.status === "shipped" ? "পথে" : o.status === "delivered" ? "সম্পন্ন" : "বাতিল"}
                             en={o.status === "received" ? "Received" : o.status === "packing" ? "Packing" : o.status === "shipped" ? "Shipped" : o.status === "delivered" ? "Delivered" : "Cancelled"}
@@ -234,7 +234,7 @@ export default async function AdminDashboard() {
                     <p className="text-[9.5px] text-sand-100/50">{p.unit}</p>
                   </div>
                   <span
-                    className={`badge shrink-0 !text-[9.5px] ${
+                    className={`badge shrink-0 text-[9.5px]! ${
                       p.stock <= 0 ? "bg-red-500/15 text-red-700" : "bg-amber-500/15 text-amber-800"
                     }`}
                   >

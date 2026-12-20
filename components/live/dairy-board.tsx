@@ -162,15 +162,15 @@ export function DairyBoard({ farms }: { farms: Farm[] }) {
                 </div>
 
                 <dl className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="rounded-lg bg-white/[0.03] p-2.5">
+                  <div className="rounded-lg bg-white/3 p-2.5">
                     <dt className="text-[10px] text-sand-100/60">আজ উৎপাদন</dt>
                     <dd className="mt-0.5 text-[15px] font-bold text-neu-ink">{bn(row.litres_today)}</dd>
                   </div>
-                  <div className="rounded-lg bg-white/[0.03] p-2.5">
+                  <div className="rounded-lg bg-white/3 p-2.5">
                     <dt className="text-[10px] text-sand-100/60">বিক্রি</dt>
                     <dd className="mt-0.5 text-[15px] font-bold text-mint">{bn(row.sold_today)}</dd>
                   </div>
-                  <div className="rounded-lg bg-white/[0.03] p-2.5">
+                  <div className="rounded-lg bg-white/3 p-2.5">
                     <dt className="text-[10px] text-sand-100/60">বাকি</dt>
                     <dd className="mt-0.5 text-[15px] font-bold text-amber-300">{bn(row.remaining_today)}</dd>
                   </div>
@@ -183,7 +183,7 @@ export function DairyBoard({ farms }: { farms: Farm[] }) {
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-white/8">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-leaf-600 to-mint transition-all duration-700"
+                      className="h-full rounded-full bg-linear-to-r from-leaf-600 to-mint transition-all duration-700"
                       style={{ width: `${row.percent_sold}%` }}
                     />
                   </div>

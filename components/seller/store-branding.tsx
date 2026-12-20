@@ -93,7 +93,7 @@ export function StoreBranding({
         ) : (
           <div className="grid h-full place-items-center text-[10.5px] text-sand-100/60">ব্যানার এখনো নেই</div>
         )}
-        <div className="absolute inset-x-0 bottom-0 flex items-end gap-2.5 bg-gradient-to-t from-scrim via-scrim/70 to-transparent p-2.5">
+        <div className="absolute inset-x-0 bottom-0 flex items-end gap-2.5 bg-linear-to-t from-scrim via-scrim/70 to-transparent p-2.5">
           <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white ring-2 ring-white/70">
             {logo ? (
               <Image src={logo} alt="" fill sizes="40px" className="object-contain p-0.5" />

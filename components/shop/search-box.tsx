@@ -164,7 +164,7 @@ export function SearchBox({
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
             placeholder={t("পণ্য খুঁজুন… (যেমন: আম, ইলিশ)", "Search products… (mango, fish)")}
-            className="input !rounded-full !py-2.5 !pl-10 !pr-9 text-[16px] sm:text-[13px]"
+            className="input rounded-full! py-2.5! pl-10! pr-9! text-[16px] sm:text-[13px]"
             aria-label={t("পণ্য খুঁজুন", "Search products")}
             aria-controls={showMenu ? listId : undefined}
             autoComplete="off"
@@ -192,7 +192,7 @@ export function SearchBox({
         <div
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+8px)] z-[80] max-h-[62vh] overflow-y-auto overscroll-contain rounded-3xl border border-white/85 bg-neu-surface p-1.5 shadow-neu-lg animate-pop"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-80 max-h-[62vh] overflow-y-auto overscroll-contain rounded-3xl border border-white/85 bg-neu-surface p-1.5 shadow-neu-lg animate-pop"
         >
           {items.length === 0 ? (
             <p className="px-3 py-4 text-center text-[12px] text-neu-muted">

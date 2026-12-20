@@ -247,7 +247,7 @@ export default async function SellerDashboard() {
             ) : (
               <ul className="space-y-2">
                 {(payouts ?? []).map((p) => (
-                  <li key={p.id} className="rounded-lg bg-white/[0.03] p-2.5 text-[11.5px]">
+                  <li key={p.id} className="rounded-lg bg-white/3 p-2.5 text-[11.5px]">
                     <div className="flex justify-between">
                       <span className="text-sand-100/60">
                         {p.paid_at ? new Date(p.paid_at).toLocaleDateString("bn-BD") : new Date(p.created_at).toLocaleDateString("bn-BD")}

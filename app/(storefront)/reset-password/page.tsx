@@ -25,20 +25,20 @@ export default function ResetPasswordPage() {
 
       <div className="relative w-full max-w-md">
         <Link href="/" className="auth-rise mb-4 flex items-center justify-center gap-2.5" style={{ ["--d" as string]: "30ms" }}>
-          <span className="auth-pulse grid h-10 w-10 place-items-center rounded-2xl bg-[#0f3d22] text-[#b7ead2]">
+          <span className="auth-pulse grid h-10 w-10 place-items-center rounded-2xl bg-forest-900 text-[#b7ead2]">
             <Sprout className="h-5 w-5" />
           </span>
-          <span className="text-[16px] font-bold tracking-tight text-[#0f3d22]">বিশ্বাস এগ্রো</span>
+          <span className="text-[16px] font-bold tracking-tight text-forest-900">বিশ্বাস এগ্রো</span>
         </Link>
 
         <div
           className="auth-rise rounded-[28px] border border-[#e7dcc0] bg-[#fffdf6]/95 p-6 shadow-[0_24px_60px_-28px_rgba(15,61,34,0.45)] sm:p-8"
           style={{ ["--d" as string]: "90ms" }}
         >
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e3f2d8] text-[#0f3d22]">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#e3f2d8] text-forest-900">
             <KeyRound className="h-5 w-5" />
           </span>
-          <h1 className="mt-3 text-[20px] font-bold text-[#0f3d22]">নতুন পাসওয়ার্ড দিন</h1>
+          <h1 className="mt-3 text-[20px] font-bold text-forest-900">নতুন পাসওয়ার্ড দিন</h1>
           <p className="mt-1 text-[13px] leading-relaxed text-[#5c6650]">
             কমপক্ষে ৮ অক্ষরের একটি পাসওয়ার্ড দিন। এই পাসওয়ার্ড দিয়েই পরেরবার লগইন করবেন।
           </p>

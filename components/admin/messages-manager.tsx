@@ -163,7 +163,7 @@ export function MessagesManager({ initial }: { initial: ContactMessageRow[] }) {
                     </button>
                   </div>
                 </div>
-                <p className="whitespace-pre-wrap rounded-xl bg-black/[0.03] px-3 py-2.5 text-[12.5px] leading-relaxed text-sand-100/85">
+                <p className="whitespace-pre-wrap rounded-xl bg-black/3 px-3 py-2.5 text-[12.5px] leading-relaxed text-sand-100/85">
                   {row.message}
                 </p>
               </article>

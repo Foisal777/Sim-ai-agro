@@ -140,7 +140,7 @@ export function SupplierQualityBoard({
               <li
                 key={row.sellerId}
                 className={`card p-3.5 ${
-                  needsAttention ? "border border-amber-400/25 bg-amber-500/[0.04]" : ""
+                  needsAttention ? "border border-amber-400/25 bg-amber-500/4" : ""
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -177,20 +177,20 @@ export function SupplierQualityBoard({
                 </div>
 
                 <dl className="mt-2.5 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-lg bg-white/[0.03] py-1.5">
+                  <div className="rounded-lg bg-white/3 py-1.5">
                     <dt className="text-[9.5px] text-sand-100/60">গড় রেটিং</dt>
                     <dd className="mt-0.5 text-[12.5px] font-semibold text-sand-100/85">
                       <Star className="mr-0.5 inline h-3 w-3 fill-amber-400 text-amber-400" />
                       {toBn(row.avgRating.toFixed(1))}
                     </dd>
                   </div>
-                  <div className="rounded-lg bg-white/[0.03] py-1.5">
+                  <div className="rounded-lg bg-white/3 py-1.5">
                     <dt className="text-[9.5px] text-sand-100/60">অভিযোগের হার</dt>
                     <dd className="mt-0.5 text-[12.5px] font-semibold text-sand-100/85">
                       {toBn(Math.round(row.complaintRate * 100))}%
                     </dd>
                   </div>
-                  <div className="rounded-lg bg-white/[0.03] py-1.5">
+                  <div className="rounded-lg bg-white/3 py-1.5">
                     <dt className="text-[9.5px] text-sand-100/60">সময়মতো</dt>
                     <dd className="mt-0.5 text-[12.5px] font-semibold text-leaf-200">
                       {toBn(Math.round(row.onTimeRate * 100))}%

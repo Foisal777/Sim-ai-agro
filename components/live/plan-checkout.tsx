@@ -89,7 +89,7 @@ export function PlanCheckout({
               className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12.5px] transition ${
                 method === m.id
                   ? "border-mint/50 bg-mint/8 text-white"
-                  : "border-white/8 bg-white/[0.02] text-sand-100/65 hover:border-white/15"
+                  : "border-white/8 bg-white/2 text-sand-100/65 hover:border-white/15"
               }`}
             >
               <input

@@ -90,8 +90,8 @@ export default async function PlansPage({
             key={plan.id}
             className={`relative flex flex-col rounded-2xl border p-6 ${
               plan.is_popular
-                ? "border-neu-accent/40 bg-gradient-to-b from-neu-accent-soft to-neu-raised shadow-neu"
-                : "border-white/10 bg-white/[0.02]"
+                ? "border-neu-accent/40 bg-linear-to-b from-neu-accent-soft to-neu-raised shadow-neu"
+                : "border-white/10 bg-white/2"
             }`}
           >
             {plan.is_popular && (
@@ -135,7 +135,7 @@ export default async function PlansPage({
             ? Math.round(((plan.compare_price - plan.price) / plan.compare_price) * 100)
             : 0;
           return (
-            <div key={plan.id} className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
+            <div key={plan.id} className="rounded-xl border border-white/10 bg-white/2 p-5">
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-[11px] text-sand-100/60">{intervalLabelBn[plan.interval]}</p>
@@ -178,7 +178,7 @@ export default async function PlansPage({
           {FAQ.map((item) => (
             <details
               key={item.q}
-              className="group rounded-xl border border-white/8 bg-white/[0.02] p-4 [&_summary::-webkit-details-marker]:hidden"
+              className="group rounded-xl border border-white/8 bg-white/2 p-4 [&_summary::-webkit-details-marker]:hidden"
             >
               <summary className="flex cursor-pointer items-center justify-between gap-3 text-[13px] font-semibold text-neu-ink">
                 {item.q}

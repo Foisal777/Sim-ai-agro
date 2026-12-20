@@ -89,7 +89,7 @@ async function MarketSellers() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {sellers.map((seller) => (
               <article key={seller.id} className="card overflow-hidden transition hover:border-leaf-600/40">
-                <div className="relative aspect-[16/9] overflow-hidden bg-ink-800">
+                <div className="relative aspect-video overflow-hidden bg-ink-800">
                   {seller.banner || seller.farm_photos?.[0] ? (
                     <Image
                       src={seller.banner || seller.farm_photos![0]}
@@ -103,7 +103,7 @@ async function MarketSellers() {
                       <Store className="h-6 w-6" strokeWidth={1.75} aria-hidden />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-scrim via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-scrim via-transparent to-transparent" />
                   {seller.logo ? (
                     <span className="absolute bottom-3 left-3 h-11 w-11 overflow-hidden rounded-xl bg-white shadow-md ring-2 ring-white/80">
                       <Image src={seller.logo} alt={`${seller.name_bn} লোগো`} fill sizes="44px" className="object-contain p-0.5" />
@@ -149,7 +149,7 @@ function SellersFallback() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
       {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="overflow-hidden rounded-xl border border-neu-line/60 bg-neu-surface">
-          <div className="skeleton aspect-[16/9] w-full" />
+          <div className="skeleton aspect-video w-full" />
           <div className="space-y-2 p-4">
             <div className="skeleton h-4 w-2/3" />
             <div className="skeleton h-3 w-1/3" />

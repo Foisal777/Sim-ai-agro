@@ -45,7 +45,7 @@ export default async function AdminCustomersPage() {
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[12px]">
-            <thead className="bg-white/[0.02] text-[10.5px] uppercase tracking-wider text-sand-100/60">
+            <thead className="bg-white/2 text-[10.5px] uppercase tracking-wider text-sand-100/60">
               <tr>
                 <th className="px-3 py-2.5 font-medium">নাম</th>
                 <th className="px-2 py-2.5 font-medium">ফোন</th>
@@ -54,14 +54,14 @@ export default async function AdminCustomersPage() {
                 <th className="px-3 py-2.5 font-medium">যোগদান</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-white/4">
               {customers.map((c) => (
-                <tr key={c.id} className="hover:bg-white/[0.02]">
+                <tr key={c.id} className="hover:bg-white/2">
                   <td className="px-3 py-2.5 font-medium">{c.full_name ?? "—"}</td>
                   <td className="px-2 py-2.5 font-mono text-[11px]">{c.phone ?? "—"}</td>
                   <td className="px-2 py-2.5 text-[11px] text-sand-100/60">{c.email ?? "—"}</td>
                   <td className="px-2 py-2.5">
-                    <span className={`badge !text-[9px] ${c.phone_verified ? "bg-leaf-600/20 text-leaf-700" : "bg-white/[0.07] text-sand-100/60"}`}>
+                    <span className={`badge text-[9px]! ${c.phone_verified ? "bg-leaf-600/20 text-leaf-700" : "bg-white/[0.07] text-sand-100/60"}`}>
                       {c.phone_verified ? "হ্যাঁ" : "না"}
                     </span>
                   </td>

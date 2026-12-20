@@ -189,7 +189,7 @@ export function CouponManager({ initial }: { initial: Row[] }) {
               const limit = r.usage_limit == null ? null : Number(r.usage_limit);
               const perUser = Number(r.per_user_limit ?? 1);
               return (
-                <tr key={String(r.id)} className="border-b border-white/[0.06] last:border-0">
+                <tr key={String(r.id)} className="border-b border-white/6 last:border-0">
                   <td className="px-3 py-2">
                     <span className="font-mono text-[12.5px] font-semibold text-leaf-300">
                       {String(r.code)}
@@ -228,12 +228,12 @@ export function CouponManager({ initial }: { initial: Row[] }) {
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-right">
-                    <button onClick={() => open(r)} className="rounded p-1.5 hover:bg-white/10" aria-label="সম্পাদনা">
+                    <button onClick={() => open(r)} className="rounded-sm p-1.5 hover:bg-white/10" aria-label="সম্পাদনা">
                       <Edit3 className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={() => setConfirmId(String(r.id))}
-                      className="rounded p-1.5 text-red-300 hover:bg-red-500/10"
+                      className="rounded-sm p-1.5 text-red-300 hover:bg-red-500/10"
                       aria-label="মুছুন"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -250,7 +250,7 @@ export function CouponManager({ initial }: { initial: Row[] }) {
       </div>
 
       {confirmId ? (
-        <div className="fixed inset-0 z-[95] flex items-center justify-center bg-ink-950/80 p-4">
+        <div className="fixed inset-0 z-95 flex items-center justify-center bg-ink-950/80 p-4">
           <div className="card w-full max-w-sm p-5 text-center">
             <p className="text-[13px]">এই কুপনটি মুছে ফেলবেন? পুরোনো অর্ডারে দেওয়া ছাড় অপরিবর্তিত থাকবে।</p>
             <div className="mt-4 flex justify-center gap-2">
@@ -262,7 +262,7 @@ export function CouponManager({ initial }: { initial: Row[] }) {
       ) : null}
 
       {form ? (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="fixed inset-0 z-90 flex items-start justify-center overflow-y-auto bg-ink-950/80 p-3 backdrop-blur-xs sm:p-6">
           <form onSubmit={save} className="card my-4 w-full max-w-2xl p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-[15px] font-bold">{form.id ? "কুপন সম্পাদনা" : "নতুন কুপন"}</h2>
@@ -439,7 +439,7 @@ export function CouponManager({ initial }: { initial: Row[] }) {
                   type="checkbox"
                   checked={Boolean(form.is_active)}
                   onChange={(e) => set("is_active", e.target.checked)}
-                  className="h-4 w-4 rounded border-white/20 bg-ink-800 accent-leaf-500"
+                  className="h-4 w-4 rounded-sm border-white/20 bg-ink-800 accent-leaf-500"
                 />
                 <span className="text-[12px] text-sand-100/70">কুপন চালু আছে</span>
               </label>

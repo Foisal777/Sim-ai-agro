@@ -14,7 +14,7 @@ const LiveChatPanel = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="grid min-h-[16rem] place-items-center px-4 py-8 text-[12.5px] text-neu-muted">
+      <div className="grid min-h-64 place-items-center px-4 py-8 text-[12.5px] text-neu-muted">
         চ্যাট লোড হচ্ছে…
       </div>
     ),
@@ -132,7 +132,7 @@ export function ContactBubble({ openChatRequest = 0 }: { openChatRequest?: numbe
           <div
             role="dialog"
             aria-label={view === "chat" ? t("লাইভ চ্যাট", "Live chat") : t("কথা বলুন", "Talk to us")}
-            className="animate-fade-up fixed inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 overflow-hidden rounded-2xl border border-neu-line/70 bg-neu-bg shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-4 sm:w-[22.5rem]"
+            className="animate-fade-up fixed inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 overflow-hidden rounded-2xl border border-neu-line/70 bg-neu-bg shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-4 sm:w-90"
           >
             {view === "chat" ? (
               <LiveChatPanel onBack={() => setView("menu")} onClose={closePanel} />
@@ -238,8 +238,8 @@ export function ContactBubble({ openChatRequest = 0 }: { openChatRequest?: numbe
             title={t("টেনে সরাতে পারেন", "Drag to move")}
             className={`relative grid h-12 w-12 touch-none select-none place-items-center rounded-full text-white ring-1 ring-white/25 transition-transform ${
               open
-                ? "bg-gradient-to-br from-ink-700 to-ink-900"
-                : "bg-gradient-to-br from-[#2ee06f] to-[#0b8f4d] shadow-[0_12px_32px_-10px_rgba(37,211,102,0.85)]"
+                ? "bg-linear-to-br from-ink-700 to-ink-900"
+                : "bg-linear-to-br from-[#2ee06f] to-[#0b8f4d] shadow-[0_12px_32px_-10px_rgba(37,211,102,0.85)]"
             } ${dragging ? "scale-95 cursor-grabbing" : "cursor-grab hover:scale-105"}`}
           >
             {open ? <X className="h-5 w-5" aria-hidden /> : <Headset className="h-6 w-6" aria-hidden />}

@@ -45,7 +45,7 @@ export default async function BlogPage() {
 
       {featured ? (
         <Link href={`/blog/${featured.slug}`} className="card card-hover group mb-8 block overflow-hidden lg:grid lg:grid-cols-2">
-          <div className="relative aspect-[16/10] lg:aspect-auto">
+          <div className="relative aspect-16/10 lg:aspect-auto">
             {featured.cover ? (
               <Image
                 src={featured.cover}
@@ -56,7 +56,7 @@ export default async function BlogPage() {
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             ) : null}
-            <span className="absolute left-3 top-3 badge bg-leaf-600/90 text-white backdrop-blur">{featured.tag_bn}</span>
+            <span className="absolute left-3 top-3 badge bg-leaf-600/90 text-white backdrop-blur-sm">{featured.tag_bn}</span>
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8">
             <p className="flex items-center gap-2 text-[11.5px] text-sand-100/60">
@@ -99,7 +99,7 @@ export default async function BlogPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rest.map((post) => (
           <Link key={post.id} href={`/blog/${post.slug}`} className="card card-hover group overflow-hidden">
-            <div className="relative aspect-[16/10] overflow-hidden">
+            <div className="relative aspect-16/10 overflow-hidden">
               {post.cover ? (
                 <Image
                   src={post.cover}
@@ -109,7 +109,7 @@ export default async function BlogPage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : null}
-              <span className="absolute left-3 top-3 badge bg-ink-950/75 text-leaf-200 backdrop-blur">{post.tag_bn}</span>
+              <span className="absolute left-3 top-3 badge bg-ink-950/75 text-leaf-200 backdrop-blur-sm">{post.tag_bn}</span>
             </div>
             <div className="p-4">
               <p className="text-[10.5px] text-sand-100/60">

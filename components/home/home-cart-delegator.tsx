@@ -132,7 +132,7 @@ export function HomeCartDelegator() {
           stepper = document.createElement("div");
           stepper.setAttribute("data-qa-stepper", "1");
           stepper.className =
-            "flex min-h-[42px] w-full items-center justify-between rounded-xl bg-gradient-to-r from-forest-900 via-forest-800 to-forest-900 p-1 text-white shadow-[0_8px_18px_-8px_rgba(14,79,40,0.65)] ring-1 ring-forest-950/15";
+            "flex min-h-[42px] w-full items-center justify-between rounded-xl bg-linear-to-r from-forest-900 via-forest-800 to-forest-900 p-1 text-white shadow-[0_8px_18px_-8px_rgba(14,79,40,0.65)] ring-1 ring-forest-950/15";
 
           const dec = document.createElement("button");
           dec.type = "button";

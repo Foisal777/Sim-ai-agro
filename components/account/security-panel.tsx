@@ -127,7 +127,7 @@ export function SecurityPanel({ email }: { email: string | null }) {
             type="password"
             value={current}
             onChange={(e) => setCurrent(e.target.value)}
-            className="input !text-[16px]"
+            className="input text-[16px]!"
             autoComplete="current-password"
           />
         </label>
@@ -140,7 +140,7 @@ export function SecurityPanel({ email }: { email: string | null }) {
             minLength={8}
             value={next}
             onChange={(e) => setNext(e.target.value)}
-            className="input !text-[16px]"
+            className="input text-[16px]!"
             autoComplete="new-password"
           />
         </label>
@@ -153,7 +153,7 @@ export function SecurityPanel({ email }: { email: string | null }) {
             minLength={8}
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
-            className="input !text-[16px]"
+            className="input text-[16px]!"
             autoComplete="new-password"
           />
         </label>
@@ -181,7 +181,7 @@ export function SecurityPanel({ email }: { email: string | null }) {
           type="button"
           onClick={signOutEverywhere}
           disabled={busy !== null}
-          className="btn-ghost min-h-[44px] w-full !text-red-200 hover:!border-red-400/40"
+          className="btn-ghost min-h-[44px] w-full text-red-200! hover:border-red-400/40!"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
           সব ডিভাইস থেকে লগআউট

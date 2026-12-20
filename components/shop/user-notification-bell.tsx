@@ -150,7 +150,7 @@ export function UserNotificationBell() {
       >
         <Bell className="h-[18px] w-[18px]" />
         {unread > 0 ? (
-          <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white shadow-sm">
+          <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white shadow-xs">
             {badgeText}
           </span>
         ) : null}
@@ -158,7 +158,7 @@ export function UserNotificationBell() {
 
       {open ? (
         <div
-          className="fixed right-3 top-[66px] z-[80] w-[min(340px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-forest-900/10 bg-[#faf6ec] shadow-xl sm:absolute sm:right-0 sm:top-full sm:mt-2"
+          className="fixed right-3 top-[66px] z-80 w-[min(340px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-forest-900/10 bg-[#faf6ec] shadow-xl sm:absolute sm:right-0 sm:top-full sm:mt-2"
           role="dialog"
           aria-label={t("নোটিফিকেশন", "Notifications")}
         >
@@ -194,11 +194,11 @@ export function UserNotificationBell() {
                   key={item.id}
                   type="button"
                   onClick={() => void markOne(item)}
-                  className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition hover:bg-forest-900/[0.03] ${
-                    item.is_read ? "opacity-70" : "bg-leaf-600/[0.08]"
+                  className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition hover:bg-forest-900/3 ${
+                    item.is_read ? "opacity-70" : "bg-leaf-600/8"
                   }`}
                 >
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
+                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white shadow-xs">
                     <NotifIcon kind={item.kind} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -227,7 +227,7 @@ export function UserNotificationBell() {
           <Link
             href="/account/notifications"
             onClick={() => setOpen(false)}
-            className="block border-t border-forest-900/10 px-3.5 py-2.5 text-center text-[12px] font-semibold text-forest-700 hover:bg-forest-900/[0.03]"
+            className="block border-t border-forest-900/10 px-3.5 py-2.5 text-center text-[12px] font-semibold text-forest-700 hover:bg-forest-900/3"
           >
             {t("সব নোটিফিকেশন দেখুন →", "View all notifications →")}
           </Link>

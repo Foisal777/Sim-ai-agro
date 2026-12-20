@@ -64,20 +64,20 @@ function Value({ children, tone }: { children: string; tone: "old" | "new" | "pl
         : "text-sand-100/60";
 
   return (
-    <span className={`break-words font-mono text-[10.5px] ${toneClass}`}>
+    <span className={`wrap-break-word font-mono text-[10.5px] ${toneClass}`}>
       {long && !open ? (
         <>
           {children.slice(0, 78)}…
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="ml-1 rounded bg-white/[0.06] px-1 py-px font-sans text-[9.5px] text-sand-100/70 hover:bg-white/10"
+            className="ml-1 rounded-sm bg-white/6 px-1 py-px font-sans text-[9.5px] text-sand-100/70 hover:bg-white/10"
           >
             পুরোটা
           </button>
         </>
       ) : (
-        <span className={long ? "block max-h-40 overflow-auto whitespace-pre-wrap rounded bg-black/20 p-1.5" : ""}>
+        <span className={long ? "block max-h-40 overflow-auto whitespace-pre-wrap rounded-sm bg-black/20 p-1.5" : ""}>
           {children}
         </span>
       )}
