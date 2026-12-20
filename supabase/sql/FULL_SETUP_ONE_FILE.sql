@@ -4,7 +4,7 @@
 -- এই একটা ফাইল চালালেই পুরো ডেটাবেস সেটআপ হয়ে যাবে।
 -- Run this ONE file and the whole database is set up.
 --
--- ভেতরে যা আছে (ঠিক এই order-এ): 01 থেকে 37 পর্যন্ত সব SQL —
+-- ভেতরে যা আছে (ঠিক এই order-এ): 01 থেকে 41 পর্যন্ত সব SQL —
 --   01-10  schema (table, function, RLS, storage, index, view)
 --   11     seed data (9 category, 47 product, combo, package, coupon…)
 --   12     admin বানানো (make admin)
@@ -16,6 +16,8 @@
 --   28-33  security hardening, critical fix, team permission, farm sync
 --   34-35  live TV channel
 --   36-37  🔴 security lock — সবার শেষে, এই order-এই চলবে (ভেতরেই আছে)
+--   38-41  BD districts/CMS, English blog, custom staff roles, payment-reject
+--          tracking (5.0)
 --
 -- যা নেই: 00_RESET_ALL_DANGEROUS.sql — ওটা ডেটাবেস মুছে ফেলে, তাই ইচ্ছা
 -- করেই এই ফাইলে রাখা হয়নি। / EXCLUDED on purpose: 00 reset (destructive).

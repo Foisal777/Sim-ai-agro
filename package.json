@@ -1,6 +1,6 @@
 {
-  "name": "biswas-agro",
-  "version": "1.0.0",
+  "name": "sim-ai-agro",
+  "version": "5.0.0",
   "private": true,
   "description": "বিশ্বাস এগ্রো (Biswas Agro) — Farm to Family. Organic food & fresh produce delivery in Bangladesh.",
   "scripts": {
@@ -69,6 +69,6 @@
     "typescript": "~6.0.3"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0"
   }
 }

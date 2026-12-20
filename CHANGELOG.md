@@ -1,5 +1,57 @@
 # CHANGELOG
 
+## 2026-12-20 — 5.0.0 "5D" (Sim AI Agro) — নতুন প্রজন্মের স্ট্যাক · নিরাপত্তা · স্কিমা ঠিক
+
+Repository: `Foisal777/Sim-ai-agro`, built from `Foisal777/Biswas-agro` @ `43bc359`.
+Same store, same features, same data — upgraded and hardened.
+
+### ১. ⚡ Stack
+- **Next.js 15.5 → 16** (Turbopack production builds). `middleware.ts` → **`proxy.ts`**
+  (Next 16 convention, Node runtime); `revalidateTag(tag, { expire: 0 })`.
+- **React 19.0 → 19.3**, **TypeScript 5.6 → 6.0** (strict), **Tailwind CSS 3 → 4**
+  (CSS-first `@theme`, `@tailwindcss/postcss`; `autoprefixer` removed).
+- **Zod 3 → 4.6.7**, **jose 6**, **bcryptjs 3**, **lucide-react 1.x** (brand icons are
+  now local SVGs in `components/icons/brand-icons.tsx`).
+- **ESLint 8 → 9 flat config** (`eslint.config.mjs`; `next lint` was removed in Next 16):
+  `no-explicit-any` and unused variables are errors; React 19 hook rules on.
+- Node **24 LTS** recommended (`.nvmrc`), minimum **22.18** (`engines`).
+
+### ২. 🔒 Security
+- `npm audit`: 3 production advisories (postcss high, zod high, next) → **0**.
+- New **Vercel Cron** endpoint `GET /api/cron/maintenance` (daily 02:30 BD): bearer
+  `CRON_SECRET`, constant-time comparison, 404 when unset, no-store, idempotent jobs
+  (closes support chats past their reply window even when nobody has the widget open).
+- React 19 hook rules fixed for real: latest-value refs are written in layout effects
+  (not during render), self-rearming stream timers go through a ref, and post-checkout
+  navigation encodes the order number.
+
+### ৩. 🗄️ Database (code ↔ schema drift fixed)
+- **`40_custom_roles.sql`** — `custom_roles` table + `profiles.custom_role` used by the
+  Team & Permissions console were never created by the SQL files. RLS on, no browser
+  access, admin role can never be made configurable, permissions cleaned on delete.
+- **`41_payment_reject_tracking.sql`** — `orders.payment_reject_count / _reason /
+  _history` used by the payment-review screen were missing. Admin-only writes (RLS).
+- `lib/database.types.ts` regenerated from SQL (types had been hand-edited).
+- One-file bundles (`FULL_SETUP_ONE_FILE.sql`, `ALL_IN_ONE.sql`,
+  `RESET_AND_FULL_SETUP.sql`) now carry 01–41.
+- New test `npm run test:roles` (part of `npm run verify`).
+
+### ৪. 🧪 Checks
+- `npm run verify` passes end to end on Node 24 (typecheck, lint 0 errors, 178 SQL
+  setup checks, column/permission checks, every security/order/payment/tracking/
+  stream/slot/seller/role test, security scan, bundle budget).
+- Bundle budget understands Turbopack manifests and was re-baselined from real
+  measurements (cross-checked against the scripts `next start` serves).
+
+### ৫. Known follow-ups (honest list)
+- 31 `react-hooks/set-state-in-effect` **warnings** remain: post-hydration reads of
+  localStorage / matchMedia / window. Correct today; move to `useSyncExternalStore`.
+- Home page first-load JS is ~189 kB gz under Turbopack (~135 kB under webpack);
+  catalogue/cart/live/blog are lighter than webpack. Trim the home page eagerly
+  loaded ring/slider chunks.
+- Not verified here: a live Supabase project, real Google login, real payment
+  gateways, and Lighthouse on a deployed URL.
+
 ## 2026-12-18 (রিভিশন ৩৭) — qty স্টেপারের মাইনাস দেখা যাচ্ছিল না · বান্ডল ছাঁটাই
 
 ### ১. ➖ যোগ করার পর "−" বাটন কাটা পড়ছিল

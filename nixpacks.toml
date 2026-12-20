@@ -1,4 +1,5 @@
-# Railway / Nixpacks — pin Node.js 22 so @supabase/supabase-js no longer
+# Railway / Nixpacks — pin Node.js 22 (≥22.18 satisfies package.json engines;
+# local work uses Node 24 from .nvmrc) so @supabase/supabase-js no longer
 # warns (and will not break) on Node 20 and below.
 # See: https://github.com/orgs/supabase/discussions/45715
 [variables]

@@ -9,8 +9,8 @@
  *
  * Outputs, all in supabase/sql/:
  *
- *   RESET_AND_FULL_SETUP.sql   ← 00 reset + 01–11 + 14–37   (wipes first!)
- *   FULL_SETUP_ONE_FILE.sql    ←        01–11 + 14–37 + 12  (keeps data)
+ *   RESET_AND_FULL_SETUP.sql   ← 00 reset + 01–11 + 14–41   (wipes first!)
+ *   FULL_SETUP_ONE_FILE.sql    ←        01–11 + 14–41 + 12  (keeps data)
  *   ALL_IN_ONE.sql             ← same complete set as FULL_SETUP (old name kept)
  *
  * Not bundled on purpose: 12/13 (admin + verify) stay separate files, and

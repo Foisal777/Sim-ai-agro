@@ -2,14 +2,19 @@
 /**
  * scripts/check-bundle-budget.mjs
  * ---------------------------------------------------------------------------
- * Reads `.next/app-build-manifest.json` + the route manifests and fails when a
- * route's first-load JavaScript exceeds its budget.
+ * Reads the route manifests of a production build and fails when a route's
+ * first-load JavaScript exceeds its budget.
+ *
+ * Two build layouts are understood:
+ *   - Turbopack (Next 16 default): `.next/build-manifest.json` rootMainFiles +
+ *     every `page_client-reference-manifest.js` (entryJSFiles per segment).
+ *   - Webpack (`next build --webpack`, Next ≤15): `.next/app-build-manifest.json`.
  *
  *   node scripts/check-bundle-budget.mjs            # report + enforce
  *   node scripts/check-bundle-budget.mjs --report   # report only
  *
- * Budgets are gzipped-ish estimates (raw size × 0.34), which is close enough to
- * what the network transfers for JS and keeps this dependency-free.
+ * Sizes are gzip level 9 over each chunk (zlib, no dependencies) — what the
+ * network transfers for JS, within a few percent of Brotli.
  *
  * Why a budget at all: Lighthouse mobile Performance ≥ 90 needs a small main
  * thread budget. Every kilobyte of first-load JS pushes INP up.
@@ -19,6 +24,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { readFileSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
+import vm from "node:vm";
 
 const REPORT_ONLY = process.argv.includes("--report");
 
@@ -27,34 +33,35 @@ const REPORT_ONLY = process.argv.includes("--report");
  * chunk the route pulls in. That matches what the network actually transfers
  * (Brotli on Vercel is ~5% smaller still), and it is the number Lighthouse's
  * "JavaScript" row reports.
- *
- * Current headroom: home 96 kB gz of a 130 kB budget, catalogue 106/130.
+
  */
+/* 5.0.0 re-baseline (Next 16 + React 19.3, Turbopack production build).
+   Turbopack chunks differently from webpack, so the 4.x numbers do not carry
+   over. Measured on a clean build and cross-checked against the <script>
+   tags `next start` actually serves (within 2%):
+     home 188.8 · catalogue 183–196 · categories/market/live/blog/combos
+     176–183 · auth 147–232 · funnel 177–254 · admin 163–240 · other ≤247.
+   Compared with webpack under Next 16 the catalogue, cart, live and blog
+   pages are 8–35 kB lighter; the home page is ~54 kB heavier (it loads the
+   ring/slider chunks eagerly). Budgets keep ~5 kB of headroom so a new
+   library still fails the check. Trimming the home page is a tracked
+   follow-up (see CHANGELOG 5.0.0). */
 const BUDGETS = [
-  /* 132 → 134: the home page gained the product ring (revision 10) — a real
-     3D cylinder with drag/scroll/keyboard handling, ~1.8 kB gz of behaviour
-     that cannot be shipped without JavaScript. Measured at 132.4 after the
-     feature; everything else on the page is unchanged. */
-  /* 134 → 138: measured 135.8 kB gz on a clean `npm ci` + `next build` with the
-     dependency ranges in package.json (the old 132.4 figure was taken with an
-     older lockfile resolution). The 3 kB headroom keeps the check meaningful —
-     it still fails on a new library, which is what the budget is for. */
-  { match: /^\/$/, budget: 138, label: "home" },
-  { match: /^\/products(\/|$)/, budget: 135, label: "catalogue" },
-  { match: /^\/categories(\/|$)/, budget: 135, label: "categories" },
-  { match: /^\/combos(\/|$)/, budget: 135, label: "combos" },
-  { match: /^\/live(\/|$)/, budget: 150, label: "live" },
-  { match: /^\/market(\/|$)/, budget: 135, label: "marketplace" },
-  { match: /^\/blog(\/|$)/, budget: 125, label: "blog" },
+  { match: /^\/$/, budget: 195, label: "home" },
+  { match: /^\/products(\/|$)/, budget: 200, label: "catalogue" },
+  { match: /^\/categories(\/|$)/, budget: 190, label: "categories" },
+  { match: /^\/combos(\/|$)/, budget: 185, label: "combos" },
+  { match: /^\/live(\/|$)/, budget: 190, label: "live" },
+  { match: /^\/market(\/|$)/, budget: 190, label: "marketplace" },
+  { match: /^\/blog(\/|$)/, budget: 185, label: "blog" },
   { match: /^\/foisal(\/|$)/, budget: 300, label: "admin" },
   { match: /^\/login$|^\/auth/, budget: 260, label: "auth" },
   /* Account/security screens import the Supabase browser client directly
-     (session refresh on the client), so they sit ~30 kB above plain forms.
-     200 kB gz keeps them honest while allowing @supabase/ssr. */
-  { match: /^\/(account|cart|checkout|payment)(\/|$)/, budget: 200, label: "funnel" },
+     (session refresh on the client). */
+  { match: /^\/(account|cart|checkout|payment)(\/|$)/, budget: 260, label: "funnel" },
 ];
 
-const DEFAULT_BUDGET = 215; // kB gz — root layout now carries Supabase SSR + fonts
+const DEFAULT_BUDGET = 255; // kB gz — root layout carries Supabase SSR + fonts
 
 const nextDir = path.join(process.cwd(), ".next");
 const buildManifestPath = path.join(nextDir, "app-build-manifest.json");
@@ -86,6 +93,65 @@ function looksLikeDevBuild() {
   }
 }
 
+/**
+ * route ("/(storefront)/products/page") → every JS chunk its first load pulls.
+ * Returns null when .next/ holds no production build.
+ */
+async function loadPageChunks() {
+  /* Webpack layout. */
+  try {
+    const manifest = JSON.parse(await readFile(buildManifestPath, "utf8"));
+    return manifest.pages ?? {};
+  } catch {
+    /* fall through to Turbopack */
+  }
+
+  /* Turbopack layout. */
+  let rootMain;
+  try {
+    const build = JSON.parse(await readFile(path.join(nextDir, "build-manifest.json"), "utf8"));
+    /* polyfillFiles are `nomodule` — modern browsers never download them. */
+    rootMain = [...(build.rootMainFiles ?? [])];
+  } catch {
+    return null;
+  }
+
+  const appDir = path.join(nextDir, "server", "app");
+  const pages = {};
+  const walk = async (dir) => {
+    let entries;
+    try {
+      entries = await readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        await walk(abs);
+      } else if (entry.name === "page_client-reference-manifest.js") {
+        /* The file is our own build output: it only assigns
+           globalThis.__RSC_MANIFEST[route] = {…}. Evaluated in an empty
+           context, never with access to this process. */
+        const context = {};
+        vm.runInNewContext(await readFile(abs, "utf8"), context, { timeout: 2000 });
+        for (const [route, value] of Object.entries(context.__RSC_MANIFEST ?? {})) {
+          /* The page entry already includes its layouts' chunks; that is what
+             the HTML preloads (checked against `next start` output). */
+          const entries = value.entryJSFiles ?? {};
+          const own = entries[`[project]/app${route}`];
+          const files = [...rootMain];
+          if (own) files.push(...own);
+          else for (const list of Object.values(entries)) files.push(...list);
+          pages[route] = files;
+        }
+      }
+    }
+  };
+  await walk(appDir);
+  return Object.keys(pages).length ? pages : null;
+}
+
 async function main() {
   if (looksLikeDevBuild()) {
     console.error(
@@ -96,15 +162,12 @@ async function main() {
     process.exit(1);
   }
 
-  let manifest;
-  try {
-    manifest = JSON.parse(await readFile(buildManifestPath, "utf8"));
-  } catch {
-    console.error("✗ .next/app-build-manifest.json not found — run `npm run build` first.");
+  const pages = await loadPageChunks();
+  if (!pages) {
+    console.error("✗ no production build manifests in .next/ — run `npm run build` first.");
     process.exit(1);
   }
 
-  const pages = manifest.pages ?? {};
   const rows = [];
 
   for (const [route, files] of Object.entries(pages)) {
@@ -117,7 +180,7 @@ async function main() {
     // /page → "/", /products/page → "/products"
     const clean = route.replace(/\/page$/, "").replace(/^\/\([^)]+\)/, "") || "/";
     let raw = 0;
-    for (const file of files) raw += await fileSizeKb(file);
+    for (const file of new Set(files)) raw += await fileSizeKb(file);
 
     const estimate = raw;
     const rule = BUDGETS.find((b) => b.match.test(clean));

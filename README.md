@@ -1,13 +1,15 @@
-# বিশ্বাস এগ্রো (Biswas Agro) — Farm to Family
+# Sim AI Agro 5.0 (5D) — বিশ্বাস এগ্রো (Biswas Agro) · Farm to Family
 
 **বিশুদ্ধতার আস্থায়, খামার থেকে আপনার ঘরে।**
 
 Bangla-first, mobile-first organic food & fresh-produce e-commerce for
 Bangladesh — storefront, multi-seller marketplace, live farm cameras,
 premium subscriptions, wallet/referral/coupons, and a complete Bangla
-admin panel. This repository (`Foisal777/Biswas-agro-2.0`) is the full
-production codebase: Next.js 15.5 + React 19 + TypeScript + Tailwind 3 +
-Supabase (Postgres + Auth + Storage).
+admin panel. This repository (`Foisal777/Sim-ai-agro`) is the **5.0 "5D"
+generation** of `Foisal777/Biswas-agro`: the same store, rebuilt on a newer,
+faster and more secure stack — Next.js 16 + React 19.3 + TypeScript 6 +
+Tailwind CSS 4 + Zod 4 + Supabase (Postgres + Auth + Storage). See
+**What's new in 5.0** below.
 
 | | |
 |---|---|
@@ -18,12 +20,36 @@ Supabase (Postgres + Auth + Storage).
 | **Email** | support@bishwasagro.com |
 | **Hours** | 07:00–22:00, every day |
 | **Language / currency** | Bangla-first UI (English toggle), ৳ (BDT) |
-| **Node** | 22 (pinned: `engines`, `.nvmrc`, `nixpacks.toml`) |
+| **Node** | 24 LTS recommended (`.nvmrc`); minimum 22.18 (`engines`) |
 | **Deploy** | Vercel (primary) or Railway — both documented below |
 
 > **Payments are in sandbox/demo mode** (`PAYMENTS_SANDBOX=true`) until live
 > merchant keys are added **and** a real end-to-end test order is completed.
 > Never present bKash / Nagad / SSLCommerz as live before that test passes.
+
+---
+
+## ⚡ What's new in 5.0 (5D) / ৫.০-তে নতুন কী
+
+| Area | 4.x (Biswas-agro) | 5.0 (Sim-ai-agro) |
+|---|---|---|
+| Framework | Next.js 15.5 | **Next.js 16** (Turbopack builds, `proxy.ts` instead of `middleware.ts`) |
+| UI runtime | React 19.0 | **React 19.3** |
+| Styling | Tailwind CSS 3 + PostCSS/autoprefixer | **Tailwind CSS 4** (CSS-first `@theme`, `@tailwindcss/postcss`) |
+| Validation | Zod 3 (high-severity advisory) | **Zod 4.6.7** (advisory fixed) |
+| Language / lint | TypeScript 5, `next lint` (removed in 16) | **TypeScript 6**, **ESLint 9 flat config** + React 19 hook rules, `no-explicit-any` = error |
+| Dependencies | 3 known production vulnerabilities | **`npm audit`: 0 vulnerabilities** |
+| Database | `custom_roles` + payment-reject columns used by code but missing from SQL | **SQL 40 + 41** add them (RLS, admin-only writes) with a new test (`npm run test:roles`) |
+| Scheduled jobs | none | **Vercel Cron** → `/api/cron/maintenance` (bearer `CRON_SECRET`, constant-time check) |
+| Checks | `npm run verify` | same suite + `test:roles`, Turbopack-aware bundle budget |
+
+**Upgrading a live 4.x database?** Run `supabase/sql/38_…`, `39_…`, `40_custom_roles.sql`
+and `41_payment_reject_tracking.sql` in that order (or just re-run
+`FULL_SETUP_ONE_FILE.sql` — it is idempotent and keeps data).
+
+**৪.x থেকে আপগ্রেড:** SQL Editor-এ `40_custom_roles.sql` ও `41_payment_reject_tracking.sql`
+চালান (৩৮/৩৯ আগে না চালিয়ে থাকলে সেগুলোও), অথবা পুরো `FULL_SETUP_ONE_FILE.sql` আবার
+চালান — ডেটা মুছবে না। তারপর Vercel-এ `CRON_SECRET` যোগ করে redeploy করুন।
 
 ---
 
@@ -324,15 +350,15 @@ redeploy.
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 15.5 (App Router), React 19, TypeScript |
-| Styling | Tailwind CSS 3, Hind Siliguri / Noto Sans Bengali |
+| Framework | Next.js 16 (App Router, Turbopack), React 19.3, TypeScript 6 (strict) |
+| Styling | Tailwind CSS 4, Hind Siliguri / Noto Sans Bengali |
 | Database / Auth / Storage | Supabase (Postgres, RLS, Auth, Storage buckets) |
-| Validation / security | Zod, bcryptjs, jose (signed stream tokens), middleware CSP |
+| Validation / security | Zod 4, bcryptjs 3, jose 6 (signed stream tokens), nonce CSP in `proxy.ts`, ESLint 9 |
 | Live video | hls.js, MediaMTX (HLS), go2rtc (WebRTC), Imou / EZVIZ cloud bridge |
 | Maps | Leaflet / react-leaflet, MapLibre GL |
 | Icons / misc | lucide-react, qrcode |
 | Mobile shell | Capacitor (Android) |
-| Runtime | Node.js 22 |
+| Runtime | Node.js 24 LTS (minimum 22.18) |
 | Hosting | Vercel (primary, `vercel.json`, region `sin1`) or Railway (Nixpacks) |
 
 Database shape: 60 tables, 11 views, 11 storage buckets, RPCs including
@@ -360,7 +386,7 @@ lib/                Data layer: queries, orders, payments, premium, wallet,
                     referral, coupons, delivery, SEO, Supabase clients,
                     remote-images, bd-locations, validation, permissions…
 supabase/sql/       RESET_AND_FULL_SETUP.sql (§7, সব মুছে নতুন) + FULL_SETUP_ONE_FILE.sql
-                    (01–37 এক ফাইলে) + MAKE_ADMINS.sql (admin, আলাদা) + 00–37 নাম্বার করা ফাইল
+                    (01–41 এক ফাইলে) + MAKE_ADMINS.sql (admin, আলাদা) + 00–37 নাম্বার করা ফাইল
 scripts/            Type generator, SQL/column/permission checkers, security
                     scan, bundle budget, payment/order/tracking tests
 docs/               Live-camera guides, security/audit/deploy notes
@@ -383,11 +409,11 @@ CHANGELOG.md        Project history
 
 ## 5. Local setup (লোকাল সেটআপ)
 
-Prerequisites: **Node.js 22** and a Supabase project (§7).
+Prerequisites: **Node.js 24 LTS** (minimum 22.18 — the check scripts import `.ts` files directly) and a Supabase project (§7).
 
 ```bash
-git clone https://github.com/Foisal777/Biswas-agro-2.0.git
-cd Biswas-agro-2.0
+git clone https://github.com/Foisal777/Sim-ai-agro.git
+cd Sim-ai-agro
 npm install
 cp .env.example .env.local
 # Edit .env.local: fill NEXT_PUBLIC_SUPABASE_URL,
@@ -486,7 +512,7 @@ Not used by this app — do **not** add: `JWT_SECRET`, `ADMIN_EMAIL`,
 ## 7. Supabase setup & SQL order
 
 **⭐ সবচেয়ে সহজ পথ / Easiest path — এক ফাইলেই সব:**
-`supabase/sql/FULL_SETUP_ONE_FILE.sql` — 01 থেকে 37 পর্যন্ত সব SQL এক
+`supabase/sql/FULL_SETUP_ONE_FILE.sql` — 01 থেকে 41 পর্যন্ত সব SQL এক
 ফাইলে, ঠিক order-এ (seed, admin, payment, security lock 36+37 সহ)।
 শুধু `00_RESET_ALL_DANGEROUS.sql` নেই (ওটা ডেটাবেস মুছে ফেলে)।
 1. আগে admin user বানান: Authentication → Users → Add user,
@@ -498,7 +524,7 @@ Not used by this app — do **not** add: `JWT_SECRET`, `ADMIN_EMAIL`,
 নিরাপদ — guarded/idempotent, duplicate হবে না।
 
 **সব মুছে একেবারে নতুন করে শুরু করতে চান?** → `RESET_AND_FULL_SETUP.sql`
-(ওই একটাই ফাইল: প্রথমে 00 রিসেট, তারপর 01–37)। ⚠️ এতে সব অর্ডার/পেমেন্ট/পণ্য মুছে যাবে,
+(ওই একটাই ফাইল: প্রথমে 00 রিসেট, তারপর 01–41)। ⚠️ এতে সব অর্ডার/পেমেন্ট/পণ্য মুছে যাবে,
 আগে Backup নিন। admin আলাদাই: `MAKE_ADMINS.sql`।
 
 **Alternative — numbered path:**
@@ -546,6 +572,10 @@ Not used by this app — do **not** add: `JWT_SECRET`, `ADMIN_EMAIL`,
 | 34–35 | `34_live_tv_channels.sql`, `35_seller_tv_channels.sql` | Live TV channels |
 | 36 | `36_lock_client_writes.sql` | 🔴 **Must run** (after 35): stops logged-in customers changing wallet balance via direct REST calls. Re-run if 08/14 are re-run |
 | 37 | `37_lock_cameras_and_leftovers.sql` | 🔴 **Must run** (after 36): locks camera stream links/keys and channel writes |
+| 38 | `38_bd_districts_and_cms_fixes.sql` | Bangladesh districts + CMS fixes |
+| 39 | `39_blog_english.sql` | English columns for the blog (bn/en switch) |
+| 40 | `40_custom_roles.sql` | **5.0:** custom staff roles (`custom_roles`, `profiles.custom_role`) for the Team & Permissions console — admin-only, RLS on |
+| 41 | `41_payment_reject_tracking.sql` | **5.0:** payment-reject count/reason/history on `orders` (admin-only writes) |
 
 Full click-by-click Bangla instructions, checklist, troubleshooting and the
 launch checklist are in the Bangla guide below (§২).
@@ -611,26 +641,34 @@ Same-day delivery in Dhaka city for orders before 10:00.
 
 ## 11. Deploy: Vercel
 
-1. Vercel → Add New → Project → import `Foisal777/Biswas-agro-2.0`.
+1. Vercel → Add New → Project → import `Foisal777/Sim-ai-agro`.
 2. Framework preset: **Next.js** (auto-detected; `vercel.json` sets region
-   `sin1` + security headers). Build: `npm run build`. Node: 22.
+   `sin1` + security headers + the daily cron). Build: `npm run build`.
+   Node: Settings → General → Node.js Version **24.x**.
 3. Settings → Environment Variables: add every key from `.env.example`
    with real values (§6). Set `NEXT_PUBLIC_SITE_URL` to the deployment URL.
 4. Deploy, then update Supabase Auth URL Configuration (§7 step 4) and
    `BKASH_CALLBACK_URL` to the live domain. Changing
    `NEXT_PUBLIC_SITE_URL` needs a redeploy.
+5. **Cron:** add `CRON_SECRET` (≥16 random characters, e.g.
+   `openssl rand -hex 32`) to the Environment Variables and redeploy.
+   `vercel.json` schedules `GET /api/cron/maintenance` daily at 20:30 UTC
+   (02:30 Bangladesh); Vercel sends the secret as a bearer token. Check it
+   under Project → Settings → Cron Jobs → *Run*; the log shows
+   `{"ok":true,…}`. Without `CRON_SECRET` the endpoint answers 404 (off).
+   On the Hobby plan Vercel allows daily crons only — this schedule fits.
 
 ## 12. Deploy: Railway
 
-Node 22 is pinned three ways so Nixpacks cannot fall back to Node 20
-(Supabase JS deprecates Node ≤20): `engines.node >=22` in `package.json`,
-`.nvmrc` (`22`), and `nixpacks.toml` (`NIXPACKS_NODE_VERSION=22`,
+Node is pinned so Nixpacks cannot fall back to Node 20 (Supabase JS
+deprecates Node ≤20): `engines.node >=22.18.0` in `package.json`, `.nvmrc`
+(`24`, for local work), and `nixpacks.toml` (`NIXPACKS_NODE_VERSION=22`,
 `nixPkgs=["nodejs_22"]`, install `npm ci --include=dev`, build
 `npm run build`, start `npm start`). `railway.json` pins the Nixpacks
 builder. The `start` script listens on `$PORT` (Railway injects it),
 falling back to 3000 locally.
 
-1. Railway → New Project → Deploy from GitHub repo `Foisal777/Biswas-agro-2.0`.
+1. Railway → New Project → Deploy from GitHub repo `Foisal777/Sim-ai-agro`.
 2. Service → Variables: add the env vars from `.env.example` (§6).
 3. Deploy. A **fresh deploy** is required for the Node 22 pin to take
    effect; check the build log shows Node 22 and no Supabase Node warning.
@@ -644,14 +682,14 @@ falling back to 3000 locally.
 | `npm run dev` | Dev server on port 3000 |
 | `npm run build` | Production build |
 | `npm start` | Production server on `$PORT` (default 3000) |
-| `npm run lint` | ESLint (next lint) |
+| `npm run lint` | ESLint 9 CLI (`eslint .`, flat config in `eslint.config.mjs`) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run verify` | Full check suite: typecheck, lint, SQL/chat/column/permission checks, security **+ admin-login** + order/payment/tracking/stream/slot/seller tests, security scan, bundle budget (needs a `npm run build` first for the budget step) |
 | `npm run db:types` | Regenerate `lib/database.types.ts` from SQL |
 | `npm run db:check` | Validate SQL files |
 | `npm run db:columns` / `db:permissions` / `db:chat` / `db:stream` | Schema, RLS permission, live-chat, stream checks |
 | `npm run test:admin-login` | Admin door: cookie-preserving redirects, dev-mode role, production guard, no admin-path leak |
-| `npm run test:security` / `test:orders` / `test:payments` / `test:tracking` / `test:stream` / `test:slots` / `test:sellersync` / `test:cctv` | Focused test scripts in `scripts/` |
+| `npm run test:security` / `test:orders` / `test:payments` / `test:tracking` / `test:stream` / `test:slots` / `test:sellersync` / `test:roles` / `test:cctv` | Focused test scripts in `scripts/` |
 | `npm run doctor` / `doctor -- you@mail.com` | Terminal admin-login diagnosis (env, project, auth user, profile role) — read-only |
 | `npm run security` | Security scan |
 | `npm run budget` / `budget:report` | Bundle-size budget check/report |
@@ -694,7 +732,7 @@ no products. The shop is never blank, but real products need these steps:
      server-only, never prefix it with `NEXT_PUBLIC_`
    - `NEXT_PUBLIC_SITE_URL` — the deployed site URL
 2. **Run the SQL files** in Supabase → SQL Editor, in order
-   `supabase/sql/FULL_SETUP_ONE_FILE.sql` (01–37 এক ফাইলে) — অথবা numbered `01` → `37`. 🔴 **36 and 37 must run** (FULL_SETUP ফাইলে ভেতরেই আছে)
+   `supabase/sql/FULL_SETUP_ONE_FILE.sql` (01–41 এক ফাইলে) — অথবা numbered `01` → `37`. 🔴 **36 and 37 must run** (FULL_SETUP ফাইলে ভেতরেই আছে)
    (§7). Without the schema, every product query errors and the fallback
    catalogue is served.
 3. **Seed the catalogue**: run `11_seed_sample_data.sql` for the demo
@@ -724,10 +762,10 @@ targets, and admin tables that scroll inside their card.
 
 | | |
 |---|---|
-| **স্ট্যাক** | Next.js 15.5 (App Router) · React 19 · TypeScript · Tailwind 3 · Supabase (Postgres + Auth + Storage) |
+| **স্ট্যাক** | Next.js 16 (App Router) · React 19.3 · TypeScript 6 · Tailwind 4 · Zod 4 · Supabase (Postgres + Auth + Storage) |
 | **ভাষা** | পুরো ইন্টারফেস বাংলা, মুদ্রা ৳, তারিখ বাংলায় |
 | **অ্যাডমিন প্যানেল** | `/foisal` (`NEXT_PUBLIC_ADMIN_PATH` দিয়ে বদলানো যায়) |
-| **ডেটাবেস** | `supabase/sql/FULL_SETUP_ONE_FILE.sql` — 01–37 সব এক ফাইলে, SQL Editor-এ একবার paste করে Run (আলাদা নম্বরযুক্ত ফাইলও আছে) |
+| **ডেটাবেস** | `supabase/sql/FULL_SETUP_ONE_FILE.sql` — 01–41 সব এক ফাইলে, SQL Editor-এ একবার paste করে Run (আলাদা নম্বরযুক্ত ফাইলও আছে) |
 | **টাইপ** | `lib/database.types.ts` — SQL থেকে জেনারেট করা (`npm run db:types`) |
 | **ডিপ্লয়** | Vercel (প্রধান) অথবা Railway (Node 22) |
 
